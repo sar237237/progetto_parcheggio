@@ -1,0 +1,7 @@
+gestore può cnacellare parcheggio oppure ca
+ogni login obbligare la scelta del gestore al utente
+borsellino come contatore
+prenotazione a buon fine se la disponibilità del borsellino è ottimale
+modifica e cancellazione modifica del borsellino, modifica può aggiungere o togliere pagamento
+definire json
+rimborso nella cancellazione di un profilo
