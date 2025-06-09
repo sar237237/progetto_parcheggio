@@ -16,3 +16,18 @@ class Gestore(db.Model):
     cap = db.Column(db.String(20))
     citta = db.Column(db.String(20))
     passw = db.Column(db.String(40))  
+
+class User(db.Model):
+    __tablename__ = 'utilizzatori'
+    ID = db.Column(db.Integer, primary_key=True)
+    nome = db.Column(db.String(50), nullable=False)
+    cogn = db.Column(db.String(50), nullable=False)
+    email = db.Column(db.String(120), unique=True, nullable=False)
+    passw = db.Column(db.String(128), nullable=False)
+    targa = db.Column(db.String(20), nullable=False)
+    tip_auto = db.Column(db.String(20), nullable=False)  # suv, utilitaria
+    ch_gest = db.Column(db.String(50))
+    ind = db.Column(db.String(100), nullable=False)
+    cap = db.Column(db.String(10), nullable=False)
+    citta = db.Column(db.String(50), nullable=False)
+    

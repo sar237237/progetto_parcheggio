@@ -13,8 +13,11 @@ db = SQLAlchemy(app)
 migrate = Migrate(app, db)
 api = Api(app)
 
+#definizione delle api
 from app.resources.gestore import GestoreRegistrazione
 api.add_resource(GestoreRegistrazione, '/gestori')
+from app.resources.users import UserRegister
+api.add_resource(UserRegister, "/api/register")
 
 print("\n📡 ENDPOINT DISPONIBILI:")
 for rule in app.url_map.iter_rules():
