@@ -1,0 +1,7 @@
+.home-content {
+  margin-top: 150px;
+  color: white;
+  font-size: 2rem;
+  display: flex;
+  justify-content: flex-start;
+}
