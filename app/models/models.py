@@ -17,7 +17,7 @@ class Gestore(db.Model):
     citta = db.Column(db.String(20))
     passw = db.Column(db.String(40))  
 
-class User(db.Model):
+class Utilizzatore(db.Model):
     __tablename__ = 'utilizzatori'
     ID = db.Column(db.Integer, primary_key=True)
     nome = db.Column(db.String(50), nullable=False)
