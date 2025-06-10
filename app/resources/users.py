@@ -1,9 +1,8 @@
 from flask_restful import Resource
 from flask import request
 from models import User
-from extensions import db
-from schemas.user_schema import UserRegisterSchema
 from marshmallow import ValidationError
+from app import db
 
 user_schema = UserRegisterSchema()
 

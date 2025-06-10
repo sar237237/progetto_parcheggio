@@ -7,7 +7,6 @@ from flask import request
 class GestoreRegistrazione(Resource):
     def post(self):
         parser = reqparse.RequestParser()
-        parser.add_argument('ID', type=int, required=True, help="Il nome è obbligatorio")
         parser.add_argument('nome', type=str, required=True, help="L'email è obbligatoria")
         parser.add_argument('cogn', type=str, required=True, help="La password è obbligatoria")
         parser.add_argument('email', type=str, required=True, help="Il nome è obbligatorio")
@@ -19,6 +18,7 @@ class GestoreRegistrazione(Resource):
         parser.add_argument('cap', type=str, required=True, help="Il nome è obbligatorio")
         parser.add_argument('citta', type=str, required=True, help="L'email è obbligatoria")
         parser.add_argument('passw', type=str, required=True, help="La password è obbligatoria")
+        parser.add_argument('')
         args = parser.parse_args()
 
         # Verifica se l'email è già registrata
@@ -26,7 +26,6 @@ class GestoreRegistrazione(Resource):
             return {'message': 'Email già registrata'}, 400
 
         nuovo_gestore = Gestore(
-            ID = args['ID'],
             nome=args['nome'],
             cogn = args['cogn'],
             email=args['email'],

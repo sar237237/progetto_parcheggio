@@ -14,24 +14,20 @@ def create_app():
 
     db.init_app(app)
     migrate.init_app(app, db)
-    api.init_app(app)
+    
 
     # Import e registrazione delle risorse
     from app.resources.gestore import GestoreRegistrazione
     api.add_resource(GestoreRegistrazione, '/gestori')
-    #from app.resources.users import UserRegister
-    #api.add_resource(UserRegister, "/register")
-
-    try:
-        from app.resources.gestore import GestoreRegistrazione
-        api.add_resource(GestoreRegistrazione, '/gestori')
-    except Exception as e:
-        print(f"❌ Errore nella registrazione API Gestore: {e}")
+    from app.resources.users import UserRegister
+    api.add_resource(UserRegister, "/utilizzatori")
 
 
     print("\n📡 ENDPOINT DISPONIBILI:")
     for rule in app.url_map.iter_rules():
         print(f"{rule.endpoint:25s}  {rule.methods}  {rule}")
     print()
+
+    api.init_app(app)
 
     return app
