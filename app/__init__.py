@@ -19,9 +19,11 @@ def create_app():
     # Import e registrazione delle risorse
     from app.resources.gestore import GestoreRegistrazione
     api.add_resource(GestoreRegistrazione, '/gestori')
-    from app.resources.users import UserRegister
-    api.add_resource(UserRegister, "/utilizzatori")
-
+    from app.resources.utilizzatore import UtilizzatoreRegistrazione
+    api.add_resource(UtilizzatoreRegistrazione, "/utilizzatori")
+    # login
+    from app.resources.login import Login
+    api.add_resource(Login, "/login")
 
     print("\n📡 ENDPOINT DISPONIBILI:")
     for rule in app.url_map.iter_rules():

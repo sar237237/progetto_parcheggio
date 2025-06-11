@@ -18,7 +18,6 @@ class GestoreRegistrazione(Resource):
         parser.add_argument('cap', type=str, required=True, help="Il nome è obbligatorio")
         parser.add_argument('citta', type=str, required=True, help="L'email è obbligatoria")
         parser.add_argument('passw', type=str, required=True, help="La password è obbligatoria")
-        parser.add_argument('')
         args = parser.parse_args()
 
         # Verifica se l'email è già registrata
