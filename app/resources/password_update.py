@@ -1,6 +1,7 @@
 from flask_restful import Resource, reqparse
 from flask import request
-from models import db, Utilizzatore
+from app.resources.utilizzatore import Utilizzatore
+from app.models.models import Gestore, db, Utilizzatore
 
 class PasswordUpdate(Resource):
     def put(self, id):

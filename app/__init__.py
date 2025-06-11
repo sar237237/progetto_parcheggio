@@ -15,6 +15,7 @@ def create_app():
     db.init_app(app)
     migrate.init_app(app, db)
     
+    #####DEFINIZIONI API#####
 
     # Import e registrazione delle risorse
     from app.resources.gestore import GestoreRegistrazione
@@ -24,6 +25,18 @@ def create_app():
     # login
     from app.resources.login import Login
     api.add_resource(Login, "/login")
+    #cambio password utilizzatore
+    from app.resources.password_update import PasswordUpdate
+    api.add_resource(PasswordUpdate, '/utilizzatori/<int:id>/password')
+    #aggiunta modello auto
+    from app.resources.new_auto import ModelloAutoUpdate  # se in un file separato
+    api.add_resource(ModelloAutoUpdate, '/utilizzatori/<int:id>/modificaauto')
+    #modifica targa
+    from app.resources.new_targa import TargaUpdate
+    api.add_resource(TargaUpdate, '/utilizzatori/<int:id>/targa')
+    #modifica gestore: ID del utilizzatore, json body dell'email del nuovo gestore
+    from app.resources.new_gestore import CambioGestore
+    api.add_resource(CambioGestore, '/utilizzatori/<int:id>/gestore')
 
     print("\n📡 ENDPOINT DISPONIBILI:")
     for rule in app.url_map.iter_rules():
