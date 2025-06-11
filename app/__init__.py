@@ -22,21 +22,34 @@ def create_app():
     api.add_resource(GestoreRegistrazione, '/gestori')
     from app.resources.utilizzatore import UtilizzatoreRegistrazione
     api.add_resource(UtilizzatoreRegistrazione, "/utilizzatori")
+    
     # login
     from app.resources.login import Login
     api.add_resource(Login, "/login")
+    
     #cambio password utilizzatore
     from app.resources.password_update import PasswordUpdate
     api.add_resource(PasswordUpdate, '/utilizzatori/<int:id>/password')
+    
     #aggiunta modello auto
     from app.resources.new_auto import ModelloAutoUpdate  # se in un file separato
     api.add_resource(ModelloAutoUpdate, '/utilizzatori/<int:id>/modificaauto')
+    
     #modifica targa
     from app.resources.new_targa import TargaUpdate
     api.add_resource(TargaUpdate, '/utilizzatori/<int:id>/targa')
+    
     #modifica gestore: ID del utilizzatore, json body dell'email del nuovo gestore
     from app.resources.new_gestore import CambioGestore
     api.add_resource(CambioGestore, '/utilizzatori/<int:id>/gestore')
+
+    #visualizza saldo borsellino
+    from app.resources.saldo import SaldoBorsellino
+    api.add_resource(SaldoBorsellino, '/borsellino/<int:id_utilizz>/balance')
+
+    #ricarica borsellino
+    from app.resources.ricarica import RicaricaBorsellino
+    api.add_resource(RicaricaBorsellino, '/ricarica/<int:id_utilizz>/ricarica')
 
     print("\n📡 ENDPOINT DISPONIBILI:")
     for rule in app.url_map.iter_rules():

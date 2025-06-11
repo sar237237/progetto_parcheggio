@@ -2,6 +2,7 @@ from app import db
 from datetime import datetime
 from sqlalchemy import Column, Integer, String, ForeignKey, CheckConstraint
 from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.dialects.postgresql import NUMERIC
 
 class Gestore(db.Model):
     __tablename__ = 'Gestore'
@@ -36,3 +37,10 @@ class Utilizzatore(db.Model):
         CheckConstraint("tip_auto IN ('suv', 'utilitaria')", name='veicolo'),
     )
 
+class Borsellino(db.Model):
+    __tablename__ = 'Borsellino'
+    ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id_utilizz = db.Column(db.Integer, db.ForeignKey('Utilizzatore.ID'), nullable=False)
+    saldo = db.Column(NUMERIC, nullable=False)
+
+    #utilizzatore = db.relationship('Utilizzatore', back_populates='borsellini')
