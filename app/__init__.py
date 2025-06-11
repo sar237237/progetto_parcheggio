@@ -51,10 +51,31 @@ def create_app():
     from app.resources.ricarica import RicaricaBorsellino
     api.add_resource(RicaricaBorsellino, '/ricarica/<int:id_utilizz>/ricarica')
 
-    print("\n📡 ENDPOINT DISPONIBILI:")
-    for rule in app.url_map.iter_rules():
-        print(f"{rule.endpoint:25s}  {rule.methods}  {rule}")
-    print()
+    #creazione parcheggio
+    from app.resources.new_parcheggio import ParcheggioRegistrazione
+    api.add_resource(ParcheggioRegistrazione, '/newparcheggio')
+
+    #cambio password gestore
+    from app.resources.password_update_gestore import PasswordUpdateGestore
+    api.add_resource(PasswordUpdateGestore, '/gestore/<int:id>/password')
+    
+    #lista utilizzatori ---DA RIVEDERE
+    from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
+    api.add_resource(ListaUtilizzatoriGestore, '/gestore/<string:email>/listutilizzatori')
+
+    #cancellazione parcheggio
+    from app.resources.cancella_parcheggio import CancellaParcheggio
+    api.add_resource(CancellaParcheggio, '/parcheggio/<int:id>')
+
+    #modifica parcheggio
+    from app.resources.modifica_parcheggio import GestoreParcheggio
+    api.add_resource(GestoreParcheggio, '/modificaparcheggio/<int:id>')
+
+    #nuova prenotazione
+    from app.resources.new_prenotzione import NuovaPrenotazione
+    api.add_resource(NuovaPrenotazione, '/newprenotazione')
+
+    ###### FINE API
 
     api.init_app(app)
 

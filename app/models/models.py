@@ -44,3 +44,40 @@ class Borsellino(db.Model):
     saldo = db.Column(NUMERIC, nullable=False)
 
     #utilizzatore = db.relationship('Utilizzatore', back_populates='borsellini')
+
+class Parcheggio(db.Model):
+    __tablename__ = 'Parcheggio'
+    ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    ind = db.Column(db.String(60))
+    cap = db.Column(db.String(5))
+    citta = db.Column(db.String(50))
+    num_posti = db.Column(db.Integer)
+    par_coperto = db.Column(db.Boolean)
+    foto = db.Column(db.Text)
+    tariffa = db.Column(NUMERIC)
+    id_gestore = db.Column(db.Integer, db.ForeignKey('Gestore.ID'), nullable=False)
+    tip_auto = db.Column(db.String(20), nullable=False)
+
+    # Relazione con Gestore
+    #gestore = db.relationship('Gestore', back_populates='parcheggi')
+
+    # Vincolo sul tipo di auto
+    __table_args__ = (
+        CheckConstraint(
+            "tip_auto IN ('suv', 'utilitaria')",
+            name='check_tip_auto'
+        ),
+    )
+
+class Prenotazione(db.Model):
+    __tablename__ = 'Prenotazione'
+
+    ID = db.Column(db.Integer, primary_key=True)
+    date = db.Column(db.Date, nullable=False)
+    fasc_oraria = db.Column(db.String(20))
+    id_utente = db.Column(db.Integer, db.ForeignKey('Utilizzatore.ID'), nullable=False)
+    id_parch = db.Column(db.Integer, db.ForeignKey('Parcheggio.ID'), nullable=False)
+    num_posto = db.Column(db.String(5))
+    tot_speo = db.Column(db.Numeric)
+    stato = db.Column(db.String(20), nullable=False)
+    data_mod = db.Column(db.Date)
