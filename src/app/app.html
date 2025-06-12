@@ -1,0 +1,11 @@
+<div class="app-wrapper" [class.home]="isHomePage">
+  <app-header (toggleLogin)="togglePersonalArea()"></app-header>
+
+  <div style="height: 100px;"></div>
+
+  <div class="main-content" >
+    <router-outlet></router-outlet> 
+  </div>
+
+ <!-- <app-footer class="footer-container"></app-footer> -->
+</div>
