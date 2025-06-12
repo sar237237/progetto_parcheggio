@@ -70,4 +70,9 @@ export class AuthService {
   setRegisteredUsers(users: { email: string; password: string }[]) {
     localStorage.setItem(this.registeredUsersKey, JSON.stringify(users));
   }
+
+  getUserType(): 'user' | 'manager' | null {
+  return localStorage.getItem('userType') as 'user' | 'manager' | null;
+}
+
 }

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { RegisterPage } from './register-page';
+import { PersonalAreaManager } from './personal-area-manager';
 
-describe('RegisterPage', () => {
-  let component: RegisterPage;
-  let fixture: ComponentFixture<RegisterPage>;
+describe('PersonalAreaManager', () => {
+  let component: PersonalAreaManager;
+  let fixture: ComponentFixture<PersonalAreaManager>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RegisterPage]
+      imports: [PersonalAreaManager]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(RegisterPage);
+    fixture = TestBed.createComponent(PersonalAreaManager);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

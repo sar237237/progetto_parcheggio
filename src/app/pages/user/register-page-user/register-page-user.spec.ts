@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { LoginPage } from './login-page';
+import { RegisterPageManager } from './register-page-user';
 
-describe('LoginPage', () => {
-  let component: LoginPage;
-  let fixture: ComponentFixture<LoginPage>;
+describe('RegisterPageManager', () => {
+  let component: RegisterPageManager;
+  let fixture: ComponentFixture<RegisterPageManager>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LoginPage]
+      imports: [RegisterPageManager]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(LoginPage);
+    fixture = TestBed.createComponent(RegisterPageManager);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

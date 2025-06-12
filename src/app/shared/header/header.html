@@ -1,18 +1,57 @@
 <header class="header-container">
     <a (click)="goHome()" style="cursor:pointer" class="logo-text-link">
         <div class="logo">
-            <img src="assets/logo.png" alt="Logo" />
+            <img [src]="currentTheme === 'night' ? 'assets/logo-dark.jpg' : 'assets/logo.jpg'" alt="Logo" />
         </div>
 
         <div class="header-text"> 
-            <h2>ParKing</h2>  
-            <h4><em>Il sito più affidabile per le previsioni meteo!</em></h4> 
+            <h2 class="logo-title">ParKing</h2>    
         </div>
     </a>
 
-    <div class="action-icons">
-      <button class="icon-button" (click)="goToLogin()" aria-label="Login" style="cursor:pointer; background:none; border:none;">
-        <img src="assets/login.jpg" alt="Login" />
-      </button>
+    <div class="header-links  pill-container">
+        <div class="glass-radio-group">
+            <input 
+                type="radio" 
+                name="auth" 
+                id="glass-login" 
+                [checked]="activeTab === 'login'" 
+                (change)="onSelect('login')"
+            />
+            <label for="glass-login">Accedi</label>
+
+            <input 
+            type="radio" 
+            name="auth" 
+            id="glass-register" 
+            [checked]="activeTab === 'register'" 
+            (change)="onSelect('register')"
+            />
+            <label for="glass-register">Registrati</label>
+
+            <div class="glass-glider"></div>
+        </div>
+
+        <div class="glass-radio-group theme-toggle">
+            <input 
+                type="radio" 
+                name="theme" 
+                id="glass-day" 
+                [checked]="currentTheme === 'day'" 
+                (change)="setTheme('day')" 
+            />
+            <label for="glass-day">Giorno</label>
+
+            <input 
+                type="radio" 
+                name="theme" 
+                id="glass-night" 
+                [checked]="currentTheme === 'night'" 
+                (change)="setTheme('night')" 
+            />
+            <label for="glass-night">Notte</label>
+
+            <div class="glass-glider"></div>
+        </div>
     </div>
 </header>

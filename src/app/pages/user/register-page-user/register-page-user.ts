@@ -1,18 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../services/auth.service'; 
+import { AuthService } from '../../../services/auth.service'; 
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-register-page',
+  selector: 'app-register-page-user',
   standalone: true,
   imports: [CommonModule, FormsModule], 
-  templateUrl: './register-page.html',
-  styleUrls: ['./register-page.css']
+  templateUrl: './register-page-user.html',
+  styleUrls: ['./register-page-user.css']
 })
 
-export class RegisterPageComponent implements OnInit {
+export class RegisterPageUser implements OnInit {
   email = '';
   password = '';  
   showPassword = false;

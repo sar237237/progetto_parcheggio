@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { AuthService } from '../../services/auth.service';
+import { AuthService } from '../../../services/auth.service';
 import { CommonModule } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 
@@ -7,11 +7,11 @@ import { Router, RouterLink } from '@angular/router';
   selector: 'app-personal-area',
   standalone: true,
   imports: [CommonModule, /*RouterLink*/],
-  templateUrl: './personal-area.html',
-  styleUrls: ['./personal-area.css']
+  templateUrl: './personal-area-user.html',
+  styleUrls: ['./personal-area-user.css']
 })
 
-export class PersonalAreaComponent implements OnInit {
+export class PersonalAreaUser implements OnInit {
   userEmail: string | null = null;
 
   constructor(private authService: AuthService, private router: Router) {}

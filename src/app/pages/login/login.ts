@@ -10,11 +10,11 @@ import { RouterModule } from '@angular/router';
   selector: 'app-login-page',
   standalone: true,
   imports: [CommonModule, FormsModule, RouterModule],
-  templateUrl: './login-page.html',
-  styleUrls: ['./login-page.css']
+  templateUrl: './login.html',
+  styleUrls: ['./login.css']
 })
 
-export class LoginPageComponent implements OnInit, OnDestroy {
+export class LoginPage implements OnInit, OnDestroy {
   intervalId: any;
 
   email = '';
@@ -37,10 +37,6 @@ export class LoginPageComponent implements OnInit, OnDestroy {
     this.authService.restoreUserFromStorage();
 
     this.loadUsers();
-
-    this.intervalId = setInterval(() => {
-      this.checkSessionTimeout();
-    }, 10000);
   }
 
   ngOnDestroy(): void {
@@ -56,19 +52,6 @@ export class LoginPageComponent implements OnInit, OnDestroy {
         this.registeredUsers = users;
         this.authService.setRegisteredUsers(users);
       });
-    }
-  }
-
-  checkSessionTimeout() {
-    const lastLoginStr = localStorage.getItem('last-login');
-    if (lastLoginStr) {
-      const lastLogin = new Date(lastLoginStr);
-      const now = new Date();
-
-      if (now.getTime() - lastLogin.getTime() > 86400000) { 
-        alert('Sessione scaduta, effettua nuovamente il login');
-        this.forceLogout();
-      }
     }
   }
 
@@ -102,7 +85,7 @@ export class LoginPageComponent implements OnInit, OnDestroy {
 
         this.authService.setUser(this.email, now.toISOString());
         this.password = '';
-        this.router.navigate(['/personal-area']);
+        this.router.navigate(['/personal-area-manager']);
 
       } else {
         alert('Email o password errati');
@@ -121,7 +104,7 @@ export class LoginPageComponent implements OnInit, OnDestroy {
   }
 
   switchToRegister() {
-    this.router.navigate(['/register']);
+    this.router.navigate(['/register-manager']);
   }
 
   goLogin() {
