@@ -75,6 +75,14 @@ def create_app():
     from app.resources.new_prenotzione import NuovaPrenotazione
     api.add_resource(NuovaPrenotazione, '/newprenotazione')
 
+    #cancella prenotazione
+    from app.resources.delete_prenotazione import CancellaPrenotazione
+    api.add_resource(CancellaPrenotazione, '/deleteprenotazione/<int:id>')
+
+    #modifica prenotazione
+    from app.resources.modifica_prenotazione import ModificaParcheggioPrenotazione
+    api.add_resource(ModificaParcheggioPrenotazione, '/prenotazione/<int:id>/modifica')
+
     ###### FINE API
 
     api.init_app(app)
