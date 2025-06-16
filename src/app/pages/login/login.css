@@ -1,65 +1,47 @@
 .personal-area-container {
   max-width: 360px;
   padding: 25px;
-  border: 1px solid #8c0593;
+  border: 1px solid #b454ce;
   border-radius: 8px;
   font-family: Arial, sans-serif;
   background-color: #cb6ce6; 
   color: white; 
   margin: 50px auto;
-  box-shadow: 0 0 15px rgba(121, 26, 126, 0.7);
+  box-shadow: 0 0 15px rgba(205, 45, 213, 0.7);
 }
 
-.access-title {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
-  font-size: 14px; 
-  background-color: #cb6ce6; 
-  color: white;
-  text-align: center;
-  padding: 10px 15px;
-  border-radius: 4px;
-  cursor: pointer;
-  user-select: none;
-  margin-bottom: 15px;
-  transition: background-color 0.3s, color 0.3s;
-  border: 1px solid white;
+.form-floating {
+  position: relative;
+  margin-bottom: 30px;
 }
 
-.access-title.active {
-  background-color: white;
-  color: #cb6ce6;
-  border: 1px solid white;
-}
-
-.login-form label {
-  display: block;
-  margin-bottom: 8px;
-  font-weight: bold;
-  color: white;
-}
-
-.personal-area-container input[type="email"],
-.personal-area-container input[type="password"],
-.personal-area-container input[type="text"] {
-  width: 95%;
-  outline: none;
-  border: 1px solid #cccccc;  
-  box-shadow: none;
-  padding: 10px 12px;       
-  border-radius: 5px;
-  transition: border-color 0.3s, box-shadow 0.3s;
-  box-sizing: border-box;
+.form-floating input {
+  width: 100%;
+  padding: 10px 0;
   font-size: 16px;
-}
-
-.personal-area-container input[type="email"]:focus,
-.personal-area-container input[type="password"]:focus,
-.personal-area-container input[type="text"]:focus {
+  border: none;
+  background-color: transparent;
+  color: white;
   outline: none;
-  border: 1px solid #ff82da;      
-  box-shadow: 0 0 8px #ff82da;  
+  border-bottom: 2px solid white;
 }
 
+.form-floating label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 16px;
+  color: white;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+}
+
+.form-floating input:focus ~ label,
+.form-floating input:not(:placeholder-shown) ~ label {
+  top: -10px;
+  font-size: 12px;
+  color: white;
+}
 
 .password-wrapper {
   position: relative;
@@ -67,7 +49,7 @@
 
 .toggle-eye {
   position: absolute;
-  right: -15px;
+  right: 10px;
   top: 50%;
   transform: translateY(-50%);
   cursor: pointer;
@@ -76,61 +58,25 @@
   color: white;
 }
 
-.eye-button {
-  position: absolute;
-  right: 8px;
-  top: 50%;
-  transform: translateY(-50%);
-  border: none;
-  background: transparent;
-  cursor: pointer;
-  font-size: 18px;
-  user-select: none;
-}
-
-.register-text {
-  display: block;
-  width: fit-content; 
-  max-width: 100%;
-  margin: 15px auto 0;
-  font-size: 16px;
-  cursor: pointer;
-  text-align: center;
-  padding: 8px 12px;
-  border-radius: 5px;
-  user-select: none;
-  background-color: white;
-  color: #cb6ce6;
-  transition: background-color 0.3s, color 0.3s;
-  text-decoration: none;
-}
-
 .login-button {
-  width: 100%;
-  padding: 12px;
+  display: block;         
+  margin: 20px auto 0;     
+  padding: 12px 60px;      
   font-weight: bold;
   cursor: pointer;
-  border-radius: 5px;
+  border-radius: 20px;     
   border: none;
-  background-color: white;
-  color: #cb6ce6;
-  font-size: 16px;
-  margin-top: 15px;
+  background-color: rgba(255, 255, 255, 0.9); 
+  color: #cb6ce6;         
+  font-size: 10px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(203, 108, 230, 0.4); 
   transition: background-color 0.3s, color 0.3s;
 }
 
-.login-button:hover,
-.logout-button:hover {
-  background-color: #a339ab;
-  color: white;
-}
-
-button {
-  margin-top: 10px;
-}
-
-.form-group {
-  margin-bottom: 10px; 
+.login-button:hover {
+  background-color: white;
+  color: #a339ab;
 }
 
 .login-register-page {
@@ -151,4 +97,50 @@ button {
   margin: 0 auto;
   margin-top: 200px;
   box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.eye {
+  transition: all 0.3s ease;
+}
+
+.toggle:hover .eye {
+  transform: scale(1.1);
+}
+
+.toggle[data-state="hidden"] .eye path:last-child {
+  display: block;
+}
+
+.toggle[data-state="visible"] .eye path:last-child {
+  display: none;
+}
+
+.forgot-password-link {
+  text-align: center;
+  margin-top: 15px;
+  font-size: 12px;
+  color: white;
+  cursor: pointer;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.forgot-password-link:hover {
+  color: #ffddff;
 }

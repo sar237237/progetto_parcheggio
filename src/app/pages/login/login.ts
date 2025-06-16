@@ -35,7 +35,6 @@ export class LoginPage implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.authService.restoreUserFromStorage();
-
     this.loadUsers();
   }
 
@@ -109,5 +108,9 @@ export class LoginPage implements OnInit, OnDestroy {
 
   goLogin() {
     this.router.navigate(['/login']);
+  }
+
+  goToForgotPassword() {
+    this.router.navigate(['/forgot-password']);
   }
 }

@@ -23,6 +23,6 @@ export const routes: Routes = [
   { path: 'personal-area-manager', component: PersonalAreaManager, canActivate: [AuthGuard] },
   { path: 'personal-area-user', component: PersonalAreaUser, canActivate: [AuthGuard] },
   { path: 'register', component: RegisterSelectionPage },
-  { path: 'register', component: RegisterSelectionPage },
+  { path: 'forgot-password', loadComponent: () => import('./pages/forgot-password/forgot-password').then(m => m.ForgotPassword) },
   { path: '**', redirectTo: 'login' }
 ];

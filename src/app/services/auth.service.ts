@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable } from '@angular/core'; 
 import { BehaviorSubject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
@@ -72,7 +72,6 @@ export class AuthService {
   }
 
   getUserType(): 'user' | 'manager' | null {
-  return localStorage.getItem('userType') as 'user' | 'manager' | null;
-}
-
+    return localStorage.getItem('userType') as 'user' | 'manager' | null;
+  }
 }

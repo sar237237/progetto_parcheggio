@@ -13,8 +13,16 @@ import { Router } from '@angular/router';
 })
 
 export class RegisterPageManager implements OnInit {
+  nome = '';
+  cognome = '';
+  indirizzo = '';
+  codiceFiscale = '';
+  piva = '';
+  ragioneSociale = '';
   email = '';
-  password = '';  
+  password = ''; 
+  confirmPassword = '';
+  nickname = ''; 
   showPassword = false;
   isRegistered = false;
 
@@ -71,5 +79,9 @@ export class RegisterPageManager implements OnInit {
     this.email = '';
     this.password = '';
     this.router.navigate(['/login']);
+  }
+
+  goBack() {
+    this.router.navigate(['/register']); 
   }
 }
