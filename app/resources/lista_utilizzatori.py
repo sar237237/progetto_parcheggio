@@ -5,7 +5,7 @@ from urllib.parse import unquote
 class ListaUtilizzatoriGestore(Resource):
     def get(self, email):
         email = unquote(email)
-        gestore = Gestore.query.get(email)
+        gestore = Gestore.query.filter_by(email=email).first()
         if not gestore:
             return {"message": "Gestore non trovato"}, 404
 
@@ -13,7 +13,7 @@ class ListaUtilizzatoriGestore(Resource):
         result = [{
             "id": u.ID,
             "nome": u.nome,
-            "cognome": u.cognome,
+            "cogn": u.cogn,
             "email": u.email
         } for u in utilizzatori]
 

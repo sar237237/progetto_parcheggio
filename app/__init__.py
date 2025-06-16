@@ -59,7 +59,7 @@ def create_app():
     from app.resources.password_update_gestore import PasswordUpdateGestore
     api.add_resource(PasswordUpdateGestore, '/gestore/<int:id>/password')
     
-    #lista utilizzatori ---DA RIVEDERE
+    #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/gestore/<string:email>/listutilizzatori')
 
