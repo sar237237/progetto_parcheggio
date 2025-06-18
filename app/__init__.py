@@ -10,7 +10,7 @@ api = Api()
 
 def create_app():
     app = Flask(__name__)
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:progetto@localhost:5432/parcheggio'
+    app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:attedeneb@localhost:5432/parcheggio'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     db.init_app(app)
@@ -26,7 +26,7 @@ def create_app():
     
     # login
     from app.resources.login import Login
-    api.add_resource(Login, "/login")
+    api.add_resource(Login, "/api/login")
     
     #cambio password utilizzatore
     from app.resources.password_update import PasswordUpdate
