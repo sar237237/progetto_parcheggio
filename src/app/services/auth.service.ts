@@ -26,14 +26,17 @@ export class AuthService {
     this.restoreUserFromStorage();
   }
 
+  // Getter per verificare se l'utente è loggato
   get isLoggedIn(): boolean {
     return !!localStorage.getItem('userEmail');;
   }
 
+  // Getter per recuperare l'email attuale memorizzata 
   get currentEmail(): string | null {
     return this.emailSource.value;
   }
 
+  // Imposta l'utente loggato
   setUser(email: string, lastAccess: string) {
     this.emailSource.next(email);
     this.lastAccessSource.next(lastAccess);
@@ -42,6 +45,7 @@ export class AuthService {
     localStorage.setItem('lastAccess', lastAccess);
   }
 
+  // Pulisce i dati utente
   clearUser() {
     this.emailSource.next(null);
     this.lastAccessSource.next(null);
@@ -52,6 +56,7 @@ export class AuthService {
     localStorage.removeItem('userType');
   }
 
+  // Ripristina dati utente
   restoreUserFromStorage() {
     if (typeof window !== 'undefined' && window.localStorage) {
       const email = localStorage.getItem('userEmail');
@@ -64,6 +69,7 @@ export class AuthService {
     }
   }
 
+  // Recupera lista di utenti registrati
   getRegisteredUsers(): { email: string; password: string }[] {
     const usersJson = localStorage.getItem(this.registeredUsersKey);
     if (usersJson) {
@@ -76,14 +82,17 @@ export class AuthService {
     return [];
   }
 
+  // Salva lista utenti registrati
   setRegisteredUsers(users: { email: string; password: string }[]) {
     localStorage.setItem(this.registeredUsersKey, JSON.stringify(users));
   }
 
+  // Recupera il tipo utente (user o manager)
   getUserType(): 'user' | 'manager' | null {
     return localStorage.getItem('userType') as 'user' | 'manager' | null;
   }
  
+  // Metodo di login
   login(email: string, password: string): void {
     isDevMode();
     this.http.post<any>(isDevMode() ? 'http://localhost:5001/login' : '/api/login', { email, password }).subscribe(

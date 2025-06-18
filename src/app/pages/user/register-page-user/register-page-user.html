@@ -1,37 +1,49 @@
 <div class="personal-area-container">
+  <!-- Link per tornare indietro -->
   <div class="back-link" (click)="goBack()">← Indietro</div>
 
   <h2 *ngIf="!isRegistered">Registrati come Utilizzatore</h2>
   <h2 class="access-title active" *ngIf="isRegistered">Sei loggato a ParKing</h2>
 
   <div class="content-container three-columns">
+    <!-- Form di registrazione visibile solo se non registrato -->
     <form *ngIf="!isRegistered" (ngSubmit)="register()" class="form-grid three-columns">
+      <!-- Colonna dati personali -->
       <div class="form-column">
         <div class="form-floating">
-          <input id="nome" type="text" name="nome" [(ngModel)]="nome" required placeholder=" " />
+          <input id="nome" type="text" name="nome" [(ngModel)]="nome" required placeholder=" "/>
           <label for="nome">Nome</label>
         </div>
 
         <div class="form-floating">
-          <input id="cognome" type="text" name="cognome" [(ngModel)]="cognome" required placeholder=" " />
+          <input id="cognome" type="text" name="cognome" [(ngModel)]="cognome" required placeholder=" "/>
           <label for="cognome">Cognome</label>
         </div>
 
         <div class="form-floating">
-          <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" " />
+          <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" "/>
           <label for="email">Email</label>
         </div>
 
         <!-- Password -->
         <div class="form-floating password-wrapper">
-          <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" [(ngModel)]="password" required placeholder=" " />
+          <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" 
+            [(ngModel)]="password" required placeholder=" "/>
           <label for="password">Password</label>
 
-          <svg *ngIf="!showPassword" (click)="togglePasswordVisibility()" xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+           <!-- Icone occhio per mostrare/nascondere password -->
+          <svg *ngIf="!showPassword" (click)="togglePasswordVisibility()" 
+            xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+            viewBox="0 0 24 24">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
             <circle cx="12" cy="12" r="3" />
           </svg>
-          <svg *ngIf="showPassword" (click)="togglePasswordVisibility()" xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+
+          <svg *ngIf="showPassword" (click)="togglePasswordVisibility()" 
+            xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+            viewBox="0 0 24 24">
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
             <line x1="1" y1="1" x2="23" y2="23" />
             <circle cx="12" cy="12" r="3" />
@@ -47,15 +59,24 @@
 
         <!-- Conferma Password -->
         <div class="form-floating password-wrapper">
-          <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword" name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder=" " />
+          <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword" 
+            name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder=" "/>
           <label for="confirmPassword">Conferma Password</label>
 
-          <svg *ngIf="!showConfirmPassword" (click)="toggleConfirmPasswordVisibility()" xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+          <!-- Icone occhio per mostrare/nascondere password -->
+          <svg *ngIf="!showConfirmPassword" (click)="toggleConfirmPasswordVisibility()" 
+            xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+            viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
             <circle cx="12" cy="12" r="3" />
           </svg>
-          <svg *ngIf="showConfirmPassword" (click)="toggleConfirmPasswordVisibility()" xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+
+          <svg *ngIf="showConfirmPassword" (click)="toggleConfirmPasswordVisibility()" 
+            xmlns="http://www.w3.org/2000/svg" width="20" height="20" class="eye" fill="none" 
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+            viewBox="0 0 24 24">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
             <line x1="1" y1="1" x2="23" y2="23" />
             <circle cx="12" cy="12" r="3" />
           </svg>
@@ -67,11 +88,11 @@
         <h3>Dimensione dell'auto da registrare</h3>
         <div class="radio-options">
           <label>
-            <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="utilitaria" required />
+            <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="utilitaria" required/>
             <span>Utilitaria</span>
           </label>
           <label>
-            <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="suv" />
+            <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="suv"/>
             <span>SUV</span>
           </label>
         </div>
@@ -82,21 +103,26 @@
         <h3>Scelta gestore</h3>
         <div class="city-search">
           <div class="input-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" class="search-icon" width="20" height="20" viewBox="0 0 24 24">
-              <path d="M10,2A8,8 0 0,1 18,10C18,11.85 17.31,13.55 16.19,14.87L21.71,20.39L20.29,21.81L14.77,16.29C13.45,17.41 11.75,18.1 10,18.1A8,8 0 0,1 10,2M10,4A6,6 0 0,0 10,16A6,6 0 0,0 10,4Z" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="search-icon" width="20" height="20" 
+              viewBox="0 0 24 24">
+              <path d="M10,2A8,8 0 0,1 18,10C18,11.85 17.31,13.55 16.19,14.87L21.71,20.39L20.29,
+                21.81L14.77,16.29C13.45,17.41 11.75,18.1 10,18.1A8,8 0 0,1 10,2M10,4A6,6 0 0,0 10,16A6,
+                6 0 0,0 10,4Z"/>
             </svg>
-            <input type="text" [(ngModel)]="selectedCity" name="citta" placeholder="Cerca per città" />
+            <input type="text" [(ngModel)]="selectedCity" name="citta" placeholder="Cerca per città"/>
           </div>
           <div class="underline"></div>
         </div>
       </div>
 
+      <!-- Bottone di invio registrazione -->
       <div class="button-wrapper full-width">
         <button class="register-button" type="submit">REGISTRATI</button>
       </div>
     </form>
   </div>
 
+  <!-- Sezione benvenuto e logout, visibile solo se registrato -->
   <div *ngIf="isRegistered" class="welcome">
     <p>Benvenuto, {{ email }}</p>
     <button class="login-button" (click)="logout()">LOGOUT</button>

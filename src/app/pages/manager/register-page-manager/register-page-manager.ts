@@ -12,6 +12,7 @@ import { Router } from '@angular/router';
   styleUrls: ['./register-page-manager.css']
 })
 export class RegisterPageManager implements OnInit {
+  // Variabili del form di registrazione
   nome = '';
   cognome = '';
   indirizzo = '';
@@ -23,33 +24,41 @@ export class RegisterPageManager implements OnInit {
   confirmPassword = '';
   nickname = '';
 
+  // Variabili per mostrare/nascondere le password
   showPassword = false;
   showConfirmPassword = false; 
 
+  // Flag per indicare se la registrazione è avvenuta con successo
   isRegistered = false;
 
+  // Variabili per validare i criteri della password
   isLengthValid = false;
   hasNumberOrSymbol = false;
   hasUppercase = false; 
 
+  // Lista degli utenti registrati
   registeredUsers: { email: string; password: string }[] = [];
 
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Al caricamento del componente carica la lista degli utenti registrati
   ngOnInit() {
     this.loadUsers();
   }
 
+  // Carica gli utenti registrati dal servizio AuthService
   loadUsers() {
     this.registeredUsers = this.authService.getRegisteredUsers();
   }
 
+  // Controlla i criteri di sicurezza della password
   validatePassword(password: string) {
     this.isLengthValid = password.length >= 8;
     this.hasNumberOrSymbol = /[\d\W]/.test(password); 
     this.hasUppercase = /[A-Z]/.test(password);
   }
 
+  // Funzione chiamata per registrare un nuovo manager
   register() {
     if (!this.email || !this.password) {
       alert('Inserisci email e password');
@@ -89,6 +98,7 @@ export class RegisterPageManager implements OnInit {
     this.router.navigate(['/personal-area']);
   }
 
+  // Pulisce i dati e ritorna alla pagina di login
   logout() {
     this.authService.clearUser();
     this.isRegistered = false;
@@ -98,6 +108,7 @@ export class RegisterPageManager implements OnInit {
     this.router.navigate(['/login']);
   }
 
+  // Torna indietro alla pagina di registrazione principale
   goBack() {
     this.router.navigate(['/register']);
   }

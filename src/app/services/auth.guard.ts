@@ -10,6 +10,7 @@ import { HttpClient } from '@angular/common/http';
 export class AuthGuard implements CanActivate {
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Metodo chiamato dal router per decidere se permettere l'accesso a una rotta
   canActivate(): boolean {
     if (this.authService.isLoggedIn) {
       return true;

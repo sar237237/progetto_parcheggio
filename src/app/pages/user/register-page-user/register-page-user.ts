@@ -12,48 +12,62 @@ import { Router } from '@angular/router';
   styleUrls: ['./register-page-user.css']
 })
 export class RegisterPageUser implements OnInit {
+   // Variabili i dati di input dell'utente
   nome = '';
   cognome = '';
   email = '';
   password = '';
   confirmPassword = '';
+
+  // Variabili per gestire la visualizzazione delle password
   showPassword = false;
   showConfirmPassword = false;
+
+  // Stato della registrazione
   isRegistered = false;
 
+  // Variabili per validazione password
   isLengthValid = false;
   hasNumberOrSymbol = false;
   hasUppercase = false;
 
+  // Altri dati selezionati dall'utente
   selectedCarSize: 'utilitaria' | 'suv' | null = null;
   selectedCity: string = '';
 
+  // Lista degli utenti registrati caricata dal servizio
   registeredUsers: { email: string; password: string }[] = [];
 
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Metodo chiamato all'inizializzazione del componente
   ngOnInit() {
     this.loadUsers();
   }
 
+  // Carica la lista degli utenti registrati dal servizio di autenticazione
   loadUsers() {
     this.registeredUsers = this.authService.getRegisteredUsers();
   }
 
+  // Mostra/nasconde la password nel campo input
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
   }
 
+  // Mostra/nasconde la password di conferma
   toggleConfirmPasswordVisibility() {
     this.showConfirmPassword = !this.showConfirmPassword;
   }
 
+  // Valida la password in base a criteri: lunghezza, presenza di numeri/simboli e lettere maiuscole
   validatePassword(password: string) {
     this.isLengthValid = password.length >= 8;
     this.hasNumberOrSymbol = /[\d\W]/.test(password);
     this.hasUppercase = /[A-Z]/.test(password);
   }
 
+  // Funzione principale per gestire la registrazione dell'utente
   register() {
     if (!this.email || !this.password) {
       alert('Inserisci email e password');
@@ -93,10 +107,12 @@ export class RegisterPageUser implements OnInit {
     this.router.navigate(['/personal-area']);
   }
 
+  // Naviga alla pagina di login
   goLogin() {
     this.router.navigate(['/login']);
   }
 
+  // Resetta i dati utente e torna alla pagina login
   logout() {
     this.authService.clearUser();
     this.isRegistered = false;
@@ -110,6 +126,7 @@ export class RegisterPageUser implements OnInit {
     this.router.navigate(['/login']);
   }
 
+  // Torna alla pagina di registrazione generica
   goBack() {
     this.router.navigate(['/register']);
   }

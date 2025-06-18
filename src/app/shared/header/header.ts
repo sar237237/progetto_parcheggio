@@ -18,35 +18,41 @@ export class HeaderComponent {
   activeTab: 'login' | 'register' = 'login';
   currentTheme: 'day' | 'night' = 'day'; 
   
-  constructor(private router: Router, private authService: AuthService, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object) {
+  constructor(private router: Router, private authService: AuthService, private renderer: Renderer2, 
+    @Inject(PLATFORM_ID) private platformId: Object) {
   if (isPlatformBrowser(this.platformId)) {
      // this.currentTheme = document.body.classList.contains('dark-theme') ? 'night' : 'day';
      }
     }
 
+  // Naviga alla home page
   goHome() {
     console.log('Navigazione home...');
     this.router.navigate(['/']);
   }
 
+  // Naviga alla pagina di login
   goToLogin() {
     console.log('Navigazione a /login forzata');
     this.router.navigate(['/login']);
   }
 
+  // Naviga alla pagina di registrazione user
   goToRegisterUser() {
     this.router.navigate(['/register-user']);
   }
 
+  // Naviga alla pagina di registrazione manager
   goToRegisterManager() {
     this.router.navigate(['/register-manager']);
   }
 
+  // Naviga alla pagina di scelta registrazione (user o manager)
   goToRegisterSelection() {
     this.router.navigate(['/register']);
   }
 
-
+  // Cambia il tema dell'app aggiungendo o rimuovendo la classe 'dark-theme' al body
   toggleTheme() {
     const body = document.body;
     if (body.classList.contains('dark-theme')) {
@@ -58,6 +64,7 @@ export class HeaderComponent {
     }
   }
 
+  // Cambia il tab attivo (login o registrazione) e naviga di conseguenza
   onSelect(tab: 'login' | 'register') {
     this.activeTab = tab;
     console.log('Tab selezionato:', tab);
@@ -68,6 +75,7 @@ export class HeaderComponent {
     }
   }
 
+  // Imposta direttamente il tema (day o night) e aggiorna la classe sul body
   setTheme(theme: 'day' | 'night') {
     this.currentTheme = theme;
     const body = document.body;

@@ -21,15 +21,18 @@ export class ForgotPassword {
 
   constructor(private authService: AuthService, private router: Router) {}
 
+  // Metodo per la nuova password
   recoverPassword() {
     this.message = 'Inserisci la nuova password';
     this.passwordResetStep = true;
   }
 
+  // Metodo per tornare alla pagina di login  
   goToLogin() {
     this.router.navigate(['/login']);
   }
 
+  // Metodo per validare e resettare la password dell'utente
   resetPassword() {
     const password = this.newPassword;
 

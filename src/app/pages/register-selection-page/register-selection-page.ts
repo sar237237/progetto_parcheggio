@@ -14,10 +14,12 @@ export class RegisterSelectionPage {
 
   constructor(private router: Router) {}
 
+  // Metodo per impostare l'opzione selezionata in base all'input dell'utente
   selectOption(option: 'manager' | 'user') {
     this.selectedOption = option;
   }
 
+  // Metodo chiamato per procedere alla pagina di registrazione corrispondente all'opzione selezionata
   prosegui() {
     if (this.selectedOption === 'manager') {
       this.router.navigate(['/register-manager']);

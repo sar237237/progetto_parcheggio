@@ -46,6 +46,7 @@ export class LoginPage implements OnInit, OnDestroy {
     }
   }
 
+  // Carica la lista utenti da AuthService 
   loadUsers() {
     this.registeredUsers = this.authService.getRegisteredUsers();
     if (this.registeredUsers.length === 0) {
@@ -56,6 +57,7 @@ export class LoginPage implements OnInit, OnDestroy {
     }
   }
 
+  // Forza il logout cancellando dati e resetta lo stato di login
   forceLogout() {
     this.isLoggedIn = false;
     this.clearLocalStorage();
@@ -65,60 +67,36 @@ export class LoginPage implements OnInit, OnDestroy {
     this.lastAccessDate = null;
   }
 
-/*  login() {
-    if (this.email && this.password) {
-      const user = this.registeredUsers.find(
-        u => u.email === this.email && u.password === this.password
-      );
-
-      if (user) {
-        this.isLoggedIn = true;
-
-        const now = new Date();
-        localStorage.setItem('last-login', now.toISOString());
-
-        if (this.rememberMe) {
-          localStorage.setItem('login-email', this.email);
-          localStorage.removeItem('login-password');
-        } else {
-          this.clearLocalStorage();
-        }
-
-        this.authService.setUser(this.email, now.toISOString());
-        this.password = '';
-        this.router.navigate(['/personal-area-manager']);
-
-      } else {
-        alert('Email o password errati');
-      }
-    }
-  }
-*/
-
+  // Metodo di login che chiama il servizio AuthService per autenticare
   login() {
     if (this.email && this.password) {
       this.authService.login(this.email, this.password);
     }
   }
 
+  // Rimuove le informazioni di login salvate in localStorage
   clearLocalStorage() {
     localStorage.removeItem('login-email');
     localStorage.removeItem('login-password');
     localStorage.removeItem('last-login');
   }
 
+  // Abilita o disabilita la visibilità della password nel campo input
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
   }
 
+  // Naviga alla pagina di registrazione manager
   switchToRegister() {
     this.router.navigate(['/register-manager']);
   }
 
+  // Naviga alla pagina di login
   goLogin() {
     this.router.navigate(['/login']);
   }
 
+  // Naviga alla pagina di recupero password
   goToForgotPassword() {
     this.router.navigate(['/forgot-password']);
   }
