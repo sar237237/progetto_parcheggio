@@ -28,7 +28,7 @@
         <!-- Password -->
         <div class="form-floating password-wrapper">
           <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" 
-            [(ngModel)]="password" required placeholder=" "/>
+            [(ngModel)]="password" (ngModelChange)="validatePassword($event)" required placeholder=" "/>
           <label for="password">Password</label>
 
            <!-- Icone occhio per mostrare/nascondere password -->
@@ -52,9 +52,15 @@
 
         <!-- Requisiti password -->
         <div class="password-requirements" style="margin-bottom: 1rem;">
-          <div [class.valid]="isLengthValid"><span class="checkmark"></span> Almeno 8 caratteri</div>
-          <div [class.valid]="hasNumberOrSymbol"><span class="checkmark"></span> Almeno un numero o un simbolo</div>
-          <div [class.valid]="hasUppercase"><span class="checkmark"></span> Almeno una lettera maiuscola</div>
+          <div [class.valid]="isLengthValid">
+            <span class="checkmark">{{ isLengthValid ? '✔' : '' }}</span> Almeno 8 caratteri
+          </div>
+          <div [class.valid]="hasNumberOrSymbol">
+            <span class="checkmark">{{ hasNumberOrSymbol ? '✔' : '' }}</span> Almeno un numero o un simbolo
+          </div>
+          <div [class.valid]="hasUppercase">
+            <span class="checkmark">{{ hasUppercase ? '✔' : '' }}</span> Almeno una lettera maiuscola
+          </div>
         </div>
 
         <!-- Conferma Password -->
