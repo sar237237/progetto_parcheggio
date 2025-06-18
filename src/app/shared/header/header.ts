@@ -30,16 +30,8 @@ export class HeaderComponent {
   }
 
   goToLogin() {
-    if (this.authService.isLoggedIn) {
-      const userType = this.authService.getUserType(); 
-      if (userType === 'user') {
-        this.router.navigate(['/user']);
-      } else if (userType === 'manager') {
-        this.router.navigate(['/manager']);
-      }
-    } else {
-      this.router.navigate(['/login']);
-    }
+    console.log('Navigazione a /login forzata');
+    this.router.navigate(['/login']);
   }
 
   goToRegisterUser() {
@@ -68,6 +60,7 @@ export class HeaderComponent {
 
   onSelect(tab: 'login' | 'register') {
     this.activeTab = tab;
+    console.log('Tab selezionato:', tab);
     if (tab === 'login') {
       this.goToLogin();
     } else if (tab === 'register') {

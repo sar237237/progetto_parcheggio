@@ -13,10 +13,20 @@ import { Router } from '@angular/router';
 })
 
 export class RegisterPageUser implements OnInit {
+  nome = '';
+  cognome = '';
   email = '';
-  password = '';  
+  password = ''; 
+  confirmPassword = ''; 
   showPassword = false;
   isRegistered = false;
+
+  isLengthValid = false;
+  hasNumberOrSymbol = false;
+  hasUppercase = false;
+
+  selectedCarSize: 'utilitaria' | 'suv' | null = null;
+  selectedCity: string = '';
 
   registeredUsers: { email: string; password: string }[] = [];
   
@@ -34,9 +44,21 @@ export class RegisterPageUser implements OnInit {
     this.showPassword = !this.showPassword;
   }
 
-  register() { 
+  register() {
     if (!this.email || !this.password) {
       alert('Inserisci email e password');
+      return;
+    }
+
+    this.validatePassword(this.password);
+
+    if (!this.isLengthValid || !this.hasNumberOrSymbol || !this.hasUppercase) {
+      alert('La password non rispetta tutti i criteri di sicurezza');
+      return;
+    }
+
+    if (this.password !== this.confirmPassword) {
+      alert('Le password non coincidono');
       return;
     }
 
@@ -70,6 +92,21 @@ export class RegisterPageUser implements OnInit {
     this.isRegistered = false;
     this.email = '';
     this.password = '';
+    this.confirmPassword = '';
+    this.nome = '';
+    this.cognome = '';
+    this.selectedCarSize = null;
+    this.selectedCity = '';
     this.router.navigate(['/login']);
+  }
+
+  goBack() {
+    this.router.navigate(['/register']);
+  }
+
+  validatePassword(password: string) {
+    this.isLengthValid = password.length >= 8;
+    this.hasNumberOrSymbol = /[\d\W]/.test(password); 
+    this.hasUppercase = /[A-Z]/.test(password);
   }
 }

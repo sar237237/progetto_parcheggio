@@ -1,22 +1,51 @@
 <div class="personal-area-container">
-  <h2 *ngIf="!isLoggedIn">Accedi a ParKing</h2>
+  <h2 *ngIf="!isLoggedIn">Inserisci le tue credenziali</h2>
 
-  <div *ngIf="!isLoggedIn">
-    <div class="form-group">
-      <input type="email" [(ngModel)]="email" placeholder="Inserisci email" />
+  <form *ngIf="!isLoggedIn" #loginForm="ngForm" (ngSubmit)="login()">
+    <div class="form-floating">
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            required
+            placeholder=" " 
+          />
+          <label for="email">Email</label>
     </div>
 
-    <div class="form-group">
-      <div class="password-wrapper">
-        <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" placeholder="Inserisci password" />
-        <span class="toggle-eye" (click)="togglePasswordVisibility()">👁️</span>
+    <div class="form-floating password-wrapper">
+      <input 
+        [type]="showPassword ? 'text' : 'password'" 
+        id="password" 
+        name="password" 
+        [(ngModel)]="password" 
+        required 
+        placeholder=" " 
+      />
+      <label for="password">Password</label>
+      
+      <div class="toggle" [attr.data-state]="showPassword ? 'visible' : 'hidden'" (click)="togglePasswordVisibility()">
+        <svg xmlns="http://www.w3.org/2000/svg" class="eye" width="24" height="24" viewBox="0 0 32 32">
+          <path
+            d="M30 16s-6.268 7-14 7-14-7-14-7 6.268-7 14-7 14 7 14 7z"
+            fill="#cb6ce6"
+            stroke="white"
+            stroke-width="2"
+            fill-rule="evenodd"
+          />
+          <circle cx="16" cy="16" r="3" fill="white" />
+          <path *ngIf="!showPassword" d="M28 4 L4 28" stroke="white" stroke-width="3" />
+        </svg>
       </div>
     </div>
 
-    <button (click)="login()">LOGIN</button>
+    <div class="forgot-password-link" (click)="goToForgotPassword()">
+      Password dimenticata?
+    </div>
 
-    <p class="register-text">
-      <a routerLink="/register-manager" style="text-decoration:none; cursor:pointer;">Registrati ora e scopri i vantaggi!</a>
-    </p>
-  </div>
+    <button class="login-button" type="submit">ACCESSO</button>
+  </form>
+
+  <div id="message" *ngIf="errorMessage" [style.color]="'red'">{{ errorMessage }}</div>
 </div>

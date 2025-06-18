@@ -1,24 +1,136 @@
 <div class="personal-area-container">
-  <h2 *ngIf="!isRegistered">Registrati a ParKing</h2>
+  <div class="back-link" (click)="goBack()">← Indietro</div>
+  
+  <h2 *ngIf="!isRegistered">Registrati come Gestore</h2>
   <h2 class="access-title active" *ngIf="isRegistered">Sei loggato a ParKing</h2>
 
-  <div *ngIf="!isRegistered" class="login-form">
-    <div class="form-group">
-      <input type="email" [(ngModel)]="email" placeholder="Inserisci email" />
-    </div>
+  <div class="content-container">
+    <form *ngIf="!isRegistered" (ngSubmit)="register()" class="form-grid">
+      <div class="form-left">
+        <div class="form-floating">
+          <input id="nome" type="text" name="nome" [(ngModel)]="nome" required placeholder=" " />
+          <label for="nome">Nome</label>
+        </div>
 
-    <div class="form-group">
-      <div class="password-wrapper">
-        <input [type]="showPassword ? 'text' : 'password'" [(ngModel)]="password" placeholder="Inserisci password" />
-        <span class="toggle-eye" (click)="togglePasswordVisibility()">👁️</span>
+        <div class="form-floating">
+          <input id="cognome" type="text" name="cognome" [(ngModel)]="cognome" required placeholder=" " />
+          <label for="cognome">Cognome</label>
+        </div>
+
+        <div class="form-floating">
+          <input id="indirizzo" type="text" name="indirizzo" [(ngModel)]="indirizzo" required placeholder=" " />
+          <label for="indirizzo">Indirizzo</label>
+        </div>
+
+        <div class="form-floating">
+          <input id="cf" type="text" name="cf" [(ngModel)]="codiceFiscale" required placeholder=" " />
+          <label for="cf">Codice Fiscale</label>
+        </div>
+
+        <div class="form-floating">
+          <input id="piva" type="text" name="piva" [(ngModel)]="piva" required placeholder=" " />
+          <label for="piva">P.IVA</label>
+        </div>
+
+        <div class="form-floating">
+          <input id="ragione-sociale" type="text" name="ragioneSociale" [(ngModel)]="ragioneSociale" required placeholder=" " />
+          <label for="ragione-sociale">Ragione Sociale</label>
+        </div>
       </div>
-    </div>
+      
+      <div class="form-right">
+        <div class="form-floating">
+          <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" " />
+          <label for="email">Email</label>
+        </div>
 
-    <button (click)="register()">REGISTRATI</button>
+        <!-- Password -->
+        <div class="form-floating">
+          <div class="password-input-wrapper" style="position: relative;">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              required
+              placeholder=" "
+            />
+            <label for="password">Password</label>
+            <button
+              type="button"
+              (click)="showPassword = !showPassword"
+              class="eye-toggle"
+              aria-label="Toggle password visibility"
+              style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;"
+            >
+              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            </button>
+          </div>
+        </div>
 
-    <p class="register-text">
-      <a routerLink="/login" (click)="goLogin()">Hai già un account? Accedi qui!</a>
-    </p>
+        <!-- Condizioni password -->
+        <div class="password-requirements" style="margin-bottom: 1rem;">
+          <div [class.valid]="isLengthValid">
+            <span class="checkmark"></span> Almeno 8 caratteri
+          </div>
+          <div [class.valid]="hasNumberOrSymbol">
+            <span class="checkmark"></span> Almeno un numero o un simbolo
+          </div>
+          <div [class.valid]="hasUppercase">
+            <span class="checkmark"></span> Almeno una lettera maiuscola
+          </div>
+        </div>
+
+        <!-- Conferma Password -->
+        <div class="form-floating">
+          <div class="password-input-wrapper" style="position: relative;">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              required
+              placeholder=" "
+            />
+            <label for="confirmPassword">Conferma Password</label>
+            <button
+              type="button"
+              (click)="showConfirmPassword = !showConfirmPassword"
+              class="eye-toggle"
+              aria-label="Toggle confirm password visibility"
+              style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;"
+            >
+              <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-floating">
+          <input id="nickname" type="text" name="nickname" [(ngModel)]="nickname" required placeholder=" " />
+          <label for="nickname">Nickname</label>
+        </div>
+      </div>
+
+      <div class="button-wrapper">
+        <button class="register-button" type="submit">REGISTRATI</button>
+      </div>
+    </form>
   </div>
 
   <div *ngIf="isRegistered" class="welcome">
