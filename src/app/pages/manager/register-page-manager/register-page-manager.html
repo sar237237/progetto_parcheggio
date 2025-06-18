@@ -128,6 +128,20 @@
         <div class="form-floating">
           <input id="nickname" type="text" name="nickname" [(ngModel)]="nickname" required placeholder=" "/>
           <label for="nickname">Nickname</label>
+
+          <!-- Icona di info -->
+          <button type="button" class="info-icon" (click)="showNicknameInfo = true" aria-label="Informazioni sul nickname">
+            <span>i</span>
+          </button>
+        </div>
+
+        <!-- Popup modale info nickname -->
+        <div class="modal-backdrop" *ngIf="showNicknameInfo" (click)="showNicknameInfo = false"></div>
+        <div class="modal-popup" *ngIf="showNicknameInfo" role="dialog" aria-modal="true" aria-labelledby="nicknameInfoTitle">
+          <h3 id="nicknameInfoTitle">Nickname</h3>
+          <p>Il nickname rappresenta la tua identità di gestore all'interno della piattaforma.<br>
+          È il marchio attraverso il quale gli utenti identificheranno i tuoi parcheggi e il tuo servizio. Scegli con cura!</p>
+          <button class="modal-close-button" (click)="showNicknameInfo = false">Ho capito</button>
         </div>
       </div>
 
