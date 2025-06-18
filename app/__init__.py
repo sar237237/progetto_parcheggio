@@ -89,4 +89,6 @@ def create_app():
 
     api.init_app(app)
 
+    cors = CORS(app, resources={r"/*": {"origins": "*"}})
+
     return app
