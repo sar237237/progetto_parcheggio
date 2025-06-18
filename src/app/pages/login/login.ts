@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service'; 
 import { Router } from '@angular/router';
 import { RouterModule } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
 
 @Component({
   selector: 'app-login-page',
@@ -26,6 +27,7 @@ export class LoginPage implements OnInit, OnDestroy {
   registeredUsers: { email: string; password: string }[] = [];
 
   lastAccessDate: string | null = null;
+  errorMessage: string | null = null;
   
   constructor(
     private http: HttpClient,
@@ -63,7 +65,7 @@ export class LoginPage implements OnInit, OnDestroy {
     this.lastAccessDate = null;
   }
 
-  login() {
+/*  login() {
     if (this.email && this.password) {
       const user = this.registeredUsers.find(
         u => u.email === this.email && u.password === this.password
@@ -91,7 +93,14 @@ export class LoginPage implements OnInit, OnDestroy {
       }
     }
   }
-  
+*/
+
+  login() {
+    if (this.email && this.password) {
+      this.authService.login(this.email, this.password);
+    }
+  }
+
   clearLocalStorage() {
     localStorage.removeItem('login-email');
     localStorage.removeItem('login-password');

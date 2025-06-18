@@ -1,6 +1,11 @@
-import { Injectable } from '@angular/core'; 
+import { Injectable, isDevMode } from '@angular/core'; 
 import { BehaviorSubject } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { RegisterPageManager } from '../pages/manager/register-page-manager/register-page-manager';
+import { RegisterPageUser } from '../pages/user/register-page-user/register-page-user';
+import { PersonalAreaManager } from '../pages/manager/personal-area-manager/personal-area-manager';
+import { PersonalAreaUser } from '../pages/user/personal-area-user/personal-area-user';
 
 @Injectable({
   providedIn: 'root'  
@@ -15,7 +20,9 @@ export class AuthService {
 
   private registeredUsersKey = 'registeredUsers';
 
-  constructor(private http: HttpClient) {
+  private baseURL = "/login"
+
+  constructor(private http: HttpClient, private router: Router) {
     this.restoreUserFromStorage();
   }
 
@@ -41,6 +48,8 @@ export class AuthService {
 
     localStorage.removeItem('userEmail');
     localStorage.removeItem('lastAccess');
+    localStorage.removeItem('user');  
+    localStorage.removeItem('userType');
   }
 
   restoreUserFromStorage() {
@@ -73,5 +82,38 @@ export class AuthService {
 
   getUserType(): 'user' | 'manager' | null {
     return localStorage.getItem('userType') as 'user' | 'manager' | null;
+  }
+ 
+  login(email: string, password: string): void {
+    isDevMode();
+    this.http.post<any>(isDevMode() ? 'http://localhost:5001/login' : '/api/login', { email, password }).subscribe(
+      response => {
+        if (response.status === 'success') {
+          // Salva dati utente nel localStorage
+          localStorage.setItem('userEmail', email);
+          localStorage.setItem('lastAccess', new Date().toISOString());
+          localStorage.setItem('user', JSON.stringify(response));
+          localStorage.setItem('userType', response.role === 'gestore' ? 'manager' : 'user');
+
+          // Aggiorna lo stato nell'app
+          this.emailSource.next(email);
+          this.lastAccessSource.next(new Date().toISOString());
+
+          // Reindirizzamento in base al ruolo
+          if (response.role === 'gestore') {
+            this.router.navigate(['../pages/user/register-page-user/register-page-user']);
+          } else if (response.role === 'utilizzatore') {
+            this.router.navigate(['../pages/user/register-page-user/register-page-user']);
+          } else {
+            alert('Ruolo non riconosciuto');
+          }
+        } else {
+          alert('Errore nel login');
+        }
+      },
+      error => {
+        alert('Login fallito: ' + (error.error?.message || error.message));
+      }
+    );
   }
 }

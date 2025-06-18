@@ -8,6 +8,7 @@ import { RegisterPageUser } from './pages/user/register-page-user/register-page-
 import { PersonalAreaManager } from './pages/manager/personal-area-manager/personal-area-manager';
 import { PersonalAreaUser } from './pages/user/personal-area-user/personal-area-user';
 import { RegisterSelectionPage } from './pages/register-selection-page/register-selection-page';
+import { ForgotPassword } from './pages/forgot-password/forgot-password';
 
 const InlineHomeComponent = Component({
   selector: 'app-inline-home',
@@ -23,6 +24,6 @@ export const routes: Routes = [
   { path: 'personal-area-manager', component: PersonalAreaManager, canActivate: [AuthGuard] },
   { path: 'personal-area-user', component: PersonalAreaUser, canActivate: [AuthGuard] },
   { path: 'register', component: RegisterSelectionPage },
-  { path: 'forgot-password', loadComponent: () => import('./pages/forgot-password/forgot-password').then(m => m.ForgotPassword) },
+  { path: 'forgot-password', component: ForgotPassword },
   { path: '**', redirectTo: 'login' }
 ];

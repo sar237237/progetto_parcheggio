@@ -1,7 +1,19 @@
 <div class="register-selection-container">
   <h2>Come vuoi registrarti?</h2>
   <div class="register-options">
-    <button (click)="goToUserRegister()">Come Utente</button>
-    <button (click)="goToManagerRegister()">Come Manager</button>
+    <div class="option-box" (click)="selectOption('manager')" [class.selected]="selectedOption === 'manager'">
+      <div class="overlay" *ngIf="selectedOption !== 'manager'">
+        <h3>GESTORE</h3>
+        <p>Voglio offrire un servizio prenotazione parcheggio</p>
+      </div>
+    </div>
+    <div class="option-box" (click)="selectOption('user')" [class.selected]="selectedOption === 'user'">
+      <div class="overlay" *ngIf="selectedOption !== 'user'">
+        <h3>UTILIZZATORE</h3>
+        <p>Voglio usufruire del servizio prenotazione parcheggio</p>
+      </div>
+    </div>
   </div>
+
+  <button *ngIf="selectedOption" class="prosegui-button" (click)="prosegui()">PROSEGUI</button>
 </div>

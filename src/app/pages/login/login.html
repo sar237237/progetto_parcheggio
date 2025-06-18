@@ -1,7 +1,7 @@
 <div class="personal-area-container">
   <h2 *ngIf="!isLoggedIn">Inserisci le tue credenziali</h2>
 
-  <form *ngIf="!isLoggedIn" (ngSubmit)="login()">
+  <form *ngIf="!isLoggedIn" #loginForm="ngForm" (ngSubmit)="login()">
     <div class="form-floating">
           <input
             id="email"
@@ -44,6 +44,8 @@
       Password dimenticata?
     </div>
 
-    <button class="login-button" (click)="login()">ACCESSO</button>
+    <button class="login-button" type="submit">ACCESSO</button>
   </form>
+
+  <div id="message" *ngIf="errorMessage" [style.color]="'red'">{{ errorMessage }}</div>
 </div>

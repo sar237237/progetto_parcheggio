@@ -21,6 +21,10 @@ export class RegisterPageUser implements OnInit {
   showPassword = false;
   isRegistered = false;
 
+  isLengthValid = false;
+  hasNumberOrSymbol = false;
+  hasUppercase = false;
+
   selectedCarSize: 'utilitaria' | 'suv' | null = null;
   selectedCity: string = '';
 
@@ -40,19 +44,26 @@ export class RegisterPageUser implements OnInit {
     this.showPassword = !this.showPassword;
   }
 
-  register() { 
+  register() {
     if (!this.email || !this.password) {
       alert('Inserisci email e password');
       return;
     }
 
-    if (this.password.length < 8) {
-      alert('La password deve contenere almeno 8 caratteri');
+    this.validatePassword(this.password);
+
+    if (!this.isLengthValid || !this.hasNumberOrSymbol || !this.hasUppercase) {
+      alert('La password non rispetta tutti i criteri di sicurezza');
       return;
     }
 
     if (this.password !== this.confirmPassword) {
       alert('Le password non coincidono');
+      return;
+    }
+
+    if (this.password.length < 8) {
+      alert('La password deve contenere almeno 8 caratteri');
       return;
     }
 
@@ -62,7 +73,7 @@ export class RegisterPageUser implements OnInit {
       return;
     }
 
-    const newUser = { nome: this.nome, cognome: this.cognome, email: this.email, password: this.password, tipo: 'user', dimensioneAuto: this.selectedCarSize, citta: this.selectedCity };
+    const newUser = { email: this.email, password: this.password };
     this.registeredUsers.push(newUser);
     this.authService.setRegisteredUsers(this.registeredUsers);
 
@@ -91,5 +102,11 @@ export class RegisterPageUser implements OnInit {
 
   goBack() {
     this.router.navigate(['/register']);
+  }
+
+  validatePassword(password: string) {
+    this.isLengthValid = password.length >= 8;
+    this.hasNumberOrSymbol = /[\d\W]/.test(password); 
+    this.hasUppercase = /[A-Z]/.test(password);
   }
 }

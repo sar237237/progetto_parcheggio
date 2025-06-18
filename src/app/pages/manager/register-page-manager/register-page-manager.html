@@ -40,32 +40,85 @@
       
       <div class="form-right">
         <div class="form-floating">
-              <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" " />
-              <label for="email">Email</label>
+          <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" " />
+          <label for="email">Email</label>
         </div>
 
-        <div class="form-floating password-wrapper">
-          <input [type]="showPassword ? 'text' : 'password'" id="password"  name="password" [(ngModel)]="password" required placeholder=" "/>
-          <label for="password">Password</label>
-
-          <div class="toggle" [attr.data-state]="showPassword ? 'visible' : 'hidden'" (click)="togglePasswordVisibility()">
-            <svg xmlns="http://www.w3.org/2000/svg" class="eye" width="24" height="24" viewBox="0 0 32 32">
-              <path
-                d="M30 16s-6.268 7-14 7-14-7-14-7 6.268-7 14-7 14 7 14 7z"
-                fill="#cb6ce6"
-                stroke="white"
-                stroke-width="2"
-                fill-rule="evenodd"
-              />
-              <circle cx="16" cy="16" r="3" fill="white" />
-              <path *ngIf="!showPassword" d="M28 4 L4 28" stroke="white" stroke-width="3" />
+        <!-- Password -->
+        <div class="form-floating">
+          <div class="password-input-wrapper" style="position: relative;">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              id="password"
+              name="password"
+              [(ngModel)]="password"
+              required
+              placeholder=" "
+            />
+            <label for="password">Password</label>
+            <button
+              type="button"
+              (click)="showPassword = !showPassword"
+              class="eye-toggle"
+              aria-label="Toggle password visibility"
+              style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;"
+            >
+              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
             </svg>
+            <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            </button>
           </div>
         </div>
 
+        <!-- Condizioni password -->
+        <div class="password-requirements" style="margin-bottom: 1rem;">
+          <div [class.valid]="isLengthValid">
+            <span class="checkmark"></span> Almeno 8 caratteri
+          </div>
+          <div [class.valid]="hasNumberOrSymbol">
+            <span class="checkmark"></span> Almeno un numero o un simbolo
+          </div>
+          <div [class.valid]="hasUppercase">
+            <span class="checkmark"></span> Almeno una lettera maiuscola
+          </div>
+        </div>
+
+        <!-- Conferma Password -->
         <div class="form-floating">
-          <input [type]="showPassword ? 'text' : 'password'" id="confirmPassword" name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder=" " />
-          <label for="confirmPassword">Conferma Password</label>
+          <div class="password-input-wrapper" style="position: relative;">
+            <input
+              [type]="showConfirmPassword ? 'text' : 'password'"
+              id="confirmPassword"
+              name="confirmPassword"
+              [(ngModel)]="confirmPassword"
+              required
+              placeholder=" "
+            />
+            <label for="confirmPassword">Conferma Password</label>
+            <button
+              type="button"
+              (click)="showConfirmPassword = !showConfirmPassword"
+              class="eye-toggle"
+              aria-label="Toggle confirm password visibility"
+              style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;"
+            >
+              <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            </button>
+          </div>
         </div>
 
         <div class="form-floating">
@@ -75,7 +128,7 @@
       </div>
 
       <div class="button-wrapper">
-        <button class="register-button" (click)="register()">REGISTRATI</button>
+        <button class="register-button" type="submit">REGISTRATI</button>
       </div>
     </form>
   </div>

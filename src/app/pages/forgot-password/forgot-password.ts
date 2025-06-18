@@ -14,22 +14,54 @@ import { Router } from '@angular/router';
 })
 export class ForgotPassword {
   recoveryEmail = '';
+  newPassword = '';
+  confirmPassword = '';
   message = '';
+  passwordResetStep = false;
 
   constructor(private authService: AuthService, private router: Router) {}
 
   recoverPassword() {
-    const users = this.authService.getRegisteredUsers();
-    const user = users.find(u => u.email === this.recoveryEmail);
-
-    if (user) {
-      this.message = 'Email trovata! Riceverai le istruzioni per il reset.';
-    } else {
-      this.message = 'Email non trovata. Riprova.';
-    }
+    this.message = 'Inserisci la nuova password';
+    this.passwordResetStep = true;
   }
 
   goToLogin() {
     this.router.navigate(['/login']);
+  }
+
+  resetPassword() {
+    const password = this.newPassword;
+
+    const hasMinLength = password.length >= 8;
+    const hasUppercase = /[A-Z]/.test(password);
+    const hasNumberOrSymbol = /[\d\W]/.test(password);
+
+    if (!hasMinLength || !hasUppercase || !hasNumberOrSymbol) {
+      this.message = 'La password deve avere almeno 8 caratteri, una lettera maiuscola e un numero o simbolo.';
+      return;
+    }
+
+    if (this.newPassword !== this.confirmPassword) {
+      this.message = 'Le password non coincidono.';
+      return;
+    }
+
+    const users = this.authService.getRegisteredUsers();
+    const index = users.findIndex(u => u.email === this.recoveryEmail);
+
+    if (index !== -1) {
+      users[index].password = this.newPassword;
+    } else {
+      users.push({ email: this.recoveryEmail, password: this.newPassword });
+    }
+
+    this.authService.setRegisteredUsers(users);
+
+    this.message = 'Password aggiornata con successo! Ora puoi accedere.';
+    this.passwordResetStep = false;
+    this.recoveryEmail = '';
+    this.newPassword = '';
+    this.confirmPassword = '';
   }
 }

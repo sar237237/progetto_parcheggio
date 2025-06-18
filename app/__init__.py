@@ -13,7 +13,6 @@ def create_app():
     app.config['SQLALCHEMY_DATABASE_URI'] = 'postgresql://postgres:progetto@localhost:5432/parcheggio'
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    CORS(app)
     db.init_app(app)
     migrate.init_app(app, db)
     
@@ -88,5 +87,7 @@ def create_app():
     ###### FINE API
 
     api.init_app(app)
+
+    # CORS(app, resources={r"/*": {"origins": "*"}})
 
     return app

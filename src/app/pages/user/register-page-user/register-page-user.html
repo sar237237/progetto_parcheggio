@@ -34,6 +34,18 @@
           </div>
         </div>
 
+        <div class="password-requirements" style="margin-bottom: 1rem;">
+          <div [class.valid]="isLengthValid">
+            <span class="checkmark"></span> Almeno 8 caratteri
+          </div>
+          <div [class.valid]="hasNumberOrSymbol">
+            <span class="checkmark"></span> Almeno un numero o un simbolo
+          </div>
+          <div [class.valid]="hasUppercase">
+            <span class="checkmark"></span> Almeno una lettera maiuscola
+          </div>
+        </div>
+
         <div class="form-floating">
           <input [type]="showPassword ? 'text' : 'password'" id="confirmPassword" name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder=" " />
           <label for="confirmPassword">Conferma Password</label>
@@ -45,18 +57,12 @@
         <div class="radio-options">
           <label>
             <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="utilitaria" required />
-            <div class="car-option">
-              <!-- <img src="assets/images/utilitaria.png" alt="Utilitaria" /> -->
-              <span>Utilitaria</span>
-            </div>
+            <span>Utilitaria</span>
           </label>
 
           <label>
             <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="suv" />
-            <div class="car-option">
-              <!-- <img src="assets/images/suv.png" alt="SUV" /> -->
-              <span>SUV</span>
-            </div>
+            <span>SUV</span>
           </label>
         </div>
       </div>
