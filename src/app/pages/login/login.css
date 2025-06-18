@@ -144,3 +144,8 @@
 .forgot-password-link:hover {
   color: #ffddff;
 }
+
+.password-wrapper {
+  position: relative;
+  overflow: visible;
+}

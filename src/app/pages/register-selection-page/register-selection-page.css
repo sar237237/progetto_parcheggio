@@ -87,8 +87,8 @@
   cursor: pointer;
   border-radius: 20px;
   border: none;
-  background-color: #cb6ce6; /* Colore principale del login invertito */
-  color: white;               /* Testo bianco */
+  background-color: #cb6ce6; 
+  color: white;              
   font-size: 10px;
   text-align: center;
   box-shadow: 0 2px 5px rgba(203, 108, 230, 0.4);
@@ -96,6 +96,6 @@
 }
 
 .prosegui-button:hover {
-  background-color: #a339ab; /* Scurisce un po' al passaggio */
+  background-color: #a339ab; 
   color: white;
 }
