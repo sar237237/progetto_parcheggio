@@ -16,10 +16,8 @@
 
 .password-wrapper {
   position: relative;
-}
-
-.password-wrapper {
-  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .toggle {
@@ -216,3 +214,14 @@ a {
   opacity: 0.8;
 }
 
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.password-wrapper svg.eye {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: white;
+}

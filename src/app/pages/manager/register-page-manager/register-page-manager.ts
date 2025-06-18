@@ -24,7 +24,7 @@ export class RegisterPageManager implements OnInit {
   nickname = '';
 
   showPassword = false;
-  showConfirmPassword = false;
+  showConfirmPassword = false; 
 
   isRegistered = false;
 

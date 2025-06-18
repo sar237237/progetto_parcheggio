@@ -1,24 +1,24 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { AuthService } from '../../../services/auth.service'; 
+import { AuthService } from '../../../services/auth.service';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register-page-user',
   standalone: true,
-  imports: [CommonModule, FormsModule], 
+  imports: [CommonModule, FormsModule],
   templateUrl: './register-page-user.html',
   styleUrls: ['./register-page-user.css']
 })
-
 export class RegisterPageUser implements OnInit {
   nome = '';
   cognome = '';
   email = '';
-  password = ''; 
-  confirmPassword = ''; 
+  password = '';
+  confirmPassword = '';
   showPassword = false;
+  showConfirmPassword = false;
   isRegistered = false;
 
   isLengthValid = false;
@@ -29,7 +29,7 @@ export class RegisterPageUser implements OnInit {
   selectedCity: string = '';
 
   registeredUsers: { email: string; password: string }[] = [];
-  
+
   constructor(private authService: AuthService, private router: Router) {}
 
   ngOnInit() {
@@ -42,6 +42,16 @@ export class RegisterPageUser implements OnInit {
 
   togglePasswordVisibility() {
     this.showPassword = !this.showPassword;
+  }
+
+  toggleConfirmPasswordVisibility() {
+    this.showConfirmPassword = !this.showConfirmPassword;
+  }
+
+  validatePassword(password: string) {
+    this.isLengthValid = password.length >= 8;
+    this.hasNumberOrSymbol = /[\d\W]/.test(password);
+    this.hasUppercase = /[A-Z]/.test(password);
   }
 
   register() {
@@ -102,11 +112,5 @@ export class RegisterPageUser implements OnInit {
 
   goBack() {
     this.router.navigate(['/register']);
-  }
-
-  validatePassword(password: string) {
-    this.isLengthValid = password.length >= 8;
-    this.hasNumberOrSymbol = /[\d\W]/.test(password); 
-    this.hasUppercase = /[A-Z]/.test(password);
   }
 }
