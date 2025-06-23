@@ -3,6 +3,7 @@ from datetime import datetime
 from sqlalchemy import Column, Integer, String, ForeignKey, CheckConstraint
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.dialects.postgresql import NUMERIC
+import bcrypt
 
 class Gestore(db.Model):
     __tablename__ = 'Gestore'
@@ -17,7 +18,21 @@ class Gestore(db.Model):
     ind = db.Column(db.String(60))
     cap = db.Column(db.String(5))
     citta = db.Column(db.String(40))
-    passw = db.Column(db.String(40))  
+    _passw = db.Column('passw', db.String(100)) 
+
+    @property
+    def passw(self):
+        return self._passw
+
+    @passw.setter
+    def passw(self, plain_password):
+        hashed = bcrypt.hashpw(plain_password.encode('utf-8'), bcrypt.gensalt())
+        self._passw = hashed.decode('utf-8')
+
+    def check_password(self, plain_password):
+        if not self._passw:
+            return False
+        return bcrypt.checkpw(plain_password.encode('utf-8'), self._passw.encode('utf-8'))
 
 class Utilizzatore(db.Model):
     __tablename__ = 'Utilizzatore'
@@ -25,7 +40,7 @@ class Utilizzatore(db.Model):
     nome = db.Column(db.String(50))
     cogn = db.Column(db.String(50))
     email = db.Column(db.String(40), unique=True, nullable=False)
-    passw = db.Column(db.String(40))
+    _passw = db.Column('passw', db.String(100))
     targa = db.Column(db.String(10))
     tip_auto = db.Column(db.String(10))  # suv, utilitaria
     ch_gest = db.Column(db.String(50), ForeignKey('Gestore.email'))
@@ -36,6 +51,20 @@ class Utilizzatore(db.Model):
     __table_args__ = (
         CheckConstraint("tip_auto IN ('suv', 'utilitaria')", name='veicolo'),
     )
+
+    @property
+    def passw(self):
+        return self._passw
+
+    @passw.setter
+    def passw(self, plain_password):
+        hashed = bcrypt.hashpw(plain_password.encode('utf-8'), bcrypt.gensalt())
+        self._passw = hashed.decode('utf-8')
+
+    def check_password(self, plain_password):
+        if not self._passw:
+            return False
+        return bcrypt.checkpw(plain_password.encode('utf-8'), self._passw.encode('utf-8'))
 
 class Borsellino(db.Model):
     __tablename__ = 'Borsellino'
