@@ -95,8 +95,9 @@ export class AuthService {
   // Metodo di login
   login(email: string, password: string): void {
     isDevMode();
-    this.http.post<any>(isDevMode() ? 'http://localhost:5001/login' : '/api/login', { email, password }).subscribe(
+    this.http.post<any>(!isDevMode() ? 'http://localhost:5001/api/login' : 'api/login', { email, password }).subscribe(
       response => {
+        console.log(response)
         if (response.status === 'success') {
           // Salva dati utente nel localStorage
           localStorage.setItem('userEmail', email);
