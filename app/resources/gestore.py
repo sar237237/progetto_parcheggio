@@ -2,7 +2,7 @@ from flask_restful import Resource, reqparse
 from app.models.models import Gestore
 from app import db
 from flask import request
-
+import bcrypt
 
 class GestoreRegistrazione(Resource):
     def post(self):
@@ -23,6 +23,8 @@ class GestoreRegistrazione(Resource):
         # Verifica se l'email è già registrata
         if Gestore.query.filter_by(email=args['email']).first():
             return {'message': 'Email già registrata'}, 400
+
+        #hashed_password = bcrypt.hashpw(args['passw'].encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
 
         nuovo_gestore = Gestore(
             nome=args['nome'],
