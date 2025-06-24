@@ -111,7 +111,7 @@ export class AuthService {
 
           // Reindirizzamento in base al ruolo
           if (response.role === 'gestore') {
-            this.router.navigate(['../pages/user/register-page-user/register-page-user']);
+            this.router.navigate(['../pages/manager/register-page-manager/register-page-manager']);
           } else if (response.role === 'utilizzatore') {
             this.router.navigate(['../pages/user/register-page-user/register-page-user']);
           } else {
