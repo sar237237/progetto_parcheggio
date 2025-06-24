@@ -1,0 +1,3 @@
+pip install flask-jwt-extended
+ pip install bcrypt
+glpat-Pykfftt_4SeU5C8V-jZM
