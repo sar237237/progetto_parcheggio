@@ -144,4 +144,23 @@ export class AuthService {
 
     return this.http.post<any>(url, userData);
   }
+
+  // Metodo di registrazione per i gestori
+  registerManager(managerData: {
+    nome: string;
+    cogn: string;
+    email: string;
+    rag_soc: string;
+    p_iva: string;
+    cod_fis: string;
+    nick: string;
+    ind: string;
+    cap: string;
+    citta: string;
+    passw: string;
+  }) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/gestori' : '/api/gestori';
+
+    return this.http.post<any>(url, managerData);
+  }
 }
