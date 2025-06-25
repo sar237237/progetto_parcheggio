@@ -163,4 +163,14 @@ export class AuthService {
 
     return this.http.post<any>(url, managerData);
   }
+
+  getCities() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/elencocitta' : '/api/elencocitta';
+    return this.http.get<{ citta: string[] }>(url);
+  }
+
+  getManagersByCity(city: string) {
+    const url = !isDevMode() ? `http://localhost:5001/api/listagest/${city}` : `/api/listagest/${city}`;
+    return this.http.get<{ gestori: any[] }>(url);
+  }
 }

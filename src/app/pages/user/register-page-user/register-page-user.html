@@ -107,17 +107,22 @@
       <!-- Selezione città -->
       <div class="form-column right-column">
         <h3>Scelta gestore</h3>
-        <div class="city-search">
-          <div class="input-wrapper">
-            <svg xmlns="http://www.w3.org/2000/svg" class="search-icon" width="20" height="20" 
-              viewBox="0 0 24 24">
-              <path d="M10,2A8,8 0 0,1 18,10C18,11.85 17.31,13.55 16.19,14.87L21.71,20.39L20.29,
-                21.81L14.77,16.29C13.45,17.41 11.75,18.1 10,18.1A8,8 0 0,1 10,2M10,4A6,6 0 0,0 10,16A6,
-                6 0 0,0 10,4Z"/>
-            </svg>
-            <input type="text" [(ngModel)]="selectedCity" name="citta" placeholder="Cerca per città"/>
-          </div>
-          <div class="underline"></div>
+        <!-- Selezione città -->
+        <div class="form-floating">
+          <select id="city-select" [(ngModel)]="selectedCity" name="selectedCity" (change)="onCitySelected()" required>
+            <option value="" disabled selected>-- Seleziona una città --</option>
+            <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+          </select>
+          <label for="city-select">Città</label>
+        </div>  
+
+        <!-- Selezione gestore -->
+        <div class="form-floating" *ngIf="managers.length > 0">
+          <select id="manager-select" [(ngModel)]="selectedManagerEmail" name="selectedManagerEmail" required>
+            <option value="" disabled selected>-- Scegli un gestore --</option>
+            <option *ngFor="let m of managers" [value]="m.email">{{ m.nick }}</option>
+          </select>
+          <label for="manager-select">Gestore</label>
         </div>
       </div>
 

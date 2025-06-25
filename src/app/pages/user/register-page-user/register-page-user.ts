@@ -38,11 +38,19 @@ export class RegisterPageUser implements OnInit {
   // Lista degli utenti registrati caricata dal servizio
   registeredUsers: { email: string; password: string }[] = [];
 
+  cities: string[] = [];
+  managers: { nick: string; email: string }[] = [];
+  selectedManagerEmail: string = '';
+
   constructor(private authService: AuthService, private router: Router) {}
 
   // Metodo chiamato all'inizializzazione del componente
   ngOnInit() {
     this.loadUsers();
+    this.authService.getCities().subscribe({
+      next: data => this.cities = data.citta,
+      error: err => console.error('Errore caricamento città', err)
+    });
   }
 
   // Carica la lista degli utenti registrati dal servizio di autenticazione
@@ -133,7 +141,7 @@ export class RegisterPageUser implements OnInit {
       passw: this.password,
       targa: 'AA000AA', // Sostituisci con input reale se serve
       tip_auto: this.selectedCarSize || 'utilitaria',
-      //ch_gest: 'default', // Sostituisci con codice gestore se disponibile
+      ch_gest: 'default', // Sostituisci con codice gestore se disponibile
       ind: 'via fittizia 123', // Sostituisci con input reale
       cap: '00000', // Sostituisci con input reale
       citta: this.selectedCity || 'Roma'
@@ -177,5 +185,19 @@ export class RegisterPageUser implements OnInit {
   // Torna alla pagina di registrazione generica
   goBack() {
     this.router.navigate(['/register']);
+  }
+
+  onCitySelected() {
+    if (!this.selectedCity) return;
+
+    this.authService.getManagersByCity(this.selectedCity).subscribe({
+      next: data => {
+        this.managers = data.gestori.map(g => ({ nick: g.nick, email: g.email }));
+      },
+      error: err => {
+        console.error('Errore caricamento gestori', err);
+        this.managers = [];
+      }
+    });
   }
 }

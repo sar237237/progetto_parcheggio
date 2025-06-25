@@ -15,7 +15,7 @@ export class RegisterPageManager implements OnInit {
   // Variabili del form di registrazione
   nome = '';
   cognome = '';
-  indirizzo = '';
+  citta = '';
   codiceFiscale = '';
   piva = '';
   ragioneSociale = '';
@@ -131,7 +131,7 @@ export class RegisterPageManager implements OnInit {
       p_iva: this.piva,
       cod_fis: this.codiceFiscale,
       nick: this.nickname,
-      ind: this.indirizzo,
+      ind: this.citta,
       cap: '00000', // se vuoi, rendilo un campo input
       citta: 'Roma', // idem, se serve
       passw: this.password
