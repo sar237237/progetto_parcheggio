@@ -171,9 +171,7 @@ export class AuthService {
 
   getManagersByCity(city: string) {
     const encodedCity = encodeURIComponent(city.trim());
-    const url = !isDevMode()
-      ? `http://localhost:5001/api/listagest/${encodedCity}`
-      : `/api/listagest/${encodedCity}`;
+    const url = `http://localhost:5001/api/listagest/${encodedCity}`;
     return this.http.get<{ gestori: any[] }>(url);
   }
 }
