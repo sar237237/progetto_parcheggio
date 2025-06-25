@@ -42,6 +42,10 @@ def create_app():
     from app.resources.gest_città import ListaGestoriPerCitta
     api.add_resource(ListaGestoriPerCitta, "/api/listagest/<string:citta>")
 
+    #lista città
+    from app.resources.listacitta import ListaCittaGestori
+    api.add_resource(ListaCittaGestori, "/api/elencocitta")
+
     #cambio password utilizzatore
     from app.resources.password_update import PasswordUpdate
     api.add_resource(PasswordUpdate, '/api/utilizzatori/<int:id>/password')
