@@ -53,13 +53,13 @@
         <!-- Requisiti password -->
         <div class="password-requirements" style="margin-bottom: 1rem;">
           <div [class.valid]="isLengthValid">
-            <span class="checkmark">{{ isLengthValid ? '✔' : '' }}</span> Almeno 8 caratteri
+            <span class="checkmark">{{ isLengthValid ? '' : '' }}</span> Almeno 8 caratteri
           </div>
           <div [class.valid]="hasNumberOrSymbol">
-            <span class="checkmark">{{ hasNumberOrSymbol ? '✔' : '' }}</span> Almeno un numero o un simbolo
+            <span class="checkmark">{{ hasNumberOrSymbol ? '' : '' }}</span> Almeno un numero o un simbolo
           </div>
           <div [class.valid]="hasUppercase">
-            <span class="checkmark">{{ hasUppercase ? '✔' : '' }}</span> Almeno una lettera maiuscola
+            <span class="checkmark">{{ hasUppercase ? '' : '' }}</span> Almeno una lettera maiuscola
           </div>
         </div>
 
@@ -92,15 +92,19 @@
       <!-- Dimensione auto -->
       <div class="form-center-column">
         <h5>Dimensione dell'auto da registrare</h5>
-        <div class="radio-options">
+        <div class="radio-options car-option">
           <label>
             <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="utilitaria" required/>
             <span>Utilitaria</span>
+            <img src="assets/utilitaria.svg" alt="Utilitaria" class="img-utilitaria" />
           </label>
+
           <label>
-            <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="suv"/>
+            <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="suv" />
             <span>SUV</span>
+            <img src="assets/suv.svg" alt="SUV" class="img-suv" />
           </label>
+
         </div>
       </div>
 

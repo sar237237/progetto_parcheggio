@@ -264,3 +264,63 @@ a {
   padding: 10px;
   box-sizing: border-box;
 }
+
+/* Allinea h5 verticalmente con i campi di input */
+.form-center-column h5,
+.form-right-column h5.parking-selection-title {
+  margin-top: 10px; /* o 25px se vuoi più spazio */
+  font-size: 12px;
+  font-weight: normal;
+  color: white;
+}
+
+.radio-options.car-option label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  vertical-align: middle; 
+}
+
+.radio-options.car-option img {
+  width: 32px;
+  height: auto;
+  margin-left: 30px; 
+}
+
+.img-utilitaria {
+  margin-left: 30px !important; /* ad esempio */
+}
+
+.img-suv {
+  margin-left: 55px !important; /* o quanto desideri */
+}
+
+.password-requirements {
+  font-size: 10px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.password-requirements div {
+  display: flex;
+  align-items: center;
+  margin-bottom: 4px;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+
+.password-requirements div.valid {
+  opacity: 1;
+  font-weight: bold;
+}
+
+.password-requirements .checkmark {
+  font-size: 14px;
+  margin-right: 6px;
+  color: white;
+} 
+
+.password-requirements div.valid .checkmark::before {
+  content: '✔';
+  color: #a339ab; /* spunta viola */
+}
