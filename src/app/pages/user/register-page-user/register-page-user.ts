@@ -68,7 +68,7 @@ export class RegisterPageUser implements OnInit {
   }
 
   // Funzione principale per gestire la registrazione dell'utente
-  register() {
+  /*register() {
     if (!this.email || !this.password) {
       alert('Inserisci email e password');
       return;
@@ -105,6 +105,54 @@ export class RegisterPageUser implements OnInit {
     this.isRegistered = true;
 
     this.router.navigate(['/personal-area']);
+  }*/
+
+  register() {
+    if (!this.email || !this.password) {
+      alert('Inserisci email e password');
+      return;
+    }
+
+    this.validatePassword(this.password);
+
+    if (!this.isLengthValid || !this.hasNumberOrSymbol || !this.hasUppercase) {
+      alert('La password non rispetta tutti i criteri di sicurezza');
+      return;
+    }
+
+    if (this.password !== this.confirmPassword) {
+      alert('Le password non coincidono');
+      return;
+    }
+
+    // Prepara i dati da inviare al backend
+    const userData = {
+      nome: this.nome,
+      cogn: this.cognome,
+      email: this.email,
+      passw: this.password,
+      targa: 'AA000AA', // Sostituisci con input reale se serve
+      tip_auto: this.selectedCarSize || 'utilitaria',
+      //ch_gest: 'default', // Sostituisci con codice gestore se disponibile
+      ind: 'via fittizia 123', // Sostituisci con input reale
+      cap: '00000', // Sostituisci con input reale
+      citta: this.selectedCity || 'Roma'
+    };
+
+    // Chiama il servizio per la registrazione
+    this.authService.registerUser(userData).subscribe({
+      next: response => {
+        alert('Registrazione completata con successo!');
+        this.router.navigate(['/login']);
+      },
+      error: err => {
+        if (err.status === 400 && err.error?.message === 'Email già registrata') {
+          alert('Questa email è già registrata.');
+        } else {
+          alert('Errore nella registrazione: ' + (err.error?.message || err.message));
+        }
+      }
+    });
   }
 
   // Naviga alla pagina di login

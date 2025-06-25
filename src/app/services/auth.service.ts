@@ -127,4 +127,21 @@ export class AuthService {
     );
   }
 
+  // Metodo di registrazione per gli utilizzatori
+  registerUser(userData: {
+    nome: string;
+    cogn: string;
+    email: string;
+    passw: string;
+    targa: string;
+    tip_auto: string;
+    //ch_gest: string;
+    ind: string;
+    cap: string;
+    citta: string;
+  }) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/utilizzatori' : '/api/utilizzatori';
+
+    return this.http.post<any>(url, userData);
+  }
 }
