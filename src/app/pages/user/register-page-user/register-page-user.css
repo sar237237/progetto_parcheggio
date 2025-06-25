@@ -83,33 +83,36 @@ a {
   text-decoration: none;
 }
  
-.form-grid {
+.form-grid.three-columns {
   display: flex;
-  gap: 20px;
+  gap: 10px;
   flex-wrap: wrap;
-  justify-content: space-between;
+  justify-content: space-between; 
 }
 
-.form-left,
+.form-left-column,
+.form-center-column,
+.form-right-column {
+  flex: 1 1 30%;
+}
+
+/*.form-left,
 .form-right {
   flex: 1 1 45%;
   min-width: 160px;
-}
+}*/
 
 @media (max-width: 768px) {
-  .form-grid {
-    flex-direction: column;
-  }
-
-  .form-left,
-  .form-right {
+  .form-left-column,
+  .form-center-column,
+  .form-right-column {
     flex: 1 1 100%;
   }
 }
 
 .form-column {
   flex: 1;
-  min-width: 250px;
+  max-width: 220px;
 }
 
 .car-option img {
@@ -176,6 +179,11 @@ a {
   top: -10px;
   font-size: 8px;
   color: white;
+}
+
+.form-floating-center-column {
+  position: relative;
+  margin-bottom: 30px;
 }
 
 .back-link {
@@ -246,4 +254,13 @@ a {
 
 .autocomplete-list li:hover {
   background-color: #f0f0f0;
+}
+
+.form-left-column,
+.form-center-column,
+.form-right-column {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px;
+  box-sizing: border-box;
 }

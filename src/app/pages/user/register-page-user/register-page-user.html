@@ -9,7 +9,7 @@
     <!-- Form di registrazione visibile solo se non registrato -->
     <form *ngIf="!isRegistered" (ngSubmit)="register()" class="form-grid three-columns">
       <!-- Colonna dati personali -->
-      <div class="form-column">
+      <div class="form-left-column">
         <div class="form-floating">
           <input id="nome" type="text" name="nome" [(ngModel)]="nome" required placeholder=" "/>
           <label for="nome">Nome</label>
@@ -90,8 +90,8 @@
       </div>
 
       <!-- Dimensione auto -->
-      <div class="form-column center-column">
-        <h3>Dimensione dell'auto da registrare</h3>
+      <div class="form-center-column">
+        <h5>Dimensione dell'auto da registrare</h5>
         <div class="radio-options">
           <label>
             <input type="radio" name="dimensioneAuto" [(ngModel)]="selectedCarSize" value="utilitaria" required/>
@@ -105,8 +105,8 @@
       </div>
 
       <!-- Selezione città -->
-      <div class="parking-selection-box">
-        <h3 class="parking-selection-title">Scegli il parcheggio</h3>
+      <div class="form-right-column">
+        <h5 class="parking-selection-title">Scegli il parcheggio</h5>
 
         <div class="form-floating">
           <input type="text" id="city-input" name="selectedCity"
