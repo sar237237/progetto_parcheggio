@@ -82,10 +82,6 @@
   color: #a339ab;
 }
 
-.password-wrapper {
-  position: relative;
-}
-
 .toggle {
   position: absolute;
   top: 50%;
@@ -98,32 +94,8 @@
   transition: transform 0.2s ease;
 }
 
-.toggle2 {
-  position: absolute;
-  top: 50%;
-  right: 8px;
-  transform: translateY(-50%);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.2s ease;
-}
-
-.eye {
-  transition: all 0.3s ease;
-}
-
 .toggle:hover .eye {
   transform: scale(1.1);
-}
-
-.toggle[data-state="hidden"] .eye path:last-child {
-  display: block;
-}
-
-.toggle[data-state="visible"] .eye path:last-child {
-  display: none;
 }
 
 .form-grid {
@@ -337,3 +309,130 @@
   display: block;
 }
 
+/* Input città */
+.form-floating input[type="text"]#city-input {
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+  border-bottom: 2px solid white;
+  transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+/* Select gestore */
+.form-floating select#manager-select {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 12px;
+  border: none;
+  background-color: transparent;
+  color: white;
+  border-bottom: 2px solid white;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+/* Label per select (come per input) */
+.form-floating select#manager-select + label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 12px;
+  color: white;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+}
+
+/* Spostamento label in alto quando select ha valore */
+.form-floating select#manager-select:focus + label,
+.form-floating select#manager-select:valid + label {
+  top: -10px;
+  font-size: 8px;
+  color: white;
+}
+
+/* Dropdown opzioni select */
+.form-floating select#manager-select option {
+  background-color: #cb6ce6;
+  color: white;
+}
+
+/* Lista autocomplete città */
+.autocomplete-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background-color: white;
+  color: #cb6ce6;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  position: absolute;
+  width: 100%;
+  z-index: 10;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.autocomplete-list li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.autocomplete-list li:hover {
+  background-color: #be38d9;
+}
+
+/* Box contenitore della selezione parcheggio */
+.parking-selection-box {
+  background-color: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  margin-top: 10px;
+  margin-bottom: 30px;
+  color: white;
+}
+
+/* Titolo del box */
+.parking-selection-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: white;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+/* Label flottanti anche per il select */
+.form-floating select {
+  width: 100%;
+  padding: 10px 0;
+  font-size: 12px;
+  border: none;
+  background-color: transparent;
+  color: white;
+  border-bottom: 2px solid white;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.form-floating select + label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 12px;
+  color: white;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+}
+
+.form-floating select:focus + label,
+.form-floating select:valid + label {
+  top: -10px;
+  font-size: 8px;
+  color: white;
+}

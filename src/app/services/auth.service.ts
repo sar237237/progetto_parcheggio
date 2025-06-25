@@ -100,6 +100,8 @@ export class AuthService {
         console.log(response)
         if (response.status === 'success') {
           // Salva dati utente nel localStorage
+          const token = response.access_token;
+          localStorage.setItem('access_token', token);
           localStorage.setItem('userEmail', email);
           localStorage.setItem('lastAccess', new Date().toISOString());
           localStorage.setItem('user', JSON.stringify(response));
@@ -173,5 +175,9 @@ export class AuthService {
     const encodedCity = encodeURIComponent(city.trim());
     const url = `http://localhost:5001/api/listagest/${encodedCity}`;
     return this.http.get<{ gestori: any[] }>(url);
+  }
+
+  getToken(): string | null {
+    return localStorage.getItem('access_token');
   }
 }
