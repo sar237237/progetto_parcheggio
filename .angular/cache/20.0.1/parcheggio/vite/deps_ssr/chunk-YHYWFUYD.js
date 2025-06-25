@@ -1,7 +1,7 @@
 import { createRequire } from 'module';const require = createRequire(import.meta.url);
 import {
   Title
-} from "./chunk-5XWSNBAW.js";
+} from "./chunk-WNZSWIP7.js";
 import {
   HashLocationStrategy,
   LOCATION_INITIALIZED,
@@ -6024,4 +6024,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-KOYKCYUX.js.map
+//# sourceMappingURL=chunk-YHYWFUYD.js.map
