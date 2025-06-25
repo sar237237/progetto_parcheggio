@@ -107,14 +107,20 @@
       <!-- Selezione città -->
       <div class="form-column right-column">
         <h3>Scelta gestore</h3>
-        <!-- Selezione città -->
+        <!-- Input città con autocomplete -->
         <div class="form-floating">
-          <select id="city-select" [(ngModel)]="selectedCity" name="selectedCity" (change)="onCitySelected()" required>
-            <option value="" disabled selected>-- Seleziona una città --</option>
-            <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
-          </select>
-          <label for="city-select">Città</label>
-        </div>  
+          <input type="text" id="city-input" name="selectedCity"
+                [(ngModel)]="selectedCity" (input)="onCityInputChange()"
+                placeholder="Inserisci una città..." autocomplete="off" required />
+          <label for="city-input">Città</label>
+
+          <!-- Autocomplete dropdown -->
+          <ul *ngIf="filteredCities.length > 0" class="autocomplete-list">
+            <li *ngFor="let city of filteredCities" (click)="onCitySelected(city)">
+              {{ city }}
+            </li>
+          </ul>
+        </div>
 
         <!-- Selezione gestore -->
         <div class="form-floating" *ngIf="managers.length > 0">
@@ -125,6 +131,7 @@
           <label for="manager-select">Gestore</label>
         </div>
       </div>
+        
 
       <!-- Bottone di invio registrazione -->
       <div class="button-wrapper full-width">

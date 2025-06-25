@@ -41,6 +41,9 @@ export class RegisterPageUser implements OnInit {
   cities: string[] = [];
   managers: { nick: string; email: string }[] = [];
   selectedManagerEmail: string = '';
+  filteredCities: string[] = [];
+  typingTimer: any;
+  delay = 300;
 
   constructor(private authService: AuthService, private router: Router) {}
 
@@ -133,17 +136,22 @@ export class RegisterPageUser implements OnInit {
       return;
     }
 
+    if (!this.selectedManagerEmail) {
+      alert('Seleziona un gestore.');
+      return;
+    }
+
     // Prepara i dati da inviare al backend
     const userData = {
       nome: this.nome,
       cogn: this.cognome,
       email: this.email,
       passw: this.password,
-      targa: 'AA000AA', // Sostituisci con input reale se serve
+      targa: 'AA000AA', // eventualmente rendilo dinamico
       tip_auto: this.selectedCarSize || 'utilitaria',
-      ch_gest: 'default', // Sostituisci con codice gestore se disponibile
-      ind: 'via fittizia 123', // Sostituisci con input reale
-      cap: '00000', // Sostituisci con input reale
+      ch_gest: this.selectedManagerEmail, // <-- ✅ questa è la parte fondamentale
+      ind: 'via fittizia 123',
+      cap: '00000',
       citta: this.selectedCity || 'Roma'
     };
 
@@ -187,17 +195,40 @@ export class RegisterPageUser implements OnInit {
     this.router.navigate(['/register']);
   }
 
-  onCitySelected() {
-    if (!this.selectedCity) return;
+  onCitySelected(city: string) {
+    this.selectedCity = city;
+    this.filteredCities = []; // chiude autocomplete
 
-    this.authService.getManagersByCity(this.selectedCity).subscribe({
+    this.authService.getManagersByCity(city).subscribe({
       next: data => {
-        this.managers = data.gestori.map(g => ({ nick: g.nick, email: g.email }));
+        if (data.gestori.length === 0) {
+          alert('Nessun gestore disponibile per questa città.');
+          this.managers = [];
+        } else {
+          this.managers = data.gestori.map(g => ({ nick: g.nick, email: g.email }));
+        }
       },
       error: err => {
         console.error('Errore caricamento gestori', err);
         this.managers = [];
       }
     });
+  }
+
+
+  onCityInputChange() {
+    clearTimeout(this.typingTimer);
+    this.typingTimer = setTimeout(() => {
+      if (this.selectedCity.length >= 2) {
+        this.authService.getCities().subscribe({
+          next: data => {
+            this.filteredCities = data.citta.filter(c =>
+              c.toLowerCase().includes(this.selectedCity.toLowerCase())
+            );
+          },
+          error: err => console.error('Errore nel caricamento città', err)
+        });
+      }
+    }, this.delay);
   }
 }
