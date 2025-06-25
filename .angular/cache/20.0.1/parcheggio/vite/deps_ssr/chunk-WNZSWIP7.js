@@ -1,5 +1,8 @@
 import { createRequire } from 'module';const require = createRequire(import.meta.url);
 import {
+  withHttpTransferCache
+} from "./chunk-F5VXBTJR.js";
+import {
   CommonModule,
   DomAdapter,
   PLATFORM_BROWSER_ID,
@@ -7,9 +10,6 @@ import {
   isPlatformServer,
   setRootDomAdapter
 } from "./chunk-KMAHWO34.js";
-import {
-  withHttpTransferCache
-} from "./chunk-F5VXBTJR.js";
 import {
   XhrFactory,
   parseCookieValue
@@ -2016,4 +2016,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-5XWSNBAW.js.map
+//# sourceMappingURL=chunk-WNZSWIP7.js.map

@@ -2,13 +2,13 @@ import {
   NG_VALUE_ACCESSOR
 } from "./chunk-U2SRUDHE.js";
 import {
-  isPlatformBrowser
-} from "./chunk-SKCWUTND.js";
-import "./chunk-4XXGXEHL.js";
-import {
   BidiModule,
   Directionality
 } from "./chunk-B5V4ZPWK.js";
+import {
+  isPlatformBrowser
+} from "./chunk-SKCWUTND.js";
+import "./chunk-4XXGXEHL.js";
 import {
   ANIMATION_MODULE_TYPE,
   APP_ID,
