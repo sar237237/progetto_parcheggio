@@ -1,6 +1,38 @@
-<div class="personal-area-container">
-  <h2 class="access-title active">Sei loggato a ParKing</h2>
-  <p *ngIf="userEmail">Benvenuto, {{ userEmail }}</p>
-  <p *ngIf="!userEmail">Accesso non valido</p>
-  <button class="login-button" (click)="logout()">LOGOUT</button>
+<div class="area-gestore-container">
+
+  <!-- Colonna sinistra -->
+  <div class="colonna-sinistra">
+    <!-- Logo in alto a sinistra 
+    <img src="assets/logo-personal-area.jpg" alt="Logo Personal Area" class="logo-alto-sinistra" /> -->
+    
+    <!-- Fondo in basso -->
+    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" />
+
+    <!-- Bottone giorno/notte in basso centrato -->
+    <div class="theme-toggle-manager">
+      <input type="radio" name="theme-mgr" id="day-manager" checked />
+      <label for="day-manager">
+        <img src="assets/sole.svg" alt="Giorno" />
+      </label>
+
+      <input type="radio" name="theme-mgr" id="night-manager" />
+      <label for="night-manager">
+        <img src="assets/luna.svg" alt="Notte" />
+      </label>
+
+      <div class="glass-glider"></div>
+    </div>
+  </div>
+
+
+  <!-- Header alto -->
+  <div class="header-alto"></div>
+
+
+  <!-- Sezione intermedia grigia -->
+  <div class="area-grigia"></div>
+
+
+  <!-- Sezione destra -->
+  <div class="area-destra"></div>
 </div>
