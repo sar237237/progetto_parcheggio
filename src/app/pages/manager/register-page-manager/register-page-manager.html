@@ -21,11 +21,6 @@
         </div>
 
         <div class="form-floating">
-          <input id="citta" type="text" name="citta" [(ngModel)]="citta" required placeholder=" "/>
-          <label for="citta">citta</label>
-        </div>
-
-        <div class="form-floating">
           <input id="cf" type="text" name="cf" [(ngModel)]="codiceFiscale" required placeholder=" "/>
           <label for="cf">Codice Fiscale</label>
         </div>
@@ -36,14 +31,29 @@
         </div>
 
         <div class="form-floating">
-          <input id="ragione-sociale" type="text" name="ragioneSociale" [(ngModel)]="ragioneSociale" 
-            required placeholder=" "/>
-          <label for="ragione-sociale">Ragione Sociale</label>
+          <input id="via" type="text" name="via" [(ngModel)]="via" required placeholder=" "/>
+          <label for="via">Via</label>
+        </div>
+
+        <div class="form-floating">
+          <input id="citta" type="text" name="citta" [(ngModel)]="citta" required placeholder=" "/>
+          <label for="citta">Città</label>
+        </div>
+
+        <div class="form-floating">
+          <input id="cap" type="text" name="cap" [(ngModel)]="cap" required placeholder=" "/>
+          <label for="cap">CAP</label>
         </div>
       </div>
       
       <!-- Colonna destra: dati di accesso e password -->
       <div class="form-right">
+        <div class="form-floating">
+          <input id="ragione-sociale" type="text" name="ragioneSociale" [(ngModel)]="ragioneSociale" 
+            required placeholder=" "/>
+          <label for="ragione-sociale">Ragione Sociale</label>
+        </div>
+
         <div class="form-floating">
           <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" "/>
           <label for="email">Email</label>

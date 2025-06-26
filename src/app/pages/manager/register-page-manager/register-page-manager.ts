@@ -16,6 +16,8 @@ export class RegisterPageManager implements OnInit {
   nome = '';
   cognome = '';
   citta = '';
+  via = '';
+  cap = '';
   codiceFiscale = '';
   piva = '';
   ragioneSociale = '';
