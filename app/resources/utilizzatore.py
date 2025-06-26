@@ -29,7 +29,7 @@ class UtilizzatoreRegistrazione(Resource):
             passw = args['passw'],
             targa = args['targa'],
             tip_auto = args['tip_auto'],
-            ch_gest = args.get('ch_gest', "nessuno")
+            cch_gest = args.get('ch_gest', False),
             ind = args['ind'],
             cap = args['cap'],
             citta = args['citta']
