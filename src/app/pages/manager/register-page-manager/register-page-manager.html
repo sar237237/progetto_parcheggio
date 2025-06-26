@@ -33,6 +33,19 @@
         <div class="form-floating">
           <input id="via" type="text" name="via" [(ngModel)]="via" required placeholder=" "/>
           <label for="via">Via</label>
+
+          <!-- Icona di info -->
+          <button type="button" class="info-icon" (click)="showViaInfo = true" aria-label="Informazioni sulla via">
+            <span>i</span>
+          </button>
+
+          <!-- Popup modale info nickname -->
+          <div class="modal-backdrop" *ngIf="showViaInfo" (click)="showViaInfo = false"></div>
+          <div class="modal-popup" *ngIf="showViaInfo" role="dialog" aria-modal="true" aria-labelledby="viaInfoTitle">
+            <h3 id="viaInfoTitle">Via</h3>
+            <p>La via, la città e il CAP indicano il tuo indirizzo di residenza.</p>
+            <button class="modal-close-button" (click)="showViaInfo = false">Ho capito</button>
+          </div>
         </div>
 
         <div class="form-floating">

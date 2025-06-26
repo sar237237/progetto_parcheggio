@@ -26,6 +26,7 @@ export class RegisterPageManager implements OnInit {
   confirmPassword = '';
   nickname = '';
   showNicknameInfo = false;
+  showViaInfo = false;
 
   // Variabili per mostrare/nascondere le password
   showPassword = false;
