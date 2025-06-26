@@ -90,17 +90,11 @@ a {
   justify-content: space-between; 
 }
 
-.form-left-column,
+.t-column,
 .form-center-column,
 .form-right-column {
   flex: 1 1 30%;
 }
-
-/*.form-left,
-.form-right {
-  flex: 1 1 45%;
-  min-width: 160px;
-}*/
 
 @media (max-width: 768px) {
   .form-left-column,
@@ -154,7 +148,7 @@ a {
 }
 
 .form-floating input {
-  width: 100%;
+  width: 80%;
   padding: 10px 0;
   font-size: 12px;
   border: none;
@@ -162,16 +156,6 @@ a {
   color: white;
   outline: none;
   border-bottom: 2px solid white;
-}
-
-.form-floating label {
-  position: absolute;
-  top: 10px;
-  left: 0;
-  font-size: 12px;
-  color: white;
-  pointer-events: none;
-  transition: all 0.2s ease-out;
 }
 
 .form-floating input:focus ~ label,
@@ -223,38 +207,42 @@ a {
 }
 
 .password-wrapper input {
-  width: 100%;
+  width: 70%;
   padding-right: 40px;
 }
 
 .password-wrapper svg.eye {
   position: absolute;
-  right: 10px;
+  right: 80px;
   cursor: pointer;
   color: white;
 }
 
-.autocomplete-list {
+/*.autocomplete-list {
   list-style: none;
   margin: 0;
   padding: 0;
+  top: 40px;
   background-color: #fff;
   border: 1px solid #ccc;
+  border-radius: 6px;
   max-height: 120px;
   overflow-y: auto;
   position: absolute;
   width: 100%;
   z-index: 1000;
+  font-size: 12px;
 }
 
 .autocomplete-list li {
   padding: 8px 12px;
   cursor: pointer;
+  color: #a339ab;
 }
 
 .autocomplete-list li:hover {
-  background-color: #f0f0f0;
-}
+  background-color: #fff;
+}*/
 
 .form-left-column,
 .form-center-column,
@@ -265,13 +253,13 @@ a {
   box-sizing: border-box;
 }
 
-/* Allinea h5 verticalmente con i campi di input */
 .form-center-column h5,
 .form-right-column h5.parking-selection-title {
-  margin-top: 10px; /* o 25px se vuoi più spazio */
+  margin-top: 10px; 
   font-size: 12px;
   font-weight: normal;
   color: white;
+  padding-left: 30px; 
 }
 
 .radio-options.car-option label {
@@ -279,6 +267,7 @@ a {
   align-items: center;
   gap: 8px;
   vertical-align: middle; 
+  padding-left: 30px; 
 }
 
 .radio-options.car-option img {
@@ -288,11 +277,11 @@ a {
 }
 
 .img-utilitaria {
-  margin-left: 30px !important; /* ad esempio */
+  margin-left: 30px !important; 
 }
 
 .img-suv {
-  margin-left: 55px !important; /* o quanto desideri */
+  margin-left: 55px !important; 
 }
 
 .password-requirements {
@@ -322,5 +311,60 @@ a {
 
 .password-requirements div.valid .checkmark::before {
   content: '✔';
-  color: #a339ab; /* spunta viola */
+  color: #a339ab; 
+}
+
+.form-floating select option {
+  color: #a339ab;
+  background-color: white;
+}
+
+.form-floating select + label {
+  position: absolute;
+  top: -10px;
+  font-size: 8px;
+  color: white;
+}
+
+.form-floating {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.form-floating select:focus ~ label,
+.form-floating select:not([value=""]) ~ label,
+.form-floating select:valid ~ label {
+  top: -10px;
+  font-size: 8px;
+  color: white;
+}
+
+.form-floating label {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  font-size: 12px;
+  color: white;
+  pointer-events: none;
+  transition: all 0.2s ease-out;
+}
+
+.form-floating select {
+  width: 100%;
+  font-size: 12px;
+  padding: 10px 0;
+  border: none;
+  background-color: transparent;
+  color: white;
+  outline: none;
+  border-bottom: 2px solid white;
+  appearance: none;
+}
+
+.form-floating select:open {
+  padding: 8px 12px;
+}
+
+.form-floating select:closed {
+  padding: 10px 0;
 }

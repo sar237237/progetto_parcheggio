@@ -108,7 +108,7 @@
         </div>
       </div>
 
-      <!-- Selezione città -->
+      <!-- Selezione città 
       <div class="form-right-column">
         <h5 class="parking-selection-title">Scegli il parcheggio</h5>
 
@@ -126,12 +126,12 @@
 
         <div class="form-floating" *ngIf="managers.length > 0">
           <select id="manager-select" [(ngModel)]="selectedManagerEmail" name="selectedManagerEmail" required>
-            <option value="" disabled selected>-- Scegli un gestore --</option>
+            <option value="" disabled selected hidden></option>
             <option *ngFor="let m of managers" [value]="m.email">{{ m.nick }}</option>
           </select>
           <label for="manager-select">Gestore</label>
         </div>
-      </div>
+      </div> -->
 
       <!-- Bottone di invio registrazione -->
       <div class="button-wrapper full-width">
