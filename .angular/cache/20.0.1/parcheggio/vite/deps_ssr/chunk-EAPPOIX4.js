@@ -4,13 +4,16 @@ import {
   ROUTES,
   Router,
   loadChildren
-} from "./chunk-KOYKCYUX.js";
+} from "./chunk-YHYWFUYD.js";
 import {
   BrowserDomAdapter,
   BrowserModule,
   EVENT_MANAGER_PLUGINS,
   EventManagerPlugin
-} from "./chunk-5XWSNBAW.js";
+} from "./chunk-WNZSWIP7.js";
+import {
+  HTTP_ROOT_INTERCEPTOR_FNS
+} from "./chunk-F5VXBTJR.js";
 import {
   APP_BASE_HREF,
   NullViewportScroller,
@@ -20,9 +23,6 @@ import {
   getDOM,
   setRootDomAdapter
 } from "./chunk-KMAHWO34.js";
-import {
-  HTTP_ROOT_INTERCEPTOR_FNS
-} from "./chunk-F5VXBTJR.js";
 import {
   XhrFactory
 } from "./chunk-5XGBJQ4R.js";
@@ -28136,4 +28136,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-O5S3ZQFA.js.map
+//# sourceMappingURL=chunk-EAPPOIX4.js.map

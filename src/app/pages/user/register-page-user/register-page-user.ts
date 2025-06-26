@@ -149,7 +149,7 @@ export class RegisterPageUser implements OnInit {
       passw: this.password,
       targa: 'AA000AA', // eventualmente rendilo dinamico
       tip_auto: this.selectedCarSize || 'utilitaria',
-      ch_gest: this.selectedManagerEmail, // <-- ✅ questa è la parte fondamentale
+      ch_gest: 'prova', // <-- ✅ questa è la parte fondamentale
       ind: 'via fittizia 123',
       cap: '00000',
       citta: this.selectedCity || 'Roma'
