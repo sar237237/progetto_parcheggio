@@ -78,6 +78,18 @@ def create_app():
     from app.resources.password_update_gestore import PasswordUpdateGestore
     api.add_resource(PasswordUpdateGestore, '/api/gestore/<int:id>/password')
     
+    #cambio nickname gestore
+    from app.resources.new_nikname import NiknameUpdate
+    api.add_resource(NiknameUpdate, '/api/<int:id>/newnik')
+
+    #cambio cognome gestore
+    from app.resources.new_cognome import CognomeUpdate
+    api.add_resource(NiknameUpdate, '/api/<int:id>/newcognome')
+
+    #cambio nome gestore
+    from app.resources.new_nome import NameUpdate
+    api.add_resource(NameUpdate, '/api/<int:id>/newname')
+
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/api/gestore/<string:email>/listutilizzatori')
