@@ -9,7 +9,7 @@ import { MatButtonToggleModule } from '@angular/material/button-toggle';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterModule, HeaderComponent, /* FooterComponent, */ MatButtonToggleModule],
+  imports: [RouterModule, HeaderComponent, /* FooterComponent, */ NgIf, MatButtonToggleModule],
   templateUrl: './app.html',
   styleUrls: ['./app.css']
 })
@@ -18,6 +18,7 @@ export class App implements OnInit {
   title = 'parking';
   showPersonalArea = false;
   isHomePage = false;
+  showHeader = true;
 
   constructor(private authService: AuthService, private router: Router) {}
 
@@ -25,10 +26,11 @@ export class App implements OnInit {
     this.authService.restoreUserFromStorage(); 
 
     this.router.events.subscribe(event => {
-    if (event instanceof NavigationEnd) {
-      const url = event.urlAfterRedirects;
-      this.isHomePage = (url === '/' || url === '');
-    }
+      if (event instanceof NavigationEnd) {
+        const url = event.urlAfterRedirects;
+        this.isHomePage = (url === '/' || url === '');
+        this.showHeader = !url.startsWith('/personal-area-manager');
+      }
     });
   }
 

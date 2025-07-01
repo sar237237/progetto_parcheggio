@@ -16,6 +16,8 @@ export class RegisterPageManager implements OnInit {
   nome = '';
   cognome = '';
   citta = '';
+  via = '';
+  cap = '';
   codiceFiscale = '';
   piva = '';
   ragioneSociale = '';
@@ -24,6 +26,7 @@ export class RegisterPageManager implements OnInit {
   confirmPassword = '';
   nickname = '';
   showNicknameInfo = false;
+  showViaInfo = false;
 
   // Variabili per mostrare/nascondere le password
   showPassword = false;

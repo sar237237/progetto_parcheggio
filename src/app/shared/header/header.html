@@ -28,11 +28,15 @@
         <div class="glass-radio-group theme-toggle">
             <input type="radio" name="theme" id="glass-day" [checked]="currentTheme === 'day'" 
                 (change)="setTheme('day')"/>
-            <label for="glass-day">Giorno</label>
+            <label for="glass-day">
+                <img src="assets/sole.svg" alt="Giorno" class="theme-icon"/>
+            </label>
 
             <input type="radio" name="theme" id="glass-night" [checked]="currentTheme === 'night'" 
                 (change)="setTheme('night')"/>
-            <label for="glass-night">Notte</label>
+            <label for="glass-night">
+                <img src="assets/luna.svg" alt="Notte" class="theme-icon"/>
+            </label>
 
             <!-- Slider visivo per evidenziare il tema selezionato -->
             <div class="glass-glider"></div>
