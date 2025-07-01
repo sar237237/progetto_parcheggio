@@ -68,6 +68,15 @@ export class PersonalAreaManager implements OnInit {
         console.error('Errore nel recupero del cognome del gestore', err);
       }
     });
+
+    this.authService.getManagerNickname().subscribe({
+      next: (data) => {
+        this.nicknameGestore = data.nick;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero del nickname del gestore', err);
+      }
+    });
   }
 
   // Cambia il tema dell'app aggiungendo o rimuovendo la classe 'dark-theme' al body
