@@ -14,4 +14,4 @@ class GetNik(Resource):
         if not gestore:
             return {"message": "Utente non trovato"}, 404
 
-        return {"nick": gestore.cogn}, 200
+        return {"nick": gestore.nick}, 200
