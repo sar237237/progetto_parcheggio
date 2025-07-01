@@ -206,9 +206,14 @@ export class AuthService {
     }
   }
 
-  getManagerByEmail(email: string) {
-    const url = !isDevMode() ? `http://localhost:5001/api/gestori/${encodeURIComponent(email)}` : `/api/gestori/${encodeURIComponent(email)}`;
-    return this.http.get<{ nome: string; cognome: string; nickname: string }>(url);
-  }
+  getManagerNameOnly() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/getname' : '/api/getname';
+    const token = this.getToken();
 
+    const headers = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
+
+    return this.http.get<{ nome: string }>(url, headers);
+  }
 }

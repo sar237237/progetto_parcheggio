@@ -51,19 +51,12 @@ export class PersonalAreaManager implements OnInit {
   }
 
   loadManagerData() {
-    const email = this.authService.currentEmail;  
-    if (!email) {
-      console.warn('Email gestore non disponibile');
-      return;
-    }
-    this.authService.getManagerByEmail(email).subscribe({
+    this.authService.getManagerNameOnly().subscribe({
       next: (data) => {
         this.nomeGestore = data.nome;
-        this.cognomeGestore = data.cognome;
-        this.nicknameGestore = data.nickname;
       },
       error: (err) => {
-        console.error('Errore caricamento dati gestore', err);
+        console.error('Errore nel recupero del nome del gestore', err);
       }
     });
   }
