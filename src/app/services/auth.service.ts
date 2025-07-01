@@ -56,6 +56,17 @@ export class AuthService {
     localStorage.removeItem('userType');
   }
 
+  // Pulisce i dati gestore
+  clearManager() {
+    this.emailSource.next(null);
+    this.lastAccessSource.next(null);
+
+    localStorage.removeItem('userEmail');
+    localStorage.removeItem('lastAccess');
+    localStorage.removeItem('user');  
+    localStorage.removeItem('userType');
+  }
+
   // Ripristina dati utente
   restoreUserFromStorage() {
     if (typeof window !== 'undefined' && window.localStorage) {

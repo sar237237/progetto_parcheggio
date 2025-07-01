@@ -2,37 +2,59 @@
 
   <!-- Colonna sinistra -->
   <div class="colonna-sinistra">
-    <!-- Logo in alto a sinistra 
-    <img src="assets/logo-personal-area.jpg" alt="Logo Personal Area" class="logo-alto-sinistra" /> -->
-    
+    <div class="logo-header">
+      <!-- Logo in alto a sinistra -->
+      <img src="assets/logo-personal-area.jpg" alt="Logo Personal Area" class="logo-alto-sinistra" /> 
+      
+      <!-- Titolo -->
+      <div class="header-text"> 
+        <h2 class="logo-title">ParKing</h2>    
+      </div>
+
+      <!-- Immagine -->
+      <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> 
+    </div>
+
     <!-- Fondo in basso -->
-    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" />
+    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" /> 
 
-    <!-- Bottone giorno/notte in basso centrato -->
-    <div class="theme-toggle-manager">
-      <input type="radio" name="theme-mgr" id="day-manager" checked />
-      <label for="day-manager">
-        <img src="assets/sole.svg" alt="Giorno" />
-      </label>
+    <!-- Logout -->
+    <div *ngIf="isRegistered" class="logout-container" (click)="logout()">
+      <img src="assets/logout.svg" alt="Logout" class="logout-icon" />
+    </div> 
 
-      <input type="radio" name="theme-mgr" id="night-manager" />
-      <label for="night-manager">
-        <img src="assets/luna.svg" alt="Notte" />
-      </label>
+    <div class="personal-links">
+      <!-- Gruppo per giorno/notte -->
+      <div class="glass-radio-group theme-toggle">
+          <input type="radio" name="theme" id="glass-day" [checked]="currentTheme === 'day'" 
+              (change)="setTheme('day')"/>
+          <label for="glass-day">
+            <img src="assets/sole.svg" alt="Giorno" class="theme-icon"/>
+          </label>
 
-      <div class="glass-glider"></div>
+          <input type="radio" name="theme" id="glass-night" [checked]="currentTheme === 'night'" 
+              (change)="setTheme('night')"/>
+          <label for="glass-night">
+            <img src="assets/luna.svg" alt="Notte" class="theme-icon"/>
+          </label>
+
+           <!-- Slider visivo per evidenziare il tema selezionato -->
+           <div class="glass-glider"></div>
+      </div>
     </div>
   </div>
 
 
   <!-- Header alto -->
-  <div class="header-alto"></div>
+  <div class="header-alto"> 
+    <h2 class="header-titolo">I miei parcheggi</h2>    
+  </div>
 
 
-  <!-- Sezione intermedia grigia -->
-  <div class="area-grigia"></div>
+  <!-- Sezione intermedia -->
+  <div class="area-grigia"></div> 
 
 
   <!-- Sezione destra -->
-  <div class="area-destra"></div>
+  <div class="area-destra"></div>  
 </div>

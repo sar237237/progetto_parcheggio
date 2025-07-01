@@ -20,9 +20,9 @@ export class HeaderComponent {
   
   constructor(private router: Router, private authService: AuthService, private renderer: Renderer2, 
     @Inject(PLATFORM_ID) private platformId: Object) {
-  if (isPlatformBrowser(this.platformId)) {
-     // this.currentTheme = document.body.classList.contains('dark-theme') ? 'night' : 'day';
-     }
+    if (isPlatformBrowser(this.platformId)) {
+      // this.currentTheme = document.body.classList.contains('dark-theme') ? 'night' : 'day';
+      }
     }
 
   // Naviga alla home page
