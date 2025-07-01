@@ -19,7 +19,7 @@ export class PersonalAreaManager implements OnInit {
 
   // Variabili del form di registrazione
   nome = '';
-  cognome = '';
+  cogn = '';
   citta = '';
   via = '';
   cap = '';
@@ -51,12 +51,21 @@ export class PersonalAreaManager implements OnInit {
   }
 
   loadManagerData() {
-    this.authService.getManagerNameOnly().subscribe({
+    this.authService.getManagerNome().subscribe({
       next: (data) => {
         this.nomeGestore = data.nome;
       },
       error: (err) => {
         console.error('Errore nel recupero del nome del gestore', err);
+      }
+    });
+
+    this.authService.getManagerCognome().subscribe({
+      next: (data) => {
+        this.cognomeGestore = data.cogn;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero del cognome del gestore', err);
       }
     });
   }
@@ -94,7 +103,7 @@ export class PersonalAreaManager implements OnInit {
     this.password = '';
     this.confirmPassword = '';
     this.nome = '';
-    this.cognome = '';
+    this.cogn = '';
     this.citta = '';
     this.via = '';
     this.cap = '';

@@ -206,7 +206,7 @@ export class AuthService {
     }
   }
 
-  getManagerNameOnly() {
+  getManagerNome() {
     const url = !isDevMode() ? 'http://localhost:5001/api/getname' : '/api/getname';
     const token = this.getToken();
 
@@ -215,5 +215,16 @@ export class AuthService {
       : {};
 
     return this.http.get<{ nome: string }>(url, headers);
+  }
+
+  getManagerCognome() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/getcogn' : '/api/getcogn';
+    const token = this.getToken();
+
+    const headers = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
+
+    return this.http.get<{ cogn: string }>(url, headers);
   }
 }
