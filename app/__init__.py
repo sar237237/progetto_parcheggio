@@ -80,15 +80,19 @@ def create_app():
     
     #cambio nickname gestore
     from app.resources.new_nikname import NiknameUpdate
-    api.add_resource(NiknameUpdate, '/api/<int:id>/newnik')
+    api.add_resource(NiknameUpdate, '/api/newnik')
 
     #cambio cognome gestore
     from app.resources.new_cognome import CognomeUpdate
-    api.add_resource(NiknameUpdate, '/api/<int:id>/newcognome')
+    api.add_resource(CognomeUpdate, '/api/newcognome')
 
     #cambio nome gestore
     from app.resources.new_nome import NameUpdate
-    api.add_resource(NameUpdate, '/api/<int:id>/newname')
+    api.add_resource(NameUpdate, '/api/newname')
+
+    #get name
+    from app.resources.getname import GetName
+    api.add_resource(GetName, '/api/getname')
 
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore

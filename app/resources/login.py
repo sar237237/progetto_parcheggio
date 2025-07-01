@@ -26,7 +26,7 @@ class Login(Resource):
         print("Password check:", gestore.check_password(password) if gestore else None)
 
         if gestore and gestore.check_password(password):
-            access_token = create_access_token(identity=gestore.ID)
+            access_token = create_access_token(identity=str(gestore.ID))
             return {
                 "status": "success",
                 "role": "gestore",
