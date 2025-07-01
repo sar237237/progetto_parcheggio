@@ -14,4 +14,4 @@ class GetCognome(Resource):
         if not gestore:
             return {"message": "Utente non trovato"}, 404
 
-        return {"nome": gestore.cogn}, 200
+        return {"cogn": gestore.cogn}, 200
