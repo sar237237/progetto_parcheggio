@@ -94,6 +94,10 @@ def create_app():
     from app.resources.getname import GetName
     api.add_resource(GetName, '/api/getname')
 
+    #get cognome
+    from app.resources.getcognome import GetCognome
+    api.add_resource(GetCognome, '/api/getcogn')
+
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/api/gestore/<string:email>/listutilizzatori')
