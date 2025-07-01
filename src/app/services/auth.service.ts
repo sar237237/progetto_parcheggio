@@ -192,4 +192,23 @@ export class AuthService {
     return localStorage.getItem('access_token');
   }
 
+  getCurrentManagerData(): any | null {
+    const userJson = localStorage.getItem('user');
+    if (!userJson) return null;
+    try {
+      const userData = JSON.parse(userJson);
+      if (userData.role === 'gestore') {
+        return userData;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  getManagerByEmail(email: string) {
+    const url = !isDevMode() ? `http://localhost:5001/api/gestori/${encodeURIComponent(email)}` : `/api/gestori/${encodeURIComponent(email)}`;
+    return this.http.get<{ nome: string; cognome: string; nickname: string }>(url);
+  }
+
 }

@@ -71,7 +71,8 @@ body.dark-theme {
 }
 
 .svg-basso-sinistra {
-  margin-top: 60px;
+  position: absolute;
+  margin-top: 50px;
   left: 0;
   width: 120%;
   max-width: 100%;
@@ -79,6 +80,7 @@ body.dark-theme {
   display: block;
   margin-left: auto;
   margin-right: auto;
+  z-index: 1;
 }
 
 .contenuto-sinistra {
@@ -157,6 +159,7 @@ body.dark-theme {
   position: absolute;
   bottom: 20px;
   right: 90px;
+  z-index: 5;
 }
 
 .theme-toggle label {
@@ -271,4 +274,13 @@ body.dark-theme {
 
 .logout-icon:hover {
   transform: scale(1.1);
+}
+
+.gestore-info {
+  position: relative;
+  margin-top: 280px;
+  font-size: 14px;
+  line-height: 1.4;
+  color: white;
+  z-index: 5;
 }

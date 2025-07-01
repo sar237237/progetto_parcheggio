@@ -34,6 +34,10 @@ export class PersonalAreaManager implements OnInit {
   // Flag per indicare se la registrazione è avvenuta con successo
   isRegistered = true;
 
+  nomeGestore = '';
+  cognomeGestore = '';
+  nicknameGestore = '';
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -43,6 +47,25 @@ export class PersonalAreaManager implements OnInit {
 
   ngOnInit() {
     this.isRegistered = true;
+    this.loadManagerData();
+  }
+
+  loadManagerData() {
+    const email = this.authService.currentEmail;  
+    if (!email) {
+      console.warn('Email gestore non disponibile');
+      return;
+    }
+    this.authService.getManagerByEmail(email).subscribe({
+      next: (data) => {
+        this.nomeGestore = data.nome;
+        this.cognomeGestore = data.cognome;
+        this.nicknameGestore = data.nickname;
+      },
+      error: (err) => {
+        console.error('Errore caricamento dati gestore', err);
+      }
+    });
   }
 
   // Cambia il tema dell'app aggiungendo o rimuovendo la classe 'dark-theme' al body
