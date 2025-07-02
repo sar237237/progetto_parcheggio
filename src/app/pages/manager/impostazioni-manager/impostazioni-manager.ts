@@ -36,6 +36,7 @@ export class ImpostazioniManager implements OnInit {
       },
       error: (err) => {
         console.error('Errore caricamento immagine profilo', err);
+        this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
         this.profileImageUrl = null;
       }
     });
@@ -66,7 +67,7 @@ export class ImpostazioniManager implements OnInit {
       },
       error: (err) => {
         console.error('Errore upload immagine profilo', err);
-        this.message = 'Errore durante il salvataggio. Riprova.';
+        this.message = `Errore durante il salvataggio: ${err.status} - ${err.message}`;
       }
     });
   }
