@@ -103,7 +103,7 @@ def create_app():
     api.add_resource(GetNik, '/api/getnick')
 
     from app.resources.getresources import GetUploadedFile
-    api.add_resource(GetUploadedFile, '/uploads/<string:filename>')
+    api.add_resource(GetUploadedFile, '/api/uploads/<string:filename>')
 
     from app.resources.upload import UploadImage
     api.add_resource(UploadImage, '/api/uploads')
