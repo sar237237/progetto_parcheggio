@@ -64,6 +64,7 @@ export class ImpostazioniManager implements OnInit {
       next: () => {
         this.message = 'Immagine profilo aggiornata con successo!';
         this.selectedFile = null;
+        this.caricaImmagineProfilo(); 
       },
       error: (err) => {
         console.error('Errore upload immagine profilo', err);

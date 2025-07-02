@@ -248,6 +248,14 @@ export class AuthService {
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const formData = new FormData();
     formData.append('image', file);
+
+    const managerData = this.getCurrentManagerData();
+    if (managerData && managerData.id) {
+      formData.append('ID', managerData.id.toString());
+    } else {
+      console.warn('ID gestore non disponibile');
+    }
+
     return this.http.post(url, formData, headers);
   }
 }
