@@ -247,7 +247,7 @@ export class AuthService {
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const formData = new FormData();
-    formData.append('id', file);
+    formData.append('image', file);
     return this.http.post(url, formData, headers);
   }
 }
