@@ -231,23 +231,23 @@ export class AuthService {
   getManagerNickname() {
     const url = !isDevMode() ? 'http://localhost:5001/api/getnick' : '/api/getnick';
     const token = this.getToken();
-
-    const headers = token
-      ? { headers: { Authorization: `Bearer ${token}` } }
-      : {};
-
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     return this.http.get<{ nick: string }>(url, headers);
   }
 
-  // Recupera URL immagine profilo
   getManagerProfileImage() {
-    return this.http.get<{ imageUrl: string }>('/api/manager/profile-image');
+    const url = !isDevMode() ? 'http://localhost:5001/api/uploads' : '/api/uploads';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    return this.http.get<{ imageUrl: string }>(url, headers);
   }
 
-  // Carica nuova immagine profilo
   uploadManagerProfileImage(file: File) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/uploads' : '/api/uploads';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const formData = new FormData();
-    formData.append('profileImage', file);
-    return this.http.post('/api/manager/profile-image', formData);
+    formData.append('id', file);
+    return this.http.post(url, formData, headers);
   }
 }
