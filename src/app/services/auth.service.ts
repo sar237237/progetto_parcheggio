@@ -236,7 +236,7 @@ export class AuthService {
   }
 
   getManagerProfileImage() {
-    const url = !isDevMode() ? 'http://localhost:5001/api/uploads' : '/api/uploads';
+    const url = !isDevMode() ? 'http://localhost:5001/api/<string:filename>' : '/api/<string:filename>';
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     return this.http.get<{ imageUrl: string }>(url, headers);
