@@ -30,7 +30,7 @@ export class ImpostazioniManager implements OnInit {
   }
 
   caricaImmagineProfilo() {
-    this.authService.getManagerProfileImage().subscribe({
+    /*this.authService.getManagerProfileImage().subscribe({
       next: (data) => {
         this.profileImageUrl = data.imageUrl;
       },
@@ -39,7 +39,19 @@ export class ImpostazioniManager implements OnInit {
         this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
         this.profileImageUrl = null;
       }
-    });
+    });*/
+
+    this.authService.getManagerProfileImage().subscribe({
+    next: (blob) => {
+      const objectUrl = URL.createObjectURL(blob);
+      this.profileImageUrl = objectUrl;
+    },
+    error: (err) => {
+      console.error('Errore caricamento immagine profilo', err);
+      this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
+      this.profileImageUrl = null;
+    }
+  });
   }
 
   onFileSelected(event: Event) {

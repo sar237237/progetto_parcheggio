@@ -236,10 +236,26 @@ export class AuthService {
   }
 
   getManagerProfileImage() {
-    const url = !isDevMode() ? 'http://localhost:5001/api/<string:filename>' : '/api/<string:filename>';
+    /*const url = !isDevMode() ? 'http://localhost:5001/api/<string:filename>' : '/api/<string:filename>';
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-    return this.http.get<{ imageUrl: string }>(url, headers);
+    return this.http.get<{ imageUrl: string }>(url, headers);*/
+
+    const managerData = this.getCurrentManagerData();
+    const filename = managerData?.image;
+
+    if (!filename) {
+      throw new Error('Nessun nome file immagine disponibile');
+    }
+
+    const url = !isDevMode()
+      ? `http://localhost:5001/api/uploads/${filename}`
+      : `/api/uploads/${filename}`;
+
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.get(url, { ...headers, responseType: 'blob' });
   }
 
   uploadManagerProfileImage(file: File) {
