@@ -149,3 +149,35 @@
   position: relative;
   overflow: visible;
 }
+
+body.dark-theme .form-floating input {
+  border-bottom: 2px solid #ccc;
+  color: white;
+}
+
+body.dark-theme .form-floating label {
+  color: #ccc;
+}
+
+body.dark-theme .form-floating input:focus ~ label,
+body.dark-theme .form-floating input:not(:placeholder-shown) ~ label {
+  color: #ccc;
+}
+
+body.dark-theme .login-button {
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #333;
+}
+
+body.dark-theme .login-button:hover {
+  background-color: white;
+  color: #999;
+}
+
+body.dark-theme .forgot-password-link {
+  color: #ccc;
+}
+
+body.dark-theme .forgot-password-link:hover {
+  color: #fff;
+}

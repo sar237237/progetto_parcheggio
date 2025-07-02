@@ -21,7 +21,9 @@ export class HeaderComponent {
   constructor(private router: Router, private authService: AuthService, private renderer: Renderer2, 
     @Inject(PLATFORM_ID) private platformId: Object) {
     if (isPlatformBrowser(this.platformId)) {
-      // this.currentTheme = document.body.classList.contains('dark-theme') ? 'night' : 'day';
+        const savedTheme = localStorage.getItem('theme') as 'day' | 'night' | null;
+        this.currentTheme = savedTheme ?? 'day';
+        this.setTheme(this.currentTheme);
       }
     }
 
@@ -78,6 +80,7 @@ export class HeaderComponent {
   // Imposta direttamente il tema (day o night) e aggiorna la classe sul body
   setTheme(theme: 'day' | 'night') {
     this.currentTheme = theme;
+    localStorage.setItem('theme', theme); 
     const body = document.body;
     if (theme === 'day') {
       this.renderer.removeClass(body, 'dark-theme');

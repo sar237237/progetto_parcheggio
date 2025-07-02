@@ -1,0 +1,73 @@
+import { Component, OnInit, Inject, PLATFORM_ID, ViewChild, ElementRef } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { isPlatformBrowser } from '@angular/common';
+import { AuthService } from '../../../services/auth.service'; 
+import { Router } from '@angular/router';
+
+@Component({
+  selector: 'app-impostazioni-manager',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './impostazioni-manager.html',
+  styleUrls: ['./impostazioni-manager.css']
+})
+export class ImpostazioniManager implements OnInit {
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
+
+  profileImageUrl: string | null = null;
+  defaultImage = 'assets/immagine-gestore.svg';
+  selectedFile: File | null = null;
+  message = '';
+
+  constructor(
+    private authService: AuthService,
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
+
+  ngOnInit() {
+    this.caricaImmagineProfilo();
+  }
+
+  caricaImmagineProfilo() {
+    this.authService.getManagerProfileImage().subscribe({
+      next: (data) => {
+        this.profileImageUrl = data.imageUrl;
+      },
+      error: (err) => {
+        console.error('Errore caricamento immagine profilo', err);
+        this.profileImageUrl = null;
+      }
+    });
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files[0]) {
+      this.selectedFile = input.files[0];
+
+      const reader = new FileReader();
+      reader.onload = e => this.profileImageUrl = reader.result as string;
+      reader.readAsDataURL(this.selectedFile);
+    }
+  }
+
+  apriFilePicker() {
+    this.fileInput.nativeElement.click();
+  }
+
+  salvaImmagine() {
+    if (!this.selectedFile) return;
+
+    this.authService.uploadManagerProfileImage(this.selectedFile).subscribe({
+      next: () => {
+        this.message = 'Immagine profilo aggiornata con successo!';
+        this.selectedFile = null;
+      },
+      error: (err) => {
+        console.error('Errore upload immagine profilo', err);
+        this.message = 'Errore durante il salvataggio. Riprova.';
+      }
+    });
+  }
+}

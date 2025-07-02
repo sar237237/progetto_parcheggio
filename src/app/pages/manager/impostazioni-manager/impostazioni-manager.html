@@ -1,0 +1,17 @@
+<div class="impostazioni-container">
+  <h2>Impostazioni Profilo</h2>
+
+  <div class="profile-image-section">
+    <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" (click)="apriFilePicker()" 
+        style="cursor: pointer;" />
+    
+    <!-- input file nascosto -->
+    <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
+  </div>
+
+  <button (click)="salvaImmagine()" [disabled]="!selectedFile" class="save-button">
+    Salva Immagine
+  </button>
+
+  <p *ngIf="message" class="message">{{ message }}</p>
+</div>

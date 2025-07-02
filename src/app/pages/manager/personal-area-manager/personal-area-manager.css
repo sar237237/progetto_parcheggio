@@ -21,6 +21,7 @@
 
 /* 2. Header in alto */
 .header-alto {
+  flex-direction: column;
   position: fixed;
   top: 0;
   left: 300px;
@@ -72,7 +73,7 @@ body.dark-theme {
 
 .svg-basso-sinistra {
   position: absolute;
-  margin-top: 50px;
+  margin-top: 20px;
   left: 0;
   width: 120%;
   max-width: 100%;
@@ -221,7 +222,7 @@ body.dark-theme {
 
 .logo-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;;
 }
 
 .logo-alto-sinistra {
@@ -230,10 +231,10 @@ body.dark-theme {
 }
 
 .header-text {
-  margin-left: -5px;
   display: flex;
   flex-direction: column;
   justify-content: center; 
+  margin-left: -5px;
 }
 
 .header-text h2 {
@@ -278,9 +279,30 @@ body.dark-theme {
 
 .gestore-info {
   position: relative;
-  margin-top: 280px;
+  margin-top: 240px;
   font-size: 14px;
   line-height: 1.4;
   color: white;
   z-index: 5;
+}
+
+.impostazioni-link {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  margin-left: -30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.impostazioni-link:hover {
+  transform: scale(1.05);
+}
+
+.impostazioni-icon {
+  width: 20px;
+  height: 20px;
+  filter: brightness(0) invert(1);
 }

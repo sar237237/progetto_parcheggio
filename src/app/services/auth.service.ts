@@ -238,4 +238,16 @@ export class AuthService {
 
     return this.http.get<{ nick: string }>(url, headers);
   }
+
+  // Recupera URL immagine profilo
+  getManagerProfileImage() {
+    return this.http.get<{ imageUrl: string }>('/api/manager/profile-image');
+  }
+
+  // Carica nuova immagine profilo
+  uploadManagerProfileImage(file: File) {
+    const formData = new FormData();
+    formData.append('profileImage', file);
+    return this.http.post('/api/manager/profile-image', formData);
+  }
 }

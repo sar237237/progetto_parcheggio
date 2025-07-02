@@ -122,4 +122,8 @@ export class PersonalAreaManager implements OnInit {
     this.nickname = '';
     this.router.navigate(['/login']);
   }
+
+  goToImpostazioni() {
+    this.router.navigate(['/manager/impostazioni']);
+  }
 }
