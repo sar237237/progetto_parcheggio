@@ -18,7 +18,8 @@ class Gestore(db.Model):
     ind = db.Column(db.String(60))
     cap = db.Column(db.String(5))
     citta = db.Column(db.String(40))
-    _passw = db.Column('passw', db.String(100)) 
+    _passw = db.Column('passw', db.String(100))
+    img_path = db.Column(db.String(255))   
 
     @property
     def passw(self):

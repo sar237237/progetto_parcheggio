@@ -11,7 +11,7 @@ class NameUpdate(Resource):
         user_id = get_jwt_identity()
 
         if user_id != id:
-            return {"message": "Non autorizzato a modificare questa password"}, 403
+            return {"message": "Non autorizzato a modificare il nome"}, 403
 
         # Cerca l'utente nel DB
         user = Gestore.query.get(user_id)
@@ -27,4 +27,4 @@ class NameUpdate(Resource):
         user.nome= new_name
         db.session.commit()
 
-        return {"message": "Password aggiornata con successo"}, 200
+        return {"message": "Nome aggiornata con successo"}, 200

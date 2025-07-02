@@ -102,6 +102,12 @@ def create_app():
     from app.resources.getnick import GetNik
     api.add_resource(GetNik, '/api/getnick')
 
+    from app.resources.getresources import GetUploadedFile
+    api.add_resource(GetUploadedFile, '/uploads/<string:filename>')
+
+    from app.resources.upload import UploadImage
+    api.add_resource(UploadImage, '/api/uploads')
+
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/api/gestore/<string:email>/listutilizzatori')
