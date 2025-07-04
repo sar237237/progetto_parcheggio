@@ -26,7 +26,14 @@ export class ImpostazioniManager implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.caricaImmagineProfilo();
+    const managerData = this.authService.getCurrentManagerData();
+    if (managerData && managerData.image) {
+      this.caricaImmagineProfilo();
+    } else {
+      console.warn('Immagine non disponibile, salta caricamento');
+      this.message = 'Nessuna immagine trovata';
+      this.profileImageUrl = this.defaultImage;
+    }
   }
 
   caricaImmagineProfilo() {

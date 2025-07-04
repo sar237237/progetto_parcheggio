@@ -6,6 +6,7 @@ import { RegisterPageManager } from '../pages/manager/register-page-manager/regi
 import { RegisterPageUser } from '../pages/user/register-page-user/register-page-user';
 import { PersonalAreaManager } from '../pages/manager/personal-area-manager/personal-area-manager';
 import { PersonalAreaUser } from '../pages/user/personal-area-user/personal-area-user';
+import { throwError } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'  
@@ -236,16 +237,27 @@ export class AuthService {
   }
 
   getManagerProfileImage() {
-    /*const url = !isDevMode() ? 'http://localhost:5001/api/<string:filename>' : '/api/<string:filename>';
+    /*const managerData = this.getCurrentManagerData();
+    const filename = managerData?.image;
+
+    if (!filename) {
+      throw new Error('Nessun nome file immagine disponibile');
+    }
+
+    const url = !isDevMode()
+      ? `http://localhost:5001/api/uploads/${filename}`
+      : `/api/uploads/${filename}`;
+
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-    return this.http.get<{ imageUrl: string }>(url, headers);*/
+
+    return this.http.get(url, { ...headers, responseType: 'blob' });*/
 
     const managerData = this.getCurrentManagerData();
     const filename = managerData?.image;
 
     if (!filename) {
-      throw new Error('Nessun nome file immagine disponibile');
+      return this.http.get('assets/immagine-gestore.svg', { responseType: 'blob' });
     }
 
     const url = !isDevMode()
