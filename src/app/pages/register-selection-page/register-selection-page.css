@@ -1,3 +1,10 @@
+
+.register-selection-background {
+  background-color: rgba(46,46,46,255);
+  min-height: 100vh;
+  padding-top: 100px;
+}
+
 .register-selection-container {
   text-align: center;
   margin-top: 50px;

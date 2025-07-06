@@ -1,50 +1,52 @@
-<div class="personal-area-container">
-  <h2 *ngIf="!isLoggedIn">Inserisci le tue credenziali</h2>
+<div class="login-page-background">
+  <!-- <div class="personal-area-container"> -->
+    <h2 *ngIf="!isLoggedIn">Inserisci le tue credenziali</h2>
 
-  <!-- Form di login mostrato solo se l'utente non è loggato -->
-  <form *ngIf="!isLoggedIn" #loginForm="ngForm" (ngSubmit)="login()">
-    <div class="form-floating">
-      <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" "/>
-      <label for="email">Email</label>
-    </div>
+    <!-- Form di login mostrato solo se l'utente non è loggato -->
+    <form *ngIf="!isLoggedIn" #loginForm="ngForm" (ngSubmit)="login()">
+      <div class="form-floating">
+        <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" "/>
+        <label for="email">Email</label>
+      </div>
 
-    <!-- Campo password con toggle visibilità -->
-    <div class="form-floating password-wrapper">
-      <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" 
-        [(ngModel)]="password" required placeholder=" " />
-      <label for="password">Password</label>
-      
-      <!-- Icona occhio per mostra/nascondi password -->
-      <button type="button" (click)="showPassword = !showPassword" class="eye-toggle" 
-        aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 50%; 
-        transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;">
-              
-        <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-          fill="none" stroke="white" stroke-width="2" stroke-linecap="round" 
-          stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-              
-        <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-          fill="none" stroke="white" stroke-width="2" stroke-linecap="round" 
-          stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
-          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-          <line x1="1" y1="1" x2="23" y2="23"/>
-          <circle cx="12" cy="12" r="3"/>
-        </svg>
-      </button>
-    </div>
+      <!-- Campo password con toggle visibilità -->
+      <div class="form-floating password-wrapper">
+        <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" 
+          [(ngModel)]="password" required placeholder=" " />
+        <label for="password">Password</label>
+        
+        <!-- Icona occhio per mostra/nascondi password -->
+        <button type="button" (click)="showPassword = !showPassword" class="eye-toggle" 
+          aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 50%; 
+          transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;">
+                
+          <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+            fill="none" stroke="white" stroke-width="2" stroke-linecap="round" 
+            stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+                
+          <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+            fill="none" stroke="white" stroke-width="2" stroke-linecap="round" 
+            stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+            <line x1="1" y1="1" x2="23" y2="23"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+        </button>
+      </div>
 
-    <!-- Link per reindirizzare alla pagina "password dimenticata" -->
-    <div class="forgot-password-link" (click)="goToForgotPassword()">
-      Password dimenticata?
-    </div>
+      <!-- Link per reindirizzare alla pagina "password dimenticata" -->
+      <div class="forgot-password-link" (click)="goToForgotPassword()">
+        Password dimenticata?
+      </div>
 
-    <!-- Pulsante di invio per il login -->
-    <button class="login-button" type="submit">ACCESSO</button>
-  </form>
+      <!-- Pulsante di invio per il login -->
+      <button class="login-button" type="submit">ACCESSO</button>
+    </form>
 
-  <!-- Messaggio di errore visibile solo se presente -->
-  <div id="message" *ngIf="errorMessage" [style.color]="'red'">{{ errorMessage }}</div>
+    <!-- Messaggio di errore visibile solo se presente -->
+    <div id="message" *ngIf="errorMessage" [style.color]="'red'">{{ errorMessage }}</div>
+  <!-- </div> -->
 </div>

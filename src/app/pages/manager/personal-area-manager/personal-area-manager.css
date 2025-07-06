@@ -61,15 +61,15 @@
   opacity: 1;
 }
 
-body.light-theme {
+/*body.light-theme {
   --header-bg: #cc6ce6; 
   --area-grigia-bg: #e0d6e8;
-}
+}*/
 
-body.dark-theme {
+/*body.dark-theme {
   --header-bg: #505050;            
   --area-grigia-bg: #3a3a3a;  
-}
+}*/
 
 .svg-basso-sinistra {
   position: absolute;

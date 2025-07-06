@@ -1,7 +1,7 @@
 .header-container {
-  background-color: #cb6ce6; 
+  background-color: rgba(46,46,46,255); 
   color: rgb(255, 255, 255); 
-  padding: 10px 20px; 
+  padding: 8px; 
   position: fixed; 
   top: 0;
   left: 0; 
@@ -38,9 +38,9 @@ body {
   color: white;
 }
 
-:host-context(.dark-theme) .logo-title {
+/*:host-context(.dark-theme) .logo-title {
   color: #cb6ce6 !important;
-}
+}*/
 
 .header-text {
   margin-left: 15px;
@@ -52,7 +52,7 @@ body {
 .header-text h2 {
   font-size: 2rem; 
   margin: -5px; 
-  color: white;
+  color: #cb6ce6;
   font-family: 'Lucida Handwriting', sans-serif; 
 }
 
@@ -156,21 +156,21 @@ body {
 
 #glass-login:checked ~ .glass-glider {
   transform: translateX(0%);
-  background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
+  background: linear-gradient(135deg, #cb6ce655, rgba(203, 108, 230, 0.3));
   box-shadow:
-    0 0 18px rgba(192, 192, 192, 0.5),
-    0 0 10px rgba(255, 255, 255, 0.4) inset;
+    0 0 18px rgba(203, 108, 230, 0.5),
+    0 0 10px rgba(203, 108, 230, 0.4) inset;
 }
 
 #glass-register:checked ~ .glass-glider {
   transform: translateX(100%);
-  background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
+  background: linear-gradient(135deg, #cb6ce655, rgba(203, 108, 230, 0.3));
   box-shadow:
-    0 0 18px rgba(192, 192, 192, 0.5),
-    0 0 10px rgba(255, 255, 255, 0.4) inset;
+    0 0 18px rgba(203, 108, 230, 0.5),
+    0 0 10px rgba(203, 108, 230, 0.4) inset;
 }
 
-.theme-toggle {
+/*.theme-toggle {
   width: 200px;
   margin-left: 20px;
   --bg: rgba(255, 255, 255, 0.06);
@@ -192,9 +192,9 @@ body {
 
 .theme-toggle input:checked + label {
   color: #fff;
-}
+}*/
 
-#glass-day:checked ~ .glass-glider {
+/*#glass-day:checked ~ .glass-glider {
   transform: translateX(0%);
   background: linear-gradient(135deg, #c0c0c055, #e0e0e0);
   box-shadow:
@@ -224,9 +224,9 @@ body {
   box-shadow:
     0 0 18px rgba(203, 108, 230, 0.5),
     0 0 10px rgba(203, 108, 230, 0.4) inset;
-}
+}*/
 
-:host-context(.dark-theme) #glass-login:checked ~ .glass-glider {
+/*:host-context(.dark-theme) #glass-login:checked ~ .glass-glider {
   transform: translateX(0%);
   background: linear-gradient(135deg, #cb6ce655, rgba(203, 108, 230, 0.3));
   box-shadow: 0 0 18px rgba(203, 108, 230, 0.5),
@@ -238,10 +238,10 @@ body {
   background: linear-gradient(135deg, #cb6ce655, rgba(203, 108, 230, 0.3));
   box-shadow: 0 0 18px rgba(203, 108, 230, 0.5),
               0 0 10px rgba(203, 108, 230, 0.4) inset;
-}
+}*/
 
-.theme-toggle label img {
+/*.theme-toggle label img {
   height: 20px; 
   width: 20px;
   display: block;
-}
+}*/

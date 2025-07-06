@@ -1,13 +1,13 @@
 /*body.dark-theme {
   background-color: #333;
   color: #f0f0f0;
-}*/
+}
 
 body.dark-theme .header-container,
 body.dark-theme .footer-container {
   background-color: rgba(46,46,46,255);
   color: #f0f0f0;
-}
+}*/
 
 html, body { height: 100%; }
 body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

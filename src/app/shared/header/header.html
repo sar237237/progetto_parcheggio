@@ -1,7 +1,8 @@
 <header class="header-container">
     <a (click)="goHome()" style="cursor:pointer" class="logo-text-link">
         <div class="logo">
-            <img [src]="currentTheme === 'night' ? 'assets/logo-dark.jpg' : 'assets/logo.jpg'" alt="Logo"/>
+            <!-- <img [src]="currentTheme === 'night' ? 'assets/logo-dark.jpg' : 'assets/logo.jpg'" alt="Logo"/> -->
+             <img src="assets/logo-dark.jpg" alt="Logo"/>
         </div>
 
         <div class="header-text"> 
@@ -24,7 +25,7 @@
             <div class="glass-glider"></div>
         </div>
 
-        <!-- Gruppo per giorno/notte -->
+        <!-- Gruppo per giorno/notte 
         <div class="glass-radio-group theme-toggle">
             <input type="radio" name="theme" id="glass-day" [checked]="currentTheme === 'day'" 
                 (change)="setTheme('day')"/>
@@ -36,10 +37,10 @@
                 (change)="setTheme('night')"/>
             <label for="glass-night">
                 <img src="assets/luna.svg" alt="Notte" class="theme-icon"/>
-            </label>
+            </label> ->
 
-            <!-- Slider visivo per evidenziare il tema selezionato -->
+            <!-- Slider visivo per evidenziare il tema selezionato 
             <div class="glass-glider"></div>
-        </div>
+        </div> -->
     </div>
 </header>
