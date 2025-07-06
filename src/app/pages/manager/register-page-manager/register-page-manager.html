@@ -1,184 +1,186 @@
-<div class="personal-area-container">
-  <!-- Link per tornare indietro -->
-  <div class="back-link" (click)="goBack()">← Indietro</div>
-  
-  <h2 *ngIf="!isRegistered">Registrati come Gestore</h2>
-  <h2 class="access-title active" *ngIf="isRegistered">Sei loggato a ParKing</h2>
+<div class="register-page-manager-background">
+  <!-- <div class="personal-area-container"> -->
+    <!-- Link per tornare indietro -->
+    <div class="back-link" (click)="goBack()">← Indietro</div>
+    
+    <h2 *ngIf="!isRegistered">Registrati come Gestore</h2>
+    <h2 class="access-title active" *ngIf="isRegistered">Sei loggato a ParKing</h2>
 
-  <div class="content-container">
-    <!-- Form di registrazione visibile solo se non registrato -->
-    <form *ngIf="!isRegistered" (ngSubmit)="register()" class="form-grid">
-      <!-- Colonna sinistra: dati anagrafici e aziendali -->
-      <div class="form-left">
-        <div class="form-floating">
-          <input id="nome" type="text" name="nome" [(ngModel)]="nome" required placeholder=" "/>
-          <label for="nome">Nome</label>
+    <div class="content-container">
+      <!-- Form di registrazione visibile solo se non registrato -->
+      <form *ngIf="!isRegistered" (ngSubmit)="register()" class="form-grid">
+        <!-- Colonna sinistra: dati anagrafici e aziendali -->
+        <div class="form-left">
+          <div class="form-floating">
+            <input id="nome" type="text" name="nome" [(ngModel)]="nome" required placeholder=" "/>
+            <label for="nome">Nome</label>
+          </div>
+
+          <div class="form-floating">
+            <input id="cognome" type="text" name="cognome" [(ngModel)]="cognome" required placeholder=" "/>
+            <label for="cognome">Cognome</label>
+          </div>
+
+          <div class="form-floating">
+            <input id="cf" type="text" name="cf" [(ngModel)]="codiceFiscale" required placeholder=" "/>
+            <label for="cf">Codice Fiscale</label>
+          </div>
+
+          <div class="form-floating">
+            <input id="piva" type="text" name="piva" [(ngModel)]="piva" required placeholder=" "/>
+            <label for="piva">P.IVA</label>
+          </div>
+
+          <div class="form-floating">
+            <input id="via" type="text" name="via" [(ngModel)]="via" required placeholder=" "/>
+            <label for="via">Via</label>
+
+            <!-- Icona di info -->
+            <button type="button" class="info-icon" (click)="showViaInfo = true" aria-label="Informazioni sulla via">
+              <span>i</span>
+            </button>
+
+            <!-- Popup modale info nickname -->
+            <div class="modal-backdrop" *ngIf="showViaInfo" (click)="showViaInfo = false"></div>
+            <div class="modal-popup" *ngIf="showViaInfo" role="dialog" aria-modal="true" aria-labelledby="viaInfoTitle">
+              <h3 id="viaInfoTitle">Via</h3>
+              <p>La via, la città e il CAP indicano il tuo indirizzo di residenza.</p>
+              <button class="modal-close-button" (click)="showViaInfo = false">Ho capito</button>
+            </div>
+          </div>
+
+          <div class="form-floating">
+            <input id="citta" type="text" name="citta" [(ngModel)]="citta" required placeholder=" "/>
+            <label for="citta">Città</label>
+          </div>
+
+          <div class="form-floating">
+            <input id="cap" type="text" name="cap" [(ngModel)]="cap" required placeholder=" "/>
+            <label for="cap">CAP</label>
+          </div>
         </div>
+        
+        <!-- Colonna destra: dati di accesso e password -->
+        <div class="form-right">
+          <div class="form-floating">
+            <input id="ragione-sociale" type="text" name="ragioneSociale" [(ngModel)]="ragioneSociale" 
+              required placeholder=" "/>
+            <label for="ragione-sociale">Ragione Sociale</label>
+          </div>
 
-        <div class="form-floating">
-          <input id="cognome" type="text" name="cognome" [(ngModel)]="cognome" required placeholder=" "/>
-          <label for="cognome">Cognome</label>
-        </div>
+          <div class="form-floating">
+            <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" "/>
+            <label for="email">Email</label>
+          </div>
 
-        <div class="form-floating">
-          <input id="cf" type="text" name="cf" [(ngModel)]="codiceFiscale" required placeholder=" "/>
-          <label for="cf">Codice Fiscale</label>
-        </div>
+          <!-- Password -->
+          <div class="form-floating">
+            <div class="password-input-wrapper" style="position: relative;">
+              <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" 
+                [(ngModel)]="password" (ngModelChange)="validatePassword($event)" required placeholder=" "/>
+              
+                <label for="password">Password</label>
+              
+              <button type="button" (click)="showPassword = !showPassword" class="eye-toggle" 
+                aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 50%; 
+                transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;">
+                
+                <!-- Icona occhio aperto / chiuso -->
+                <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                  stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                
+                <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                  stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
 
-        <div class="form-floating">
-          <input id="piva" type="text" name="piva" [(ngModel)]="piva" required placeholder=" "/>
-          <label for="piva">P.IVA</label>
-        </div>
+          <!-- Condizioni password -->
+          <div class="password-requirements" style="margin-bottom: 1rem;">
+            <div [class.valid]="isLengthValid">
+              <span class="checkmark">{{ isLengthValid ? '' : '' }}</span> Almeno 8 caratteri
+            </div>
+            <div [class.valid]="hasNumberOrSymbol">
+              <span class="checkmark">{{ hasNumberOrSymbol ? '' : '' }}</span> Almeno un numero o un simbolo
+            </div>
+            <div [class.valid]="hasUppercase">
+              <span class="checkmark">{{ hasUppercase ? '' : '' }}</span> Almeno una lettera maiuscola
+            </div>
+          </div>
 
-        <div class="form-floating">
-          <input id="via" type="text" name="via" [(ngModel)]="via" required placeholder=" "/>
-          <label for="via">Via</label>
 
-          <!-- Icona di info -->
-          <button type="button" class="info-icon" (click)="showViaInfo = true" aria-label="Informazioni sulla via">
-            <span>i</span>
-          </button>
+          <!-- Conferma Password -->
+          <div class="form-floating">
+            <div class="password-input-wrapper" style="position: relative;">
+              <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword" 
+                name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder=" "/>
+              
+                <label for="confirmPassword">Conferma Password</label>
+              
+                <button type="button" (click)="showConfirmPassword = !showConfirmPassword" class="eye-toggle"
+                  aria-label="Toggle confirm password visibility" style="position: absolute; right: 10px; 
+                  top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; 
+                  padding: 0;">
+                
+                <!-- Icona occhio aperto / chiuso -->
+                <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                    stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+                
+                <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
+                  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                    stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <line x1="1" y1="1" x2="23" y2="23"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-floating">
+            <input id="nickname" type="text" name="nickname" [(ngModel)]="nickname" required placeholder=" "/>
+            <label for="nickname">Nickname</label>
+
+            <!-- Icona di info -->
+            <button type="button" class="info-icon" (click)="showNicknameInfo = true" aria-label="Informazioni sul nickname">
+              <span>i</span>
+            </button>
+          </div>
 
           <!-- Popup modale info nickname -->
-          <div class="modal-backdrop" *ngIf="showViaInfo" (click)="showViaInfo = false"></div>
-          <div class="modal-popup" *ngIf="showViaInfo" role="dialog" aria-modal="true" aria-labelledby="viaInfoTitle">
-            <h3 id="viaInfoTitle">Via</h3>
-            <p>La via, la città e il CAP indicano il tuo indirizzo di residenza.</p>
-            <button class="modal-close-button" (click)="showViaInfo = false">Ho capito</button>
+          <div class="modal-backdrop" *ngIf="showNicknameInfo" (click)="showNicknameInfo = false"></div>
+          <div class="modal-popup" *ngIf="showNicknameInfo" role="dialog" aria-modal="true" aria-labelledby="nicknameInfoTitle">
+            <h3 id="nicknameInfoTitle">Nickname</h3>
+            <p>Il nickname rappresenta la tua identità di gestore all'interno della piattaforma.<br>
+            È il marchio attraverso il quale gli utenti identificheranno i tuoi parcheggi e il tuo servizio. Scegli con cura!</p>
+            <button class="modal-close-button" (click)="showNicknameInfo = false">Ho capito</button>
           </div>
         </div>
 
-        <div class="form-floating">
-          <input id="citta" type="text" name="citta" [(ngModel)]="citta" required placeholder=" "/>
-          <label for="citta">Città</label>
+        <!-- Pulsante di invio registrazione -->
+        <div class="button-wrapper">
+          <button class="register-button" type="submit">REGISTRATI</button>
         </div>
+      </form>
+    </div>
 
-        <div class="form-floating">
-          <input id="cap" type="text" name="cap" [(ngModel)]="cap" required placeholder=" "/>
-          <label for="cap">CAP</label>
-        </div>
-      </div>
-      
-      <!-- Colonna destra: dati di accesso e password -->
-      <div class="form-right">
-        <div class="form-floating">
-          <input id="ragione-sociale" type="text" name="ragioneSociale" [(ngModel)]="ragioneSociale" 
-            required placeholder=" "/>
-          <label for="ragione-sociale">Ragione Sociale</label>
-        </div>
-
-        <div class="form-floating">
-          <input id="email" type="email" name="email" [(ngModel)]="email" required placeholder=" "/>
-          <label for="email">Email</label>
-        </div>
-
-        <!-- Password -->
-        <div class="form-floating">
-          <div class="password-input-wrapper" style="position: relative;">
-            <input [type]="showPassword ? 'text' : 'password'" id="password" name="password" 
-              [(ngModel)]="password" (ngModelChange)="validatePassword($event)" required placeholder=" "/>
-            
-              <label for="password">Password</label>
-            
-            <button type="button" (click)="showPassword = !showPassword" class="eye-toggle" 
-              aria-label="Toggle password visibility" style="position: absolute; right: 10px; top: 50%; 
-              transform: translateY(-50%); background: none; border: none; cursor: pointer; padding: 0;">
-              
-              <!-- Icona occhio aperto / chiuso -->
-              <svg *ngIf="!showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
-                stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-              
-              <svg *ngIf="showPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
-                stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <!-- Condizioni password -->
-        <div class="password-requirements" style="margin-bottom: 1rem;">
-          <div [class.valid]="isLengthValid">
-            <span class="checkmark">{{ isLengthValid ? '' : '' }}</span> Almeno 8 caratteri
-          </div>
-          <div [class.valid]="hasNumberOrSymbol">
-            <span class="checkmark">{{ hasNumberOrSymbol ? '' : '' }}</span> Almeno un numero o un simbolo
-          </div>
-          <div [class.valid]="hasUppercase">
-            <span class="checkmark">{{ hasUppercase ? '' : '' }}</span> Almeno una lettera maiuscola
-          </div>
-        </div>
-
-
-        <!-- Conferma Password -->
-        <div class="form-floating">
-          <div class="password-input-wrapper" style="position: relative;">
-            <input [type]="showConfirmPassword ? 'text' : 'password'" id="confirmPassword" 
-              name="confirmPassword" [(ngModel)]="confirmPassword" required placeholder=" "/>
-            
-              <label for="confirmPassword">Conferma Password</label>
-            
-              <button type="button" (click)="showConfirmPassword = !showConfirmPassword" class="eye-toggle"
-                aria-label="Toggle confirm password visibility" style="position: absolute; right: 10px; 
-                top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; 
-                padding: 0;">
-              
-              <!-- Icona occhio aperto / chiuso -->
-              <svg *ngIf="!showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
-                  stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-              
-              <svg *ngIf="showConfirmPassword" xmlns="http://www.w3.org/2000/svg" width="20" height="20" 
-                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
-                  stroke-linejoin="round" viewBox="0 0 24 24" class="eye">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                <line x1="1" y1="1" x2="23" y2="23"/>
-                <circle cx="12" cy="12" r="3"/>
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        <div class="form-floating">
-          <input id="nickname" type="text" name="nickname" [(ngModel)]="nickname" required placeholder=" "/>
-          <label for="nickname">Nickname</label>
-
-          <!-- Icona di info -->
-          <button type="button" class="info-icon" (click)="showNicknameInfo = true" aria-label="Informazioni sul nickname">
-            <span>i</span>
-          </button>
-        </div>
-
-        <!-- Popup modale info nickname -->
-        <div class="modal-backdrop" *ngIf="showNicknameInfo" (click)="showNicknameInfo = false"></div>
-        <div class="modal-popup" *ngIf="showNicknameInfo" role="dialog" aria-modal="true" aria-labelledby="nicknameInfoTitle">
-          <h3 id="nicknameInfoTitle">Nickname</h3>
-          <p>Il nickname rappresenta la tua identità di gestore all'interno della piattaforma.<br>
-          È il marchio attraverso il quale gli utenti identificheranno i tuoi parcheggi e il tuo servizio. Scegli con cura!</p>
-          <button class="modal-close-button" (click)="showNicknameInfo = false">Ho capito</button>
-        </div>
-      </div>
-
-      <!-- Pulsante di invio registrazione -->
-      <div class="button-wrapper">
-        <button class="register-button" type="submit">REGISTRATI</button>
-      </div>
-    </form>
-  </div>
-
-  <!-- Se registrato, mostra messaggio di benvenuto e pulsante logout -->
-  <div *ngIf="isRegistered" class="welcome">
-    <p>Benvenuto, {{ email }}</p>
-    <button class="login-button" (click)="logout()">LOGOUT</button>
-  </div>
+    <!-- Se registrato, mostra messaggio di benvenuto e pulsante logout -->
+    <div *ngIf="isRegistered" class="welcome">
+      <p>Benvenuto, {{ email }}</p>
+      <button class="login-button" (click)="logout()">LOGOUT</button>
+    </div>
+  <!-- </div> -->
 </div>
