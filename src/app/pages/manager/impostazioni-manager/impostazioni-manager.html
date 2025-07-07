@@ -1,17 +1,102 @@
-<div class="impostazioni-container">
-  <h2>Impostazioni Profilo</h2>
+<div class="area-gestore-container">
 
-  <div class="profile-image-section">
-    <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" (click)="apriFilePicker()" 
-        style="cursor: pointer;" />
+  <!-- Colonna sinistra -->
+  <div class="colonna-sinistra">
+    <div class="logo-header">
+      <!-- Logo in alto a sinistra -->
+      <img src="assets/logo-personal-area.jpg" alt="Logo Personal Area" class="logo-alto-sinistra" /> 
+      
+      <!-- Titolo -->
+      <div class="header-text"> 
+        <h2 class="logo-title">ParKing</h2>    
+      
+        <!-- Link I miei parcheggi -->
+        <div class="parcheggi-link" (click)="goToParcheggi()">
+          <img src="assets/p-parcheggio.svg" alt="Parcheggio" class="parcheggi-icon" />
+          <span>I miei parcheggi</span>
+        </div>
+
+
+        <!-- Link Impostazioni -->
+        <div class="impostazioni-link" (click)="goToImpostazioni()">
+          <img src="assets/impostazioni.svg" alt="Impostazioni" class="settings-icon" />
+          <span>Impostazioni</span>
+        </div>
+
+      <!-- Immagine -->
+      <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> 
     
-    <!-- input file nascosto -->
-    <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
+        </div>
+    </div>
+
+    <!-- Fondo in basso -->
+    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" /> 
+
+    <!-- Blocco con dati gestore -->
+    <div class="gestore-info">
+      <div class="gestore-nome-cognome">
+        {{ nomeGestore | uppercase }} {{ cognomeGestore | uppercase }}
+      </div>
+      <div class="gestore-nickname">
+        {{ nicknameGestore }}
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div *ngIf="isRegistered" class="logout-container" (click)="logout()">
+      <img src="assets/logout.svg" alt="Logout" class="logout-icon" />
+    </div> 
+
+    
+
+    <!-- <div class="personal-links"> -->
+      <!-- Gruppo per giorno/notte -->
+      <!-- <div class="glass-radio-group theme-toggle">
+          <input type="radio" name="theme" id="glass-day" [checked]="currentTheme === 'day'" 
+              (change)="setTheme('day')"/>
+          <label for="glass-day">
+            <img src="assets/sole.svg" alt="Giorno" class="theme-icon"/>
+          </label>
+
+          <input type="radio" name="theme" id="glass-night" [checked]="currentTheme === 'night'" 
+              (change)="setTheme('night')"/>
+          <label for="glass-night">
+            <img src="assets/luna.svg" alt="Notte" class="theme-icon"/>
+          </label> -->
+
+          <!-- Slider visivo per evidenziare il tema selezionato -->
+          <!-- <div class="glass-glider"></div>
+      </div>
+    </div> -->
   </div>
 
-  <button (click)="salvaImmagine()" [disabled]="!selectedFile" class="save-button">
-    Salva Immagine
-  </button>
 
-  <p *ngIf="message" class="message">{{ message }}</p>
+  <!-- Header alto -->
+  <div class="header-alto"> 
+    <h2 class="header-titolo">I miei parcheggi</h2>    
+  </div>
+
+
+  <!-- Sezione intermedia -->
+  <div class="area-grigia"></div> 
+
+
+  <!-- Sezione destra -->
+  <div class="area-destra">
+    <h2>Impostazioni Profilo</h2>
+
+    <div class="profile-image-section">
+      <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" (click)="apriFilePicker()" 
+          style="cursor: pointer;" />
+      
+      <!-- input file nascosto -->
+      <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
+    </div>
+
+    <button (click)="salvaImmagine()" [disabled]="!selectedFile" class="save-button">
+      Salva Immagine
+    </button>
+
+    <p *ngIf="message" class="message">{{ message }}</p>
+  </div> 
 </div>

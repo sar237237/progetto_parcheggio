@@ -10,6 +10,12 @@
       <div class="header-text"> 
         <h2 class="logo-title">ParKing</h2>    
       
+        <!-- Link I miei parcheggi -->
+        <div class="parcheggi-link" (click)="goToParcheggi()">
+          <img src="assets/p-parcheggio.svg" alt="Parcheggio" class="parcheggi-icon" />
+          <span>I miei parcheggi</span>
+        </div>
+
 
         <!-- Link Impostazioni -->
         <div class="impostazioni-link" (click)="goToImpostazioni()">
@@ -17,8 +23,8 @@
           <span>Impostazioni</span>
         </div>
 
-      <!-- Immagine 
-      <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> -->
+      <!-- Immagine -->
+      <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> 
     
         </div>
     </div>
@@ -43,9 +49,9 @@
 
     
 
-    <div class="personal-links">
+    <!-- <div class="personal-links"> -->
       <!-- Gruppo per giorno/notte -->
-      <div class="glass-radio-group theme-toggle">
+      <!-- <div class="glass-radio-group theme-toggle">
           <input type="radio" name="theme" id="glass-day" [checked]="currentTheme === 'day'" 
               (change)="setTheme('day')"/>
           <label for="glass-day">
@@ -56,23 +62,41 @@
               (change)="setTheme('night')"/>
           <label for="glass-night">
             <img src="assets/luna.svg" alt="Notte" class="theme-icon"/>
-          </label>
+          </label> -->
 
-           <!-- Slider visivo per evidenziare il tema selezionato -->
-           <div class="glass-glider"></div>
+          <!-- Slider visivo per evidenziare il tema selezionato -->
+          <!-- <div class="glass-glider"></div>
       </div>
-    </div>
+    </div> -->
   </div>
 
 
   <!-- Header alto -->
   <div class="header-alto"> 
-    <h2 class="header-titolo">I miei parcheggi</h2>    
+    <h2 class="header-titolo">I miei parcheggi</h2>   
+    
+     <!-- Box Nuovo Parcheggio -->
+    <div class="nuovo-parcheggio-box" (click)="aggiungiParcheggio()">
+      <img src="assets/nuovo-parcheggio.svg" alt="Nuovo Parcheggio" class="nuovo-parcheggio-icon-header" />
+      <span>NUOVO PARCHEGGIO</span>
+    </div>
   </div>
 
 
   <!-- Sezione intermedia -->
-  <div class="area-grigia"></div> 
+  <div class="area-grigia">
+    <!-- Sezione di ricerca -->
+    <div class="barra-ricerca">
+      <img src="assets/lente.svg" alt="Cerca" class="icona-lente" />
+      <span class="testo-cerca">Cerca parcheggio</span>
+    </div>
+    <hr class="linea-orizzontale" />
+
+    <!-- Icona nuovo parcheggio -->
+    <div class="contenitore-nuovo-parcheggio">
+      <img src="assets/elenco-parcheggi.svg" alt="Nuovo Parcheggio" class="nuovo-parcheggio-icon" />
+    </div>
+  </div> 
 
 
   <!-- Sezione destra -->

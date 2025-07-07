@@ -8,7 +8,7 @@ import { AuthService } from '../../../services/auth.service';
 @Component({
   selector: 'app-personal-area-manager',
   standalone: true,
-   imports: [CommonModule],
+  imports: [CommonModule],
   templateUrl: './personal-area-manager.html',
   styleUrls: ['./personal-area-manager.css']
 })
@@ -91,7 +91,7 @@ export class PersonalAreaManager implements OnInit {
     }
   }
 
-  // Imposta direttamente il tema (day o night) e aggiorna la classe sul body
+  /* Imposta direttamente il tema (day o night) e aggiorna la classe sul body
   setTheme(theme: 'day' | 'night') {
     this.currentTheme = theme;
     const body = document.body;
@@ -102,7 +102,7 @@ export class PersonalAreaManager implements OnInit {
       this.renderer.removeClass(body, 'light-theme');
       this.renderer.addClass(body, 'dark-theme');
     }
-  }
+  } */
 
   //Logout
   logout() {
@@ -125,5 +125,13 @@ export class PersonalAreaManager implements OnInit {
 
   goToImpostazioni() {
     this.router.navigate(['/manager/impostazioni']);
+  }
+
+  goToParcheggi() {
+    this.router.navigate(['/personal-area-manager']); 
+  }
+
+  aggiungiParcheggio(): void {
+    console.log('Aggiungi Parcheggio cliccato');
   }
 }

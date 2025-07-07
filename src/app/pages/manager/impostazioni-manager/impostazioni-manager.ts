@@ -1,4 +1,4 @@
-import { Component, OnInit, Inject, PLATFORM_ID, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, Inject, EventEmitter, Output, Renderer2, PLATFORM_ID, ViewChild, ElementRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { isPlatformBrowser } from '@angular/common';
 import { AuthService } from '../../../services/auth.service'; 
@@ -18,6 +18,28 @@ export class ImpostazioniManager implements OnInit {
   defaultImage = 'assets/immagine-gestore.svg';
   selectedFile: File | null = null;
   message = '';
+
+  // Variabili del form di registrazione
+  nome = '';
+  cogn = '';
+  citta = '';
+  via = '';
+  cap = '';
+  codiceFiscale = '';
+  piva = '';
+  ragioneSociale = '';
+  email = '';
+  password = '';
+  confirmPassword = '';
+  nickname = '';
+
+  // Flag per indicare se la registrazione è avvenuta con successo
+  isRegistered = true;
+
+  nomeGestore = '';
+  cognomeGestore = '';
+  nicknameGestore = '';
+
 
   constructor(
     private authService: AuthService,
@@ -70,6 +92,32 @@ export class ImpostazioniManager implements OnInit {
       reader.onload = e => this.profileImageUrl = reader.result as string;
       reader.readAsDataURL(this.selectedFile);
     }
+  }
+    //Logout
+  logout() {
+    this.authService.clearManager();
+    this.isRegistered = false;
+    this.email = '';
+    this.password = '';
+    this.confirmPassword = '';
+    this.nome = '';
+    this.cogn = '';
+    this.citta = '';
+    this.via = '';
+    this.cap = '';
+    this.codiceFiscale = '';
+    this.piva = '';
+    this.ragioneSociale = '';
+    this.nickname = '';
+    this.router.navigate(['/login']);
+  }
+
+  goToImpostazioni() {
+    this.router.navigate(['/manager/impostazioni']);
+  }
+
+  goToParcheggi() {
+    this.router.navigate(['/personal-area-manager']); 
   }
 
   apriFilePicker() {

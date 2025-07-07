@@ -16,28 +16,59 @@
   background: #171717;
   box-shadow: 0px 3px 6px #00000029;
   opacity: 1;
-  z-index: 20;
+  z-index: 10;
 }
 
 /* 2. Header in alto */
 .header-alto {
-  flex-direction: column;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: fixed;
   top: 0;
-  left: 280px;
-  right: 0; 
-  width: 1473px;
+  left: 280px; /* lascia spazio alla colonna */
+  right: 0;
   height: 90px;
   background-color: #1F1F1F;
-  opacity: 1;
-  align-items: center;
-  padding-left: 20px;
   color: white;
   font-size: 24px;
   font-weight: bold;
-  z-index: 15;          
-  transition: background-color 0.3s ease; 
+  padding: 0 40px;
+  z-index: 15;
+  transition: background-color 0.3s ease;
 }
+
+.nuovo-parcheggio-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #cb6ce6;
+  color: white;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  position: absolute;
+  right: 40px;
+  top: 50%;
+  transform: translateY(-50%);
+  transition: background-color 0.3s ease;
+  gap: 8px;
+  z-index: 20;
+}
+
+.nuovo-parcheggio-box:hover {
+  background-color: #b454ce;
+}
+
+.nuovo-parcheggio-icon-header {
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
 
 /* 3. Area grigia accanto alla colonna sinistra e sotto l’header */
 .area-grigia {
@@ -48,6 +79,51 @@
   height: 912px;
   background-color: #2E2E2E; 
   transition: background-color 0.3s ease;
+}
+
+.barra-ricerca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.icona-lente {
+  margin-top: 40px;
+  margin-left: 40px;
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.testo-cerca {
+  margin-top: 40px;
+  font-size: 15px;
+  color: white;
+  font-weight: 500;
+}
+
+.linea-orizzontale {
+  width: 80%;
+  border: none;
+  height: 1px;
+  background-color: #a7a5a5;
+  margin-bottom: 30px;
+}
+
+.contenitore-nuovo-parcheggio {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nuovo-parcheggio-icon {
+  margin-top: 80px;
+  width: 180px;
+  height: auto;
+  opacity: 0.9;
 }
 
 /* 4. Area destra */
@@ -73,7 +149,7 @@
 
 .svg-basso-sinistra {
   position: absolute;
-  margin-top: 20px;
+  margin-top: -210px;
   left: 0;
   width: 120%;
   max-width: 100%;
@@ -247,9 +323,8 @@
   width: 80px;        
   height: auto;
   position: relative; 
-  left: -60px;        
-  top: 280px;          
-  margin-top: 10px;   
+  left: 55px;        
+  margin-top: 100px;   
 }
 
 .logout-container {
@@ -277,14 +352,67 @@
   transform: scale(1.1);
 }
 
+.impostazioni-link {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  margin-left: -30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.impostazioni-link:hover {
+  transform: scale(1.05);
+}
+
+.impostazioni-icon {
+  width: 10px;
+  height: 10px;
+  filter: brightness(0) invert(1);
+}
+
+.parcheggi-link {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  margin-left: -25px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.parcheggi-link:hover {
+  transform: scale(1.05);
+}
+
+.parcheggi-icon {
+  width:30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+  margin-right: 0x;
+}
+
+.parcheggi-link span,
+.impostazioni-link span {
+  margin-left: 10px; 
+}
+
+.impostazioni-link, .parcheggi-link {
+  z-index: 10;
+  position: relative;
+}
+
 .gestore-info {
   position: relative;
-  margin-top: 240px;
   padding: 10px 20px;
   z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  z-index: 30; 
 }
 
 .gestore-nome-cognome {
@@ -304,25 +432,4 @@
   color: #a7a5a5;
   font-size: 13px;
   text-transform: lowercase;
-}
-
-.impostazioni-link {
-  display: flex;
-  align-items: center;
-  margin-top: 20px;
-  margin-left: -30px;
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  transition: transform 0.2s ease;
-}
-
-.impostazioni-link:hover {
-  transform: scale(1.05);
-}
-
-.impostazioni-icon {
-  width: 20px;
-  height: 20px;
-  filter: brightness(0) invert(1);
 }

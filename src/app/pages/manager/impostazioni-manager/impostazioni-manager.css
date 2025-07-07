@@ -1,3 +1,366 @@
+.area-gestore-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+
+/* 1. Colonna sinistra */
+.colonna-sinistra {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 280px;
+  height: 100vh;
+  background: #171717;
+  box-shadow: 0px 3px 6px #00000029;
+  opacity: 1;
+  z-index: 10;
+}
+
+/* 2. Header in alto */
+.header-alto {
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 280px;
+  right: 0; 
+  width: 1473px;
+  height: 90px;
+  background-color: #1F1F1F;
+  opacity: 1;
+  align-items: center;
+  padding-left: 20px;
+  color: white;
+  font-size: 24px;
+  font-weight: bold;
+  z-index: 15;          
+  transition: background-color 0.3s ease; 
+}
+
+/* 3. Area grigia accanto alla colonna sinistra e sotto l’header */
+.area-grigia {
+  position: absolute;
+  top: 90px;
+  left: 280px;
+  width: 370px; 
+  height: 912px;
+  background-color: #2E2E2E; 
+  transition: background-color 0.3s ease;
+}
+
+/* 4. Area destra */
+.area-destra {
+  position: absolute;
+  top: 90px;
+  left: 650px;
+  width: 937px;
+  height: 912px;
+  background: #242424;
+  opacity: 1;
+}
+
+/*body.light-theme {
+  --header-bg: #cc6ce6; 
+  --area-grigia-bg: #e0d6e8;
+}*/
+
+/*body.dark-theme {
+  --header-bg: #505050;            
+  --area-grigia-bg: #3a3a3a;  
+}*/
+
+.svg-basso-sinistra {
+  position: absolute;
+  margin-top: -120px;
+  left: 0;
+  width: 120%;
+  max-width: 100%;
+  height: 100%;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  z-index: 1;
+}
+
+.contenuto-sinistra {
+  padding: 20px;
+}
+
+.fondo-sinistro {
+  padding: 20px;
+  text-align: left;
+}
+
+.personal-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  color: white;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.3s;
+}
+
+.glass-radio-group {
+  --bg: rgba(255, 255, 255, 0.06);
+  --text: #e5e5e5;
+
+  display: flex;
+  position: relative;
+  background: var(--bg);
+  border-radius: 1rem;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    inset 1px 1px 4px rgba(255, 255, 255, 0.2),
+    inset -1px -1px 6px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.15);
+  width: fit-content;
+}
+
+.glass-radio-group input {
+  display: none;
+}
+
+.glass-radio-group label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  font-weight: 600;
+  width: 10px;              
+  height: 40px; 
+  padding: 0;    
+  letter-spacing: 0.3px;
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+  transition: color 0.3s ease-in-out;
+}
+
+.glass-radio-group label:hover {
+  color: white;
+}
+
+.glass-radio-group input:checked + label {
+  color: #fff;
+}
+
+.theme-toggle {
+  width: 100px;
+  margin-left: 20px;
+  --bg: rgba(255, 255, 255, 0.06);
+  --text: #e5e5e5;
+  font-size: 14px;
+  position: absolute;
+  bottom: 20px;
+  right: 90px;
+  z-index: 5;
+}
+
+.theme-toggle label {
+  min-width: 40px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--text);
+  transition: color 0.3s ease-in-out;
+}
+
+.theme-toggle label:hover {
+  color: white;
+}
+
+.theme-toggle input:checked + label {
+  color: #fff;
+}
+
+.theme-toggle label img {
+  height: 20px; 
+  width: 20px;
+  display: block;
+}
+
+.glass-glider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%; 
+  border-radius: 1rem;
+  z-index: 1;
+  transition:
+    transform 0.5s cubic-bezier(0.37, 1.95, 0.66, 0.56),
+    background 0.4s ease-in-out,
+    box-shadow 0.4s ease-in-out;
+}
+
+#glass-day:checked ~ .glass-glider {
+  transform: translateX(0%);
+  background: linear-gradient(135deg, #cb6ce655, rgba(203, 108, 230, 0.3));
+  box-shadow:
+    0 0 18px rgba(203, 108, 230, 0.5),
+    0 0 10px rgba(203, 108, 230, 0.4) inset;
+}
+
+#glass-night:checked ~ .glass-glider {
+  transform: translateX(100%);
+  background: linear-gradient(135deg, #cb6ce655, rgba(203, 108, 230, 0.3));
+  box-shadow:
+    0 0 18px rgba(203, 108, 230, 0.5),
+    0 0 10px rgba(203, 108, 230, 0.4) inset;
+}
+
+.logo-alto-sinistra {
+  width: 20px;     
+  height: auto;     
+  margin: 10px;   
+}
+
+.logo-header {
+  display: flex;
+  align-items: flex-start;
+}
+
+.logo-alto-sinistra {
+  width: 30px;
+  height: auto;
+}
+
+.header-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  margin-left: -5px;
+}
+
+.header-text h2 {
+  font-size: 25px; 
+  color: #cc6ce6;
+  font-family: 'Lucida Handwriting', sans-serif; 
+}
+
+.immagine-gestore {
+  width: 80px;        
+  height: auto;
+  position: relative; 
+  left: 55px;        
+  top: 100px;          
+  margin-top: 10px;   
+}
+
+.logout-container {
+  position: absolute;
+  bottom: 170px;
+  left: 240px;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  background-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logout-icon {
+  width: 30px;     
+  height: auto;
+  filter: brightness(0) invert(1); 
+  transition: transform 0.2s ease;
+}
+
+.logout-icon:hover {
+  transform: scale(1.1);
+}
+
+.gestore-info {
+  position: relative;
+  margin-top: 100px;
+  padding: 10px 20px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 10; 
+}
+
+.gestore-nome-cognome {
+  font-family: 'Montserrat', sans-serif;  
+  font-weight: 700;
+  padding-top: 40px;
+  color: white;
+  font-size: 16px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.gestore-nickname {
+  font-family: 'Montserrat', sans-serif;
+  text-align: center;
+  color: #a7a5a5;
+  font-size: 13px;
+  text-transform: lowercase;
+}
+
+.impostazioni-link {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+  margin-left: -30px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.impostazioni-link:hover {
+  transform: scale(1.05);
+}
+
+.impostazioni-icon {
+  width: 10px;
+  height: 10px;
+  filter: brightness(0) invert(1);
+}
+
+.parcheggi-link {
+  display: flex;
+  align-items: center;
+  margin-top: 20px;
+  margin-left: -25px;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.parcheggi-link:hover {
+  transform: scale(1.05);
+}
+
+.parcheggi-icon {
+  width:30px;
+  height: 30px;
+  filter: brightness(0) invert(1);
+  margin-right: 0x;
+}
+
+.parcheggi-link span,
+.impostazioni-link span {
+  margin-left: 10px; 
+}
+
+.impostazioni-link, .parcheggi-link {
+  z-index: 10;
+  position: relative;
+}
+
+
 .impostazioni-container {
   padding: 20px;
   color: white;
