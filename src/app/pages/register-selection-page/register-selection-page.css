@@ -105,7 +105,6 @@
   color: white;              
   font-size: 10px;
   text-align: center;
-  box-shadow: 0 2px 5px rgba(203, 108, 230, 0.4);
   transition: background-color 0.3s, color 0.3s;
 }
 

@@ -27,10 +27,13 @@
     <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" /> 
 
     <!-- Blocco con dati gestore -->
-    <div class="gestore-info" style="padding: 10px 20px; color: white;">
-      <p><strong>Nome:</strong> {{ nomeGestore }}</p>
-      <p><strong>Cognome:</strong> {{ cognomeGestore }}</p>
-      <p><strong>Nickname:</strong> {{ nicknameGestore }}</p>
+    <div class="gestore-info">
+      <div class="gestore-nome-cognome">
+        {{ nomeGestore | uppercase }} {{ cognomeGestore | uppercase }}
+      </div>
+      <div class="gestore-nickname">
+        {{ nicknameGestore }}
+      </div>
     </div>
 
     <!-- Logout -->
@@ -72,6 +75,6 @@
   <div class="area-grigia"></div> 
 
 
-  <!-- Sezione destra 
-  <div class="area-destra"></div> -->
+  <!-- Sezione destra -->
+  <div class="area-destra"></div> 
 </div>
