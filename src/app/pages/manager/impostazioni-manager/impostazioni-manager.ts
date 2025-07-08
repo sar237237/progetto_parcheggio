@@ -40,6 +40,7 @@ export class ImpostazioniManager implements OnInit {
   cognomeGestore = '';
   nicknameGestore = '';
 
+  immagineAggiunta = false;
 
   constructor(
     private authService: AuthService,
@@ -48,7 +49,12 @@ export class ImpostazioniManager implements OnInit {
   ) {}
 
   ngOnInit() {
-    const managerData = this.authService.getCurrentManagerData();
+    this.isRegistered = true;
+    this.loadManagerData();
+
+    /*const managerData = this.authService.getCurrentManagerData();
+    console.log('managerData:', managerData);
+    
     if (managerData && managerData.image) {
       this.caricaImmagineProfilo();
     } else {
@@ -56,24 +62,60 @@ export class ImpostazioniManager implements OnInit {
       this.message = 'Nessuna immagine trovata';
       this.profileImageUrl = this.defaultImage;
     }
+
+    if (managerData) {
+      this.nomeGestore = managerData.nome || '';
+      this.cognomeGestore = managerData.cognome || '';
+      this.nicknameGestore = managerData.nickname || '';
+      this.nickname = managerData.nickname || '';
+      this.nome = managerData.nome || '';
+      this.cogn = managerData.cognome || '';
+      this.via = managerData.via || '';
+      this.citta = managerData.citta || '';
+      this.cap = managerData.cap || '';
+      this.codiceFiscale = managerData.codiceFiscale || '';
+      this.ragioneSociale = managerData.ragioneSociale || '';
+      this.piva = managerData.piva || '';
+      this.email = managerData.email || '';
+      this.password = '********';
+    }*/
+  }
+
+  loadManagerData() {
+    this.authService.getManagerNome().subscribe({
+      next: (data) => {
+        this.nomeGestore = data.nome;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero del nome del gestore', err);
+      }
+    });
+
+    this.authService.getManagerCognome().subscribe({
+      next: (data) => {
+        this.cognomeGestore = data.cogn;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero del cognome del gestore', err);
+      }
+    });
+
+    this.authService.getManagerNickname().subscribe({
+      next: (data) => {
+        this.nicknameGestore = data.nick;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero del nickname del gestore', err);
+      }
+    });
   }
 
   caricaImmagineProfilo() {
-    /*this.authService.getManagerProfileImage().subscribe({
-      next: (data) => {
-        this.profileImageUrl = data.imageUrl;
-      },
-      error: (err) => {
-        console.error('Errore caricamento immagine profilo', err);
-        this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
-        this.profileImageUrl = null;
-      }
-    });*/
-
     this.authService.getManagerProfileImage().subscribe({
     next: (blob) => {
       const objectUrl = URL.createObjectURL(blob);
       this.profileImageUrl = objectUrl;
+      this.immagineAggiunta = true;
     },
     error: (err) => {
       console.error('Errore caricamento immagine profilo', err);
@@ -89,7 +131,10 @@ export class ImpostazioniManager implements OnInit {
       this.selectedFile = input.files[0];
 
       const reader = new FileReader();
-      reader.onload = e => this.profileImageUrl = reader.result as string;
+      reader.onload = e => {
+        this.profileImageUrl = reader.result as string;
+        this.immagineAggiunta = true; 
+      };
       reader.readAsDataURL(this.selectedFile);
     }
   }
@@ -117,7 +162,7 @@ export class ImpostazioniManager implements OnInit {
   }
 
   goToParcheggi() {
-    this.router.navigate(['/personal-area-manager']); 
+    this.router.navigate(['/manager/personal-area-manager']); 
   }
 
   apriFilePicker() {

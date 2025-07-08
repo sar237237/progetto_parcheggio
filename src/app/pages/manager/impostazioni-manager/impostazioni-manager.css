@@ -21,22 +21,21 @@
 
 /* 2. Header in alto */
 .header-alto {
-  flex-direction: column;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   position: fixed;
   top: 0;
-  left: 280px;
-  right: 0; 
-  width: 1473px;
+  left: 280px; 
+  right: 0;
   height: 90px;
   background-color: #1F1F1F;
-  opacity: 1;
-  align-items: center;
-  padding-left: 20px;
   color: white;
   font-size: 24px;
   font-weight: bold;
-  z-index: 15;          
-  transition: background-color 0.3s ease; 
+  padding: 0 40px;
+  z-index: 15;
+  transition: background-color 0.3s ease;
 }
 
 /* 3. Area grigia accanto alla colonna sinistra e sotto l’header */
@@ -44,7 +43,7 @@
   position: absolute;
   top: 90px;
   left: 280px;
-  width: 370px; 
+  width: 670px; 
   height: 912px;
   background-color: #2E2E2E; 
   transition: background-color 0.3s ease;
@@ -54,8 +53,8 @@
 .area-destra {
   position: absolute;
   top: 90px;
-  left: 650px;
-  width: 937px;
+  left: 950px;
+  width: 370px;
   height: 912px;
   background: #242424;
   opacity: 1;
@@ -73,7 +72,7 @@
 
 .svg-basso-sinistra {
   position: absolute;
-  margin-top: -120px;
+  margin-top: -315px;
   left: 0;
   width: 120%;
   max-width: 100%;
@@ -247,7 +246,7 @@
   width: 80px;        
   height: auto;
   position: relative; 
-  left: 55px;        
+  left: 105px;        
   top: 100px;          
   margin-top: 10px;   
 }
@@ -285,7 +284,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  z-index: 10; 
+  z-index: 100; 
 }
 
 .gestore-nome-cognome {
@@ -311,7 +310,7 @@
   display: flex;
   align-items: center;
   margin-top: 10px;
-  margin-left: -30px;
+  margin-left: 20px;
   color: white;
   font-size: 16px;
   cursor: pointer;
@@ -332,7 +331,7 @@
   display: flex;
   align-items: center;
   margin-top: 20px;
-  margin-left: -25px;
+  margin-left: 25px;
   color: white;
   font-size: 16px;
   cursor: pointer;
@@ -374,12 +373,14 @@
 h2 {
   text-align: center;
   margin-bottom: 20px;
-  color: #cc6ce6;
+  margin-left: 5px;
+  color: white;
 }
 
 .profile-image-section {
   text-align: center;
   margin-bottom: 15px;
+  margin-left: -40px;
   position: relative;
 }
 
@@ -431,4 +432,82 @@ h2 {
   text-align: center;
   font-weight: 600;
   color: #e0e0e0;
+}
+
+.aggiungi-foto-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+  margin-left: 90px;
+  background-color: #cc6ce6;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.aggiungi-foto-button:hover {
+  background-color: #b453ce;
+}
+
+.aggiungi-foto-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.edit-icon-container {
+  position: absolute;
+  bottom: 10px;
+  right: 110px; 
+  width: 35px;
+  height: 35px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 0 6px rgba(0,0,0,0.2);
+}
+
+.edit-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.dati-container {
+  padding: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+.dati-header {
+  background-color: #272626; 
+  padding: 12px 0;
+  font-size: 18px;
+  font-weight: bold;
+  border-radius: 0;
+  margin-bottom: 30px;
+  color: white;
+}
+
+.dati-header-text {
+  padding-left: 30px; 
+}
+
+.dato-riga {
+  margin-bottom: 25px;
+  font-size: 15px;
+  padding-left: 40px;  
+}
+
+.etichetta {
+  font-weight: bold;
+  margin-right: 8px;
+  color: #bbbbbb;
 }

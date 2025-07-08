@@ -125,7 +125,7 @@ export class AuthService {
 
           // Reindirizzamento in base al ruolo
           if (response.role === 'gestore') {
-            this.router.navigate(['/personal-area-manager']);
+            this.router.navigate(['/manager/personal-area-manager']);
           } else if (response.role === 'utilizzatore') {
             this.router.navigate(['/personal-area-user']);
           } else {
@@ -237,22 +237,6 @@ export class AuthService {
   }
 
   getManagerProfileImage() {
-    /*const managerData = this.getCurrentManagerData();
-    const filename = managerData?.image;
-
-    if (!filename) {
-      throw new Error('Nessun nome file immagine disponibile');
-    }
-
-    const url = !isDevMode()
-      ? `http://localhost:5001/api/uploads/${filename}`
-      : `/api/uploads/${filename}`;
-
-    const token = this.getToken();
-    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-
-    return this.http.get(url, { ...headers, responseType: 'blob' });*/
-
     const managerData = this.getCurrentManagerData();
     const filename = managerData?.image;
 
