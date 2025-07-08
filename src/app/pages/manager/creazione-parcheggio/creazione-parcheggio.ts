@@ -128,7 +128,7 @@ export class PersonalAreaManager implements OnInit {
   }
 
   goToParcheggi() {
-    this.router.navigate(['/personal-area-manager']); 
+    this.router.navigate(['/manager/personal-area-manager']); 
   }
 
     aggiungiParcheggio(): void {

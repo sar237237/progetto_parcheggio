@@ -28,8 +28,9 @@ export class App implements OnInit {
     this.router.events.subscribe(event => {
       if (event instanceof NavigationEnd) {
         const url = event.urlAfterRedirects;
+        console.log("Current URL:", url); 
         this.isHomePage = (url === '/' || url === '');
-        this.showHeader = !url.startsWith('/personal-area-manager');
+        this.showHeader = !url.startsWith('/manager');
       }
     });
   }

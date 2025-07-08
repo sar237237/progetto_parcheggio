@@ -22,7 +22,7 @@ export const routes: Routes = [
   { path: 'login', component: LoginPage },
   { path: 'register-manager', component: RegisterPageManager },
   { path: 'register-user', component: RegisterPageUser },
-  { path: 'personal-area-manager', component: PersonalAreaManager, canActivate: [AuthGuard] },
+  { path: 'manager/personal-area-manager', component: PersonalAreaManager, canActivate: [AuthGuard] },
   { path: 'personal-area-user', component: PersonalAreaUser, canActivate: [AuthGuard] },
   { path: 'manager/impostazioni', component: ImpostazioniManager, canActivate: [AuthGuard] },
   { path: 'register', component: RegisterSelectionPage },

@@ -8,30 +8,26 @@
       
       <!-- Titolo -->
       <div class="header-text"> 
-        <h2 class="logo-title">ParKing</h2>    
+        <h2 class="logo-title">ParKing</h2>  
+      </div>
+    </div>  
       
-        <!-- Link I miei parcheggi -->
-        <div class="parcheggi-link" (click)="goToParcheggi()">
-          <img src="assets/p-parcheggio.svg" alt="Parcheggio" class="parcheggi-icon" />
-          <span>I miei parcheggi</span>
-        </div>
-
-
-        <!-- Link Impostazioni -->
-        <div class="impostazioni-link" (click)="goToImpostazioni()">
-          <img src="assets/impostazioni.svg" alt="Impostazioni" class="settings-icon" />
-          <span>Impostazioni</span>
-        </div>
-
-      <!-- Immagine -->
-      <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> 
-    
-        </div>
+    <!-- Link I miei parcheggi -->
+    <div class="parcheggi-link" (click)="goToParcheggi()">
+      <img src="assets/p-parcheggio.svg" alt="Parcheggio" class="parcheggi-icon" />
+      <span>I miei parcheggi</span>
     </div>
 
-    <!-- Fondo in basso -->
-    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" /> 
 
+    <!-- Link Impostazioni -->
+    <div class="impostazioni-link" (click)="goToImpostazioni()">
+      <img src="assets/impostazioni.svg" alt="Impostazioni" class="settings-icon" />
+      <span>Impostazioni</span>
+    </div>
+
+    <!-- Immagine -->
+    <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> 
+    
     <!-- Blocco con dati gestore -->
     <div class="gestore-info">
       <div class="gestore-nome-cognome">
@@ -47,7 +43,8 @@
       <img src="assets/logout.svg" alt="Logout" class="logout-icon" />
     </div> 
 
-    
+    <!-- Fondo in basso -->
+    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" /> 
 
     <!-- <div class="personal-links"> -->
       <!-- Gruppo per giorno/notte -->
@@ -73,28 +70,51 @@
 
   <!-- Header alto -->
   <div class="header-alto"> 
-    <h2 class="header-titolo">I miei parcheggi</h2>    
+    <h2 class="header-titolo">Impostazioni</h2>    
+    <div style="width: 160px;"></div>
   </div>
 
 
   <!-- Sezione intermedia -->
-  <div class="area-grigia"></div> 
+  <div class="area-grigia">
+    <div class="dati-container">
+    <div class="dati-header">
+      <div class="dati-header-text">I miei dati</div>
+    </div>
+
+    <div class="dato-riga"><span class="etichetta">NICKNAME</span> {{ nicknameGestore }}</div>
+    <div class="dato-riga"><span class="etichetta">NOME</span> {{ nomeGestore }}</div>
+    <div class="dato-riga"><span class="etichetta">COGNOME</span> {{ cognomeGestore }}</div>
+    <div class="dato-riga"><span class="etichetta">INDIRIZZO</span> {{ via }}, {{ citta }}, {{ cap }}</div>
+    <div class="dato-riga"><span class="etichetta">C. F.</span> {{ codiceFiscale }}</div>
+    <div class="dato-riga"><span class="etichetta">R. SOCIALE</span> {{ ragioneSociale }}</div>
+    <div class="dato-riga"><span class="etichetta">P.IVA</span> {{ piva }}</div>
+    <div class="dato-riga"><span class="etichetta">EMAIL</span> {{ email }}</div>
+    <div class="dato-riga"><span class="etichetta">PASSWORD</span> ********</div>
+</div>
+
+  </div> 
 
 
   <!-- Sezione destra -->
   <div class="area-destra">
-    <h2>Impostazioni Profilo</h2>
+    <h2>Immagine profilo</h2>
 
     <div class="profile-image-section">
       <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" (click)="apriFilePicker()" 
           style="cursor: pointer;" />
+
+      <div *ngIf="immagineAggiunta" class="edit-icon-container" (click)="apriFilePicker()">
+        <img src="assets/matita-viola.svg" alt="Modifica" class="edit-icon" />
+      </div>
       
       <!-- input file nascosto -->
       <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
     </div>
 
-    <button (click)="salvaImmagine()" [disabled]="!selectedFile" class="save-button">
-      Salva Immagine
+    <button *ngIf="!immagineAggiunta" (click)="apriFilePicker()" class="aggiungi-foto-button">
+      Aggiungi foto
+      <img src="assets/nuovo-parcheggio.svg" alt="Icona Aggiungi" class="aggiungi-foto-icon" />
     </button>
 
     <p *ngIf="message" class="message">{{ message }}</p>
