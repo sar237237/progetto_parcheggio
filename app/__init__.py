@@ -86,6 +86,13 @@ def create_app():
     from app.resources.new_cognome import CognomeUpdate
     api.add_resource(CognomeUpdate, '/api/newcognome')
 
+    from app.resources.get_indirizzo import GetIndirizzo
+    api.add_resource(GetIndirizzo, '/api/getindirizzo')  
+
+    from app.resources.get_datifiscali import GetDatiFiscaliGestore
+    api.add_resource(GetDatiFiscaliGestore, '/api/datifiscali')
+
+    
     #cambio nome gestore
     from app.resources.new_nome import NameUpdate
     api.add_resource(NameUpdate, '/api/newname')
