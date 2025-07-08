@@ -5,7 +5,8 @@ from app.models.models import Gestore
 class GetDatiFiscaliGestore(Resource):
     @jwt_required()
     def get(self):
-        user_id = int(get_jwt_identity())
+        identity = get_jwt_identity()       # 👈 restituisce un dizionario
+        user_id = identity["id"]
 
         gestore = Gestore.query.get(user_id)
 

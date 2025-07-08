@@ -6,6 +6,7 @@ from flask import request
 from flask_jwt_extended import create_access_token
 from flask_cors import cross_origin
 import bcrypt
+import json
 
 class Login(Resource):
     @cross_origin(origin='http://localhost:4200')
@@ -26,7 +27,12 @@ class Login(Resource):
         print("Password check:", gestore.check_password(password) if gestore else None)
 
         if gestore and gestore.check_password(password):
-            access_token = create_access_token(identity=str(gestore.ID))
+            
+            
+
+            identity = json.dumps({"id": gestore.ID, "role": "gestore"})
+            access_token = create_access_token(identity=identity)
+
             return {
                 "status": "success",
                 "role": "gestore",
