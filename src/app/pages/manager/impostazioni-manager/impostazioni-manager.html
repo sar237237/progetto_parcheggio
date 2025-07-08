@@ -82,7 +82,11 @@
       <div class="dati-header-text">I miei dati</div>
     </div>
 
-    <div class="dato-riga"><span class="etichetta">NICKNAME</span> {{ nicknameGestore }}</div>
+    <div class="dato-riga"><span class="etichetta">NICKNAME</span> {{ nicknameGestore }}
+      <button class="edit-button" (click)="openEditNicknamePopup()">
+        <img src="assets/matita-bianca.svg" alt="Modifica Nickname" />
+      </button>
+    </div>
     <div class="dato-riga"><span class="etichetta">NOME</span> {{ nomeGestore }}</div>
     <div class="dato-riga"><span class="etichetta">COGNOME</span> {{ cognomeGestore }}</div>
     <div class="dato-riga"><span class="etichetta">INDIRIZZO</span> {{ via }}, {{ citta }}, {{ cap }}</div>
@@ -90,8 +94,12 @@
     <div class="dato-riga"><span class="etichetta">R. SOCIALE</span> {{ ragioneSociale }}</div>
     <div class="dato-riga"><span class="etichetta">P.IVA</span> {{ piva }}</div>
     <div class="dato-riga"><span class="etichetta">EMAIL</span> {{ email }}</div>
-    <div class="dato-riga"><span class="etichetta">PASSWORD</span> ********</div>
-</div>
+    <div class="dato-riga"><span class="etichetta">PASSWORD</span> ********
+      <button class="edit-button" (click)="openEditPasswordPopup()">
+        <img src="assets/matita-bianca.svg" alt="Modifica Password" />
+      </button>
+    </div>
+  </div>
 
   </div> 
 
@@ -119,4 +127,36 @@
 
     <p *ngIf="message" class="message">{{ message }}</p>
   </div> 
+</div>
+
+<!-- Popup Modifica Nickname -->
+<div class="popup-overlay" *ngIf="showEditNickname">
+  <div class="popup-content">
+    <h2>Modifica Nickname</h2>
+    <label class="floating-label" [class.active]="nicknameInputFocused || newNickname">
+      Nickname
+      <input type="text" [(ngModel)]="newNickname" (focus)="nicknameInputFocused=true" (blur)="nicknameInputFocused=false" />
+      <span class="underline"></span>
+    </label>
+    <div class="popup-buttons">
+      <button (click)="closeEditNicknamePopup()">Annulla</button>
+      <button (click)="saveNewNickname()" [disabled]="!newNickname.trim()">Salva</button>
+    </div>
+  </div>
+</div>
+
+<!-- Popup Modifica Password -->
+<div class="popup-overlay" *ngIf="showEditPassword">
+  <div class="popup-content">
+    <h2>Modifica Password</h2>
+    <label class="floating-label" [class.active]="passwordInputFocused || newPassword">
+      Password
+      <input type="password" [(ngModel)]="newPassword" (focus)="passwordInputFocused=true" (blur)="passwordInputFocused=false" />
+      <span class="underline"></span>
+    </label>
+    <div class="popup-buttons">
+      <button (click)="closeEditPasswordPopup()">Annulla</button>
+      <button (click)="saveNewPassword()" [disabled]="!newPassword.trim()">Salva</button>
+    </div>
+  </div>
 </div>

@@ -7,6 +7,7 @@ import { RegisterPageUser } from '../pages/user/register-page-user/register-page
 import { PersonalAreaManager } from '../pages/manager/personal-area-manager/personal-area-manager';
 import { PersonalAreaUser } from '../pages/user/personal-area-user/personal-area-user';
 import { throwError } from 'rxjs';
+import { HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'  
@@ -236,6 +237,25 @@ export class AuthService {
     return this.http.get<{ nick: string }>(url, headers);
   }
 
+  /*getManagerIndirizzo() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/getindirizzo' : '/api/getindirizzo';
+    const token = this.getToken();
+    let headers = new HttpHeaders();
+    if (token) {
+      headers = headers.set('Authorization', `Bearer ${token}`);
+    }
+    return this.http.get<{ via: string; citta: string; cap: string }>(url, { headers });
+  }
+
+  getManagerDatiFiscali() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/datifiscali' : '/api/datifiscali';
+    const token = this.getToken();
+
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.get<{ codiceFiscale: string; ragioneSociale: string; piva: string }>(url, headers);
+  }*/
+
   getManagerProfileImage() {
     const managerData = this.getCurrentManagerData();
     const filename = managerData?.image;
@@ -269,5 +289,21 @@ export class AuthService {
     }
 
     return this.http.post(url, formData, headers);
+  }
+
+  updateManagerNickname(newNickname: string) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/updatenickname' : '/api/updatenickname';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const body = { nick: newNickname };
+    return this.http.put(url, body, headers);
+  }
+
+  updateManagerPassword(newPassword: string) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/updatepassword' : '/api/updatepassword';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const body = { password: newPassword };
+    return this.http.put(url, body, headers);
   }
 }

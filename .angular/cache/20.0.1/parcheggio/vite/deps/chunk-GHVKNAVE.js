@@ -1,7 +1,4 @@
 import {
-  withHttpTransferCache
-} from "./chunk-UZYDMXQZ.js";
-import {
   CommonModule,
   DomAdapter,
   PLATFORM_BROWSER_ID,
@@ -9,6 +6,9 @@ import {
   isPlatformServer,
   setRootDomAdapter
 } from "./chunk-SKCWUTND.js";
+import {
+  withHttpTransferCache
+} from "./chunk-UZYDMXQZ.js";
 import {
   XhrFactory,
   parseCookieValue
@@ -2014,4 +2014,4 @@ export {
    * License: MIT
    *)
 */
-//# sourceMappingURL=chunk-DVE4X5SL.js.map
+//# sourceMappingURL=chunk-GHVKNAVE.js.map

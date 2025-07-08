@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { isPlatformBrowser } from '@angular/common';
 import { AuthService } from '../../../services/auth.service'; 
 import { Router } from '@angular/router';
+import { FormsModule } from '@angular/forms'; 
 
 @Component({
   selector: 'app-impostazioni-manager',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './impostazioni-manager.html',
   styleUrls: ['./impostazioni-manager.css']
 })
@@ -42,6 +43,16 @@ export class ImpostazioniManager implements OnInit {
 
   immagineAggiunta = false;
 
+  // Popup nickname
+  showEditNickname = false;
+  newNickname = '';
+  nicknameInputFocused = false;
+
+  // Popup password
+  showEditPassword = false;
+  newPassword = '';
+  passwordInputFocused = false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -51,34 +62,9 @@ export class ImpostazioniManager implements OnInit {
   ngOnInit() {
     this.isRegistered = true;
     this.loadManagerData();
-
-    /*const managerData = this.authService.getCurrentManagerData();
-    console.log('managerData:', managerData);
-    
-    if (managerData && managerData.image) {
-      this.caricaImmagineProfilo();
-    } else {
-      console.warn('Immagine non disponibile, salta caricamento');
-      this.message = 'Nessuna immagine trovata';
-      this.profileImageUrl = this.defaultImage;
-    }
-
-    if (managerData) {
-      this.nomeGestore = managerData.nome || '';
-      this.cognomeGestore = managerData.cognome || '';
-      this.nicknameGestore = managerData.nickname || '';
-      this.nickname = managerData.nickname || '';
-      this.nome = managerData.nome || '';
-      this.cogn = managerData.cognome || '';
-      this.via = managerData.via || '';
-      this.citta = managerData.citta || '';
-      this.cap = managerData.cap || '';
-      this.codiceFiscale = managerData.codiceFiscale || '';
-      this.ragioneSociale = managerData.ragioneSociale || '';
-      this.piva = managerData.piva || '';
-      this.email = managerData.email || '';
-      this.password = '********';
-    }*/
+    //this.loadManagerIndirizzo();
+    //this.loadManagerDatiFiscali();
+    this.loadManagerEmail();    
   }
 
   loadManagerData() {
@@ -108,6 +94,41 @@ export class ImpostazioniManager implements OnInit {
         console.error('Errore nel recupero del nickname del gestore', err);
       }
     });
+  }
+
+  /*loadManagerIndirizzo() {
+    this.authService.getManagerIndirizzo().subscribe({
+      next: (data) => {
+        this.via = data.via;
+        this.citta = data.citta;
+        this.cap = data.cap;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero indirizzo del gestore', err);
+      }
+    });
+  }
+
+  loadManagerDatiFiscali() {
+    this.authService.getManagerDatiFiscali().subscribe({
+      next: (data) => {
+        this.codiceFiscale = data.codiceFiscale;
+        this.ragioneSociale = data.ragioneSociale;
+        this.piva = data.piva;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero dati fiscali', err);
+      }
+    });
+  }*/
+
+  loadManagerEmail() {
+    const managerData = this.authService.getCurrentManagerData();
+    if (managerData && managerData.email) {
+      this.email = managerData.email;
+    } else {
+      this.email = '';
+    }
   }
 
   caricaImmagineProfilo() {
@@ -181,6 +202,66 @@ export class ImpostazioniManager implements OnInit {
       error: (err) => {
         console.error('Errore upload immagine profilo', err);
         this.message = `Errore durante il salvataggio: ${err.status} - ${err.message}`;
+      }
+    });
+  }
+
+  // Apri popup nickname
+  openEditNicknamePopup() {
+    this.newNickname = this.nicknameGestore;
+    this.showEditNickname = true;
+  }
+
+  // Chiudi popup nickname
+  closeEditNicknamePopup() {
+    this.showEditNickname = false;
+    this.newNickname = '';
+  }
+
+  // Salva nickname nuovo (qui chiami il servizio)
+  saveNewNickname() {
+    const trimmed = this.newNickname.trim();
+    if (!trimmed) return;
+
+    // Simula chiamata servizio, qui sostituisci con la tua logica
+    this.authService.updateManagerNickname(trimmed).subscribe({
+      next: () => {
+        this.nicknameGestore = trimmed;
+        this.message = 'Nickname aggiornato con successo!';
+        this.closeEditNicknamePopup();
+      },
+      error: (err) => {
+        console.error('Errore aggiornamento nickname', err);
+        this.message = `Errore aggiornamento nickname: ${err.message || err}`;
+      }
+    });
+  }
+
+  // Apri popup password
+  openEditPasswordPopup() {
+    this.newPassword = '';
+    this.showEditPassword = true;
+  }
+
+  // Chiudi popup password
+  closeEditPasswordPopup() {
+    this.showEditPassword = false;
+    this.newPassword = '';
+  }
+
+  // Salva nuova password (simile)
+  saveNewPassword() {
+    const trimmed = this.newPassword.trim();
+    if (!trimmed) return;
+
+    this.authService.updateManagerPassword(trimmed).subscribe({
+      next: () => {
+        this.message = 'Password aggiornata con successo!';
+        this.closeEditPasswordPopup();
+      },
+      error: (err) => {
+        console.error('Errore aggiornamento password', err);
+        this.message = `Errore aggiornamento password: ${err.message || err}`;
       }
     });
   }
