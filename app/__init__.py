@@ -110,8 +110,8 @@ def create_app():
     from app.resources.getnick import GetNik
     api.add_resource(GetNik, '/api/getnick')
 
-    from app.resources.getresources import GetImageByGestoreID
-    api.add_resource(GetImageByGestoreID, '/api/image/<int:gestore_id>')
+    from app.resources.getresources import GetMyProfileImage
+    api.add_resource(GetMyProfileImage, '/api/image/<int:gestore_id>')
 
     from app.resources.upload import UploadImage
     api.add_resource(UploadImage, '/api/uploads')

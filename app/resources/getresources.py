@@ -1,27 +1,34 @@
 # app/resources/file.py
 
 import os
+import json
 from flask_restful import Resource
 from flask import send_from_directory
-from app.models.models import Gestore
 from flask_jwt_extended import jwt_required, get_jwt_identity
-import json
-UPLOAD_FOLDER = 'uploads'  # cartella dove hai salvato i file
+from app.models.models import Gestore
 
-@jwt_required()
-class GetImageByGestoreID(Resource):
-    def get(self, gestore_id):
+UPLOAD_FOLDER = 'uploads'  # cartella in cui salvi le immagini
+
+class GetMyProfileImage(Resource):
+    @jwt_required()
+    def get(self):
+        # Recupera l'ID dell'utente autenticato dal token JWT
         identity = json.loads(get_jwt_identity())
         user_id = identity["id"]
 
-        # Recupera l'utente dal database
+        # Cerca il gestore nel database
         gestore = Gestore.query.get(user_id)
         if not gestore:
             return {"message": "Gestore non trovato"}, 404
 
         if not gestore.img_path:
-            return {"message": "Nessuna immagine trovata per questo gestore"}, 404
+            return {"message": "Nessuna immagine trovata"}, 404
 
-        filename = os.path.basename(gestore.img_path)  # sicurezza: evita path traversal
+        filename = os.path.basename(gestore.img_path)  # evita path traversal
+
+        # Verifica che il file esista fisicamente
+        full_path = os.path.join(UPLOAD_FOLDER, filename)
+        if not os.path.exists(full_path):
+            return {"message": "File immagine non trovato"}, 404
 
         return send_from_directory(UPLOAD_FOLDER, filename)
