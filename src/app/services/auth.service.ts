@@ -306,6 +306,6 @@ export class AuthService {
 
   //Elimina account del gestore
   deleteManagerAccount() {
-    return this.http.delete('/api/elimina-account');
+    return this.http.delete('/api/cancellagestore/<int:id>', );
   }
 }
