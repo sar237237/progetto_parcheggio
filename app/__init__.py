@@ -77,7 +77,7 @@ def create_app():
 
     #cambio password gestore
     from app.resources.password_update_gestore import PasswordUpdateGestore
-    api.add_resource(PasswordUpdateGestore, '/api/gestore/<int:id>/password')
+    api.add_resource(PasswordUpdateGestore, '/api/gestore/password')
     
     #cambio nickname gestore
     from app.resources.new_nikname import NiknameUpdate
