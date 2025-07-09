@@ -38,7 +38,8 @@ class Login(Resource):
                 "role": "gestore",
                 "id": gestore.ID,  # o .id a seconda del nome nel model
                 "email": gestore.email,
-                "access_token": access_token
+                "access_token": access_token,
+                "image": gestore.img_path
             }, 200, {
                 'Access-Control-Allow-Origin': '*',
                 'Access-Control-Allow-Methods': 'PUT,GET, POST'
@@ -53,7 +54,8 @@ class Login(Resource):
                 "role": "utilizzatore",
                 "id": utilizzatore.ID,
                 "email": utilizzatore.email, 
-                "access_token" : access_token
+                "access_token" : access_token,
+                "image": gestore.img_path
             }, 200, {
                 'Access-Control-Allow-Origin': '*',
                 'Access-Control-Allow-Methods': 'PUT,GET, POST'
