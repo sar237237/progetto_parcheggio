@@ -143,6 +143,9 @@ def create_app():
     from app.resources.modifica_prenotazione import ModificaParcheggioPrenotazione
     api.add_resource(ModificaParcheggioPrenotazione, '/api/prenotazione/<int:id>/modifica')
 
+    from app.resources.change_nick import ChangeNick
+    api.add_resource(ChangeNick, '/api/cambionick/<int:id>')
+
     ###### FINE API
 
     api.init_app(app)
