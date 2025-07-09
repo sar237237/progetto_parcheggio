@@ -108,7 +108,7 @@ def create_app():
 
     #getnick 
     from app.resources.getnick import GetNik
-    api.add_resource(GetNik, '/api/getnick')
+    api.add_resource(GetNik, '/api/getnick/<int:id>')
 
     from app.resources.getresources import GetUploadedFile
     api.add_resource(GetUploadedFile, '/api/uploads/<string:filename>')
