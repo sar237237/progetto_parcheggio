@@ -113,7 +113,7 @@
     <h2>Immagine profilo</h2>
 
     <div class="profile-image-section">
-      <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" (click)="apriFilePicker()" 
+      <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" [style.transform]="'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + combinedZoom  + ')'" (click)="apriFilePicker()" 
           style="cursor: pointer;" />
 
       <div *ngIf="immagineAggiunta" class="edit-icon-container" (click)="apriFilePicker()">
@@ -130,6 +130,28 @@
     </button>
 
     <p *ngIf="message" class="message">{{ message }}</p>
+
+    <div class="image-editor-controls" *ngIf="immagineAggiunta">
+      <div class="slider-group">
+        <label>SPOSTA FOTO IN ORIZZONTALE</label>
+        <input type="range" min="-100" max="100" [(ngModel)]="offsetX" />
+      </div>
+
+      <div class="slider-group">
+        <label>SPOSTA FOTO IN VERTICALE</label>
+        <input type="range" min="-100" max="100" [(ngModel)]="offsetY" />
+      </div>
+
+      <div class="slider-group">
+        <label>ZOOM IN</label>
+        <input type="range" min="1" max="3" step="0.01" [(ngModel)]="zoomIn" />
+      </div>
+
+      <div class="slider-group">
+        <label>ZOOM OUT</label>
+        <input type="range" min="1" max="3" step="0.01" [(ngModel)]="zoomOut" />
+      </div>
+    </div>
   </div> 
 </div>
 

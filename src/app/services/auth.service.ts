@@ -270,7 +270,7 @@ export class AuthService {
       return this.http.get('assets/immagine-gestore.svg', { responseType: 'blob' });
     }
 
-    const url = !isDevMode() ? `http://localhost:5001/api/uploads/${filename}` : `/api/uploads/${filename}`;
+    const url = !isDevMode() ? `http://localhost:5001/api/image` : `/api/image`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     return this.http.get(url, { ...headers, responseType: 'blob' });

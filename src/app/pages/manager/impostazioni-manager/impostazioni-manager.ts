@@ -56,6 +56,12 @@ export class ImpostazioniManager implements OnInit {
   isImpostazioniActive = true;  
   isParcheggiActive = false;
 
+  offsetX: number = 0;
+  offsetY: number = 0;
+  zoomIn: number = 1;
+  zoomOut: number = 1;
+
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -205,7 +211,7 @@ export class ImpostazioniManager implements OnInit {
 
     this.authService.uploadManagerProfileImage(this.selectedFile).subscribe({
       next: (response) => {
-        this.message = 'Immagine profilo aggiornata con successo!';
+        //this.message = 'Immagine profilo aggiornata con successo!';
         this.selectedFile = null;
 
         const userData = JSON.parse(localStorage.getItem('user') || '{}');
@@ -295,5 +301,9 @@ export class ImpostazioniManager implements OnInit {
         }
       });
     }
+  }
+
+  get combinedZoom(): number {
+    return this.zoomIn / this.zoomOut;
   }
 }
