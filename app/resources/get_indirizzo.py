@@ -24,5 +24,7 @@ class GetIndirizzo(Resource):
         return {
             "id": user_id,
             "ruolo": role,
-            "indirizzo": user.ind
+            "indirizzo": user.ind, 
+            "cap": user.cap,
+            "citta": user.citta
         }, 200

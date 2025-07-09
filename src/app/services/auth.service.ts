@@ -299,7 +299,7 @@ export class AuthService {
       return throwError(() => new Error('ID gestore non disponibile'));
     }
 
-    const url = !isDevMode() ? `http://localhost:5001/api/cambionick/${managerData.id}` : `/api/cambionick/${managerData.id}`;
+    const url = !isDevMode() ? `http://localhost:5001/api/getnick/<int:id>` : `/api/getnick/<int:id>`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { nick: newNickname };
