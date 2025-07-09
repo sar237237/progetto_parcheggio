@@ -27,4 +27,4 @@ class ChangePassword(Resource):
         gestore.passw = new_passw
         db.session.commit()
 
-        return {"message": "Nickname aggiornato con successo", "nick": gestore.nick}, 200
+        return {"message": "Nickname aggiornato con successo", "passw": gestore.passw}, 200
