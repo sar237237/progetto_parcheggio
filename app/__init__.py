@@ -108,7 +108,7 @@ def create_app():
 
     #getnick 
     from app.resources.getnick import GetNik
-    api.add_resource(GetNik, '/api/getnick/<int:id>')
+    api.add_resource(GetNik, '/api/getnick')
 
     from app.resources.getresources import GetUploadedFile
     api.add_resource(GetUploadedFile, '/api/uploads/<string:filename>')
@@ -144,7 +144,7 @@ def create_app():
     api.add_resource(ModificaParcheggioPrenotazione, '/api/prenotazione/<int:id>/modifica')
 
     from app.resources.change_nick import ChangeNick
-    api.add_resource(ChangeNick, '/api/cambionick/<int:id>')
+    api.add_resource(ChangeNick, '/api/cambionick')
 
     ###### FINE API
 

@@ -226,16 +226,18 @@ export class AuthService {
   getManagerCognome() {
     const url = !isDevMode() ? 'http://localhost:5001/api/getcogn' : '/api/getcogn';
     const token = this.getToken();
-
-    const headers = token
-      ? { headers: { Authorization: `Bearer ${token}` } }
-      : {};
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 
     return this.http.get<{ cogn: string }>(url, headers);
   }
 
   getManagerNickname() {
-    const url = !isDevMode() ? 'http://localhost:5001/api/getnick' : '/api/getnick';
+    /*const managerData = this.getCurrentManagerData();
+    if (!managerData || !managerData.id) {
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }*/
+
+    const url = !isDevMode() ? `http://localhost:5001/api/cambionick` : `/api/cambionick`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     return this.http.get<{ nick: string }>(url, headers);
@@ -293,13 +295,13 @@ export class AuthService {
   }
 
   updateManagerNickname(newNickname: string) {
-    const managerData = this.getCurrentManagerData();
+    /*const managerData = this.getCurrentManagerData();
     if (!managerData || !managerData.id) {
       console.error('ID gestore non disponibile');
       return throwError(() => new Error('ID gestore non disponibile'));
-    }
+    }*/
 
-    const url = !isDevMode() ? `http://localhost:5001/api/getnick/<int:id>` : `/api/getnick/<int:id>`;
+    const url = !isDevMode() ? `http://localhost:5001/api/cambionick` : `/api/cambionick`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { nick: newNickname };
