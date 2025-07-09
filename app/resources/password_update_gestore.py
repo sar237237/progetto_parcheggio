@@ -1,23 +1,30 @@
 from flask_restful import Resource, reqparse
-from flask import request
-from app.resources.gestore import Gestore
-from app.models.models import db, Gestore
+from flask_jwt_extended import jwt_required, get_jwt_identity
+from app.models.models import Gestore
+from app import db  # Assicurati di avere accesso all'istanza del database
+import json
 
-class PasswordUpdateGestore(Resource):
-    def put(self):
-        #if not request.is_json:
-         #   return {"message": "Content-Type must be application/json"}, 400
-        
-        data = request.get_json()
-        nuova_password = data.get("nuova_password")
+class ChangePassword(Resource):
+    @jwt_required()
+    def post(self):
+        # Parsing del nuovo nickname dalla richiesta
+        parser = reqparse.RequestParser()
+        parser.add_argument('passw', type=str, required=True, help='Il nuovo nickname è obbligatorio')
+        args = parser.parse_args()
 
-        # Cerca l'utilizzatore
-        gestore = Gestore.query.get(id)
+        new_passw = args['passw']
+
+        # Ottieni l'identità dell'utente dal token JWT
+        identity = json.loads(get_jwt_identity())
+        user_id = identity["id"]
+
+        # Trova l'utente nel database
+        gestore = Gestore.query.get(user_id)
         if not gestore:
-            return {"message": "Utilizzatore non trovato"}, 404
+            return {"message": "Utente non trovato"}, 404
 
-        # Aggiorna la password
-        gestore.passw = nuova_password
+        # Cambia il nickname
+        gestore.passw = new_passw
         db.session.commit()
 
-        return {"message": "Password aggiornata con successo"}, 200
+        return {"message": "Nickname aggiornato con successo", "nick": gestore.nick}, 200
