@@ -310,12 +310,12 @@ export class AuthService {
   }
 
   updateManagerPassword(newPassword: string) {
-    const managerData = this.getCurrentManagerData();
+    /*const managerData = this.getCurrentManagerData();
     if (!managerData?.id) {
       return throwError(() => new Error('ID gestore non disponibile'));
-    }
+    }*/
 
-    const url = isDevMode() ? `http://localhost:5001/api/gestore/${managerData.id}/password` : `/api/gestore/${managerData.id}/password`;
+    const url = isDevMode() ? `http://localhost:5001/api/gestore/password` : `/api/gestore/password`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { password: newPassword };

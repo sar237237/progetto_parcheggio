@@ -4,9 +4,9 @@ from app.resources.gestore import Gestore
 from app.models.models import db, Gestore
 
 class PasswordUpdateGestore(Resource):
-    def put(self, id):
-        if not request.is_json:
-            return {"message": "Content-Type must be application/json"}, 400
+    def put(self):
+        #if not request.is_json:
+         #   return {"message": "Content-Type must be application/json"}, 400
         
         data = request.get_json()
         nuova_password = data.get("nuova_password")
