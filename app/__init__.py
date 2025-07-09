@@ -76,8 +76,8 @@ def create_app():
     api.add_resource(ParcheggioRegistrazione, '/api/newparcheggio')
 
     #cambio password gestore
-    from app.resources.password_update_gestore import PasswordUpdateGestore
-    api.add_resource(PasswordUpdateGestore, '/api/gestore/password')
+    from app.resources.password_update_gestore import ChangePassword
+    api.add_resource(ChangePassword, '/api/gestore/password')
     
     #cambio nickname gestore
     from app.resources.new_nikname import NiknameUpdate
@@ -111,7 +111,7 @@ def create_app():
     api.add_resource(GetNik, '/api/getnick')
 
     from app.resources.getresources import GetUploadedFile
-    api.add_resource(GetUploadedFile, '/api/uploads/<string:filename>')
+    api.add_resource(GetUploadedFile, '/api/image/<int:gestore_id>')
 
     from app.resources.upload import UploadImage
     api.add_resource(UploadImage, '/api/uploads')
