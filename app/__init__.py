@@ -111,7 +111,7 @@ def create_app():
     api.add_resource(GetNik, '/api/getnick')
 
     from app.resources.getresources import GetMyProfileImage
-    api.add_resource(GetMyProfileImage, '/api/image/<int:gestore_id>')
+    api.add_resource(GeneratorExit, '/api/image')
 
     from app.resources.upload import UploadImage
     api.add_resource(UploadImage, '/api/uploads')
