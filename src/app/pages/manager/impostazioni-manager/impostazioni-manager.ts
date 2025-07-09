@@ -164,7 +164,8 @@ export class ImpostazioniManager implements OnInit {
       reader.readAsDataURL(this.selectedFile);
     }
   }
-    //Logout
+  
+  //Logout
   logout() {
     this.authService.clearManager();
     this.isRegistered = false;
@@ -207,7 +208,6 @@ export class ImpostazioniManager implements OnInit {
         this.message = 'Immagine profilo aggiornata con successo!';
         this.selectedFile = null;
 
-        // Aggiorna localStorage con il nuovo filename
         const userData = JSON.parse(localStorage.getItem('user') || '{}');
         userData.image = response.filename;
         localStorage.setItem('user', JSON.stringify(userData));
@@ -223,6 +223,7 @@ export class ImpostazioniManager implements OnInit {
 
   // Apri popup nickname
   openEditNicknamePopup() {
+    console.log('openEditNicknamePopup called');
     this.newNickname = this.nicknameGestore;
     this.showEditNickname = true;
   }
@@ -238,7 +239,6 @@ export class ImpostazioniManager implements OnInit {
     const trimmed = this.newNickname.trim();
     if (!trimmed) return;
 
-    // Simula chiamata servizio, qui sostituisci con la tua logica
     this.authService.updateManagerNickname(trimmed).subscribe({
       next: () => {
         this.nicknameGestore = trimmed;
@@ -254,6 +254,7 @@ export class ImpostazioniManager implements OnInit {
 
   // Apri popup password
   openEditPasswordPopup() {
+    console.log('openEditPasswordPopup called');
     this.newPassword = '';
     this.showEditPassword = true;
   }
@@ -286,7 +287,7 @@ export class ImpostazioniManager implements OnInit {
       this.authService.deleteManagerAccount().subscribe({
         next: () => {
           alert('Account eliminato con successo.');
-          this.logout(); // fai logout e redirect a login o home
+          this.logout(); 
         },
         error: (err) => {
           console.error('Errore eliminazione account', err);

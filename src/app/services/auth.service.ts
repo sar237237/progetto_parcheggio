@@ -117,8 +117,12 @@ export class AuthService {
           localStorage.setItem('access_token', token);
           localStorage.setItem('userEmail', email);
           localStorage.setItem('lastAccess', new Date().toISOString());
-          localStorage.setItem('user', JSON.stringify(response));
+          
+          const userType = response.role === 'gestore' ? 'manager' : 'user';
           localStorage.setItem('userType', response.role === 'gestore' ? 'manager' : 'user');
+
+          const userData = { id: response.id, email: email, role: response.role, image: response.image, nickname: response.nick };
+          localStorage.setItem('user', JSON.stringify(userData));
 
           // Aggiorna lo stato nell'app
           this.emailSource.next(email);
@@ -289,23 +293,47 @@ export class AuthService {
   }
 
   updateManagerNickname(newNickname: string) {
-    const url = !isDevMode() ? 'http://localhost:5001/api/updatenickname' : '/api/updatenickname';
+    const managerData = this.getCurrentManagerData();
+    if (!managerData || !managerData.id) {
+      console.error('ID gestore non disponibile');
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }
+
+    const url = !isDevMode() ? `http://localhost:5001/api/cambionick/${managerData.id}` : `/api/cambionick/${managerData.id}`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { nick: newNickname };
+
     return this.http.put(url, body, headers);
   }
 
   updateManagerPassword(newPassword: string) {
-    const url = !isDevMode() ? 'http://localhost:5001/api/updatepassword' : '/api/updatepassword';
+    const managerData = this.getCurrentManagerData();
+    if (!managerData?.id) {
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }
+
+    const url = isDevMode() ? `http://localhost:5001/api/gestore/${managerData.id}/password` : `/api/gestore/${managerData.id}/password`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { password: newPassword };
+
     return this.http.put(url, body, headers);
   }
 
   //Elimina account del gestore
   deleteManagerAccount() {
-    return this.http.delete('/api/cancellagestore/<int:id>', );
+    const managerData = this.getCurrentManagerData();
+    if (!managerData || !managerData.id) {
+      console.error('ID gestore non disponibile');
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }
+
+    const url = isDevMode() ? `http://localhost:5001/api/cancellagestore/${managerData.id}` : `/api/cancellagestore/${managerData.id}`;
+    console.log('➡️ DELETE URL:', url); 
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.delete(url, headers);
   }
 }
