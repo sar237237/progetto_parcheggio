@@ -11,14 +11,14 @@
         <h2 class="logo-title">ParKing</h2>    
       
         <!-- Link I miei parcheggi -->
-        <div class="parcheggi-link" (click)="goToParcheggi()">
+        <div class="parcheggi-link" (click)="goToParcheggi()" [class.active]="isParcheggiActive">
           <img src="assets/p-parcheggio.svg" alt="Parcheggio" class="parcheggi-icon" />
           <span>I miei parcheggi</span>
         </div>
 
 
         <!-- Link Impostazioni -->
-        <div class="impostazioni-link" (click)="goToImpostazioni()">
+        <div class="impostazioni-link" (click)="goToImpostazioni()" [class.active]="isImpostazioniActive">
           <img src="assets/impostazioni.svg" alt="Impostazioni" class="settings-icon" />
           <span>Impostazioni</span>
         </div>

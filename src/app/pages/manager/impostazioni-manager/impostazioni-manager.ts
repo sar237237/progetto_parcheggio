@@ -53,6 +53,9 @@ export class ImpostazioniManager implements OnInit {
   newPassword = '';
   passwordInputFocused = false;
 
+  isImpostazioniActive = true;  
+  isParcheggiActive = false;
+
   constructor(
     private authService: AuthService,
     private router: Router,
@@ -64,7 +67,8 @@ export class ImpostazioniManager implements OnInit {
     this.loadManagerData();
     //this.loadManagerIndirizzo();
     //this.loadManagerDatiFiscali();
-    this.loadManagerEmail();    
+    this.loadManagerEmail();  
+    this.caricaImmagineProfilo();  
   }
 
   loadManagerData() {
@@ -155,6 +159,7 @@ export class ImpostazioniManager implements OnInit {
       reader.onload = e => {
         this.profileImageUrl = reader.result as string;
         this.immagineAggiunta = true; 
+        this.salvaImmagine();
       };
       reader.readAsDataURL(this.selectedFile);
     }
@@ -179,11 +184,15 @@ export class ImpostazioniManager implements OnInit {
   }
 
   goToImpostazioni() {
+    this.isImpostazioniActive = true;
+    this.isParcheggiActive = false;
     this.router.navigate(['/manager/impostazioni']);
   }
 
   goToParcheggi() {
-    this.router.navigate(['/manager/personal-area-manager']); 
+    this.isImpostazioniActive = false;
+    this.isParcheggiActive = true;
+    this.router.navigate(['/manager/personal-area-manager']);
   }
 
   apriFilePicker() {
@@ -194,10 +203,16 @@ export class ImpostazioniManager implements OnInit {
     if (!this.selectedFile) return;
 
     this.authService.uploadManagerProfileImage(this.selectedFile).subscribe({
-      next: () => {
+      next: (response) => {
         this.message = 'Immagine profilo aggiornata con successo!';
         this.selectedFile = null;
-        this.caricaImmagineProfilo(); 
+
+        // Aggiorna localStorage con il nuovo filename
+        const userData = JSON.parse(localStorage.getItem('user') || '{}');
+        userData.image = response.filename;
+        localStorage.setItem('user', JSON.stringify(userData));
+
+        //this.caricaImmagineProfilo(); 
       },
       error: (err) => {
         console.error('Errore upload immagine profilo', err);
@@ -264,5 +279,20 @@ export class ImpostazioniManager implements OnInit {
         this.message = `Errore aggiornamento password: ${err.message || err}`;
       }
     });
+  }
+
+  eliminaAccount() {
+    if (confirm('Sei sicuro di voler eliminare il tuo account? Questa azione è irreversibile.')) {
+      this.authService.deleteManagerAccount().subscribe({
+        next: () => {
+          alert('Account eliminato con successo.');
+          this.logout(); // fai logout e redirect a login o home
+        },
+        error: (err) => {
+          console.error('Errore eliminazione account', err);
+          alert('Errore durante l\'eliminazione dell\'account. Riprova più tardi.');
+        }
+      });
+    }
   }
 }

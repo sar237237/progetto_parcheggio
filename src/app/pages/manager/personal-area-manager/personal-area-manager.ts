@@ -38,6 +38,9 @@ export class PersonalAreaManager implements OnInit {
   cognomeGestore = '';
   nicknameGestore = '';
 
+  isImpostazioniActive = false;  
+  isParcheggiActive = true;
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -124,10 +127,14 @@ export class PersonalAreaManager implements OnInit {
   }
 
   goToImpostazioni() {
+    this.isImpostazioniActive = false;
+    this.isParcheggiActive = true;
     this.router.navigate(['/manager/impostazioni']);
   }
 
   goToParcheggi() {
+    this.isImpostazioniActive = true;
+    this.isParcheggiActive = false;
     this.router.navigate(['/manager/personal-area-manager']); 
   }
 

@@ -335,7 +335,8 @@
   width: 40px;
   height: 40px;
   cursor: pointer;
-  background-color: transparent;
+  background-color: #cc6ce6; 
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -432,4 +433,19 @@
   color: #a7a5a5;
   font-size: 13px;
   text-transform: lowercase;
+}
+
+.impostazioni-link.active,
+.parcheggi-link.active {
+  border: 2px solid rgba(204, 108, 230, 0.5); 
+  background-color: rgba(204, 108, 230, 0.5);
+  border-radius: 12px;    
+  padding: 2px 12px;   
+  margin-right: 14px;   
+  transition: border-color 0.3s ease;
+}
+
+.impostazioni-link:hover,
+.parcheggi-link:hover {
+  border-color: rgba(204, 108, 230, 0.8);
 }

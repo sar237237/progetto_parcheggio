@@ -259,7 +259,8 @@
   width: 40px;
   height: 40px;
   cursor: pointer;
-  background-color: transparent;
+  background-color: #cc6ce6;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -480,6 +481,7 @@ h2 {
 }
 
 .dati-container {
+  position: relative;
   padding: 0;
   font-family: Arial, sans-serif;
   color: white;
@@ -533,7 +535,7 @@ h2 {
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s ease;
-  z-index: 10;
+  z-index: 1000;
 }
 
 .edit-button img {
@@ -614,7 +616,7 @@ h2 {
 
 .popup-buttons {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 15px;
 }
 
@@ -647,4 +649,48 @@ h2 {
 
 .popup-buttons button:last-child:hover:enabled {
   background-color: #b453ce;
+}
+
+.impostazioni-link.active,
+.parcheggi-link.active {
+  border: 2px solid rgba(204, 108, 230, 0.5); 
+  background-color: rgba(204, 108, 230, 0.5);
+  border-radius: 12px;    
+  padding: 2px 12px;   
+  margin-right: 80px;   
+  transition: border-color 0.3s ease;
+}
+
+.impostazioni-link:hover,
+.parcheggi-link:hover {
+  border-color: rgba(204, 108, 230, 0.8);
+}
+
+.btn-elimina-account {
+  position: absolute;
+  top: 5px; 
+  right: 20px; 
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: white;
+  color: #7B4C93;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(123, 76, 147, 0.2);
+  transition: background-color 0.3s ease;
+  z-index: 10;
+}
+
+.btn-elimina-account:hover {
+  background-color: #f0e6fa; 
+}
+
+.icon-cestino {
+  width: 18px;
+  height: 18px;
 }

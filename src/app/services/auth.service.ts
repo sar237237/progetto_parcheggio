@@ -264,13 +264,9 @@ export class AuthService {
       return this.http.get('assets/immagine-gestore.svg', { responseType: 'blob' });
     }
 
-    const url = !isDevMode()
-      ? `http://localhost:5001/api/uploads/${filename}`
-      : `/api/uploads/${filename}`;
-
+    const url = !isDevMode() ? `http://localhost:5001/api/uploads/${filename}` : `/api/uploads/${filename}`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-
     return this.http.get(url, { ...headers, responseType: 'blob' });
   }
 
@@ -284,11 +280,12 @@ export class AuthService {
     const managerData = this.getCurrentManagerData();
     if (managerData && managerData.id) {
       formData.append('ID', managerData.id.toString());
-    } else {
+    } /*else {
       console.warn('ID gestore non disponibile');
-    }
+    }*/
 
-    return this.http.post(url, formData, headers);
+    //return this.http.post(url, formData, headers);
+    return this.http.post<{ filename: string }>(url, formData, headers);
   }
 
   updateManagerNickname(newNickname: string) {
@@ -305,5 +302,10 @@ export class AuthService {
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { password: newPassword };
     return this.http.put(url, body, headers);
+  }
+
+  //Elimina account del gestore
+  deleteManagerAccount() {
+    return this.http.delete('/api/elimina-account');
   }
 }
