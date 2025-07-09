@@ -56,7 +56,7 @@ export class ImpostazioniManager implements OnInit {
   isImpostazioniActive = true;  
   isParcheggiActive = false;
 
-  offsetX: number = 0;
+  offsetX: number = -75;
   offsetY: number = 0;
   zoomIn: number = 1;
   zoomOut: number = 1;
@@ -71,7 +71,7 @@ export class ImpostazioniManager implements OnInit {
   ngOnInit() {
     this.isRegistered = true;
     this.loadManagerData();
-    //this.loadManagerIndirizzo();
+    this.loadManagerIndirizzo();
     //this.loadManagerDatiFiscali();
     this.loadManagerEmail();  
     this.caricaImmagineProfilo();  
@@ -106,7 +106,7 @@ export class ImpostazioniManager implements OnInit {
     });
   }
 
-  /*loadManagerIndirizzo() {
+  loadManagerIndirizzo() {
     this.authService.getManagerIndirizzo().subscribe({
       next: (data) => {
         this.via = data.via;
@@ -119,7 +119,7 @@ export class ImpostazioniManager implements OnInit {
     });
   }
 
-  loadManagerDatiFiscali() {
+  /*loadManagerDatiFiscali() {
     this.authService.getManagerDatiFiscali().subscribe({
       next: (data) => {
         this.codiceFiscale = data.codiceFiscale;
@@ -149,7 +149,7 @@ export class ImpostazioniManager implements OnInit {
       this.immagineAggiunta = true;
     },
     error: (err) => {
-      console.error('Errore caricamento immagine profilo', err);
+      //console.error('Errore caricamento immagine profilo', err);
       this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
       this.profileImageUrl = null;
     }

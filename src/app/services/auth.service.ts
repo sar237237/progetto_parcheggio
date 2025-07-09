@@ -243,7 +243,7 @@ export class AuthService {
     return this.http.get<{ nick: string }>(url, headers);
   }
 
-  /*getManagerIndirizzo() {
+  getManagerIndirizzo() {
     const url = !isDevMode() ? 'http://localhost:5001/api/getindirizzo' : '/api/getindirizzo';
     const token = this.getToken();
     let headers = new HttpHeaders();
@@ -253,7 +253,7 @@ export class AuthService {
     return this.http.get<{ via: string; citta: string; cap: string }>(url, { headers });
   }
 
-  getManagerDatiFiscali() {
+  /*getManagerDatiFiscali() {
     const url = !isDevMode() ? 'http://localhost:5001/api/datifiscali' : '/api/datifiscali';
     const token = this.getToken();
 

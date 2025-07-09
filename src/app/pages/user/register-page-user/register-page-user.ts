@@ -209,7 +209,7 @@ export class RegisterPageUser implements OnInit {
         }
       },
       error: err => {
-        console.error('Errore caricamento gestori', err);
+        //console.error('Errore caricamento gestori', err);
         this.managers = [];
       }
     });

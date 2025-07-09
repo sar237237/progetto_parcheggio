@@ -115,14 +115,15 @@
     <div class="profile-image-section">
       <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" [style.transform]="'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + combinedZoom  + ')'" (click)="apriFilePicker()" 
           style="cursor: pointer;" />
-
-      <div *ngIf="immagineAggiunta" class="edit-icon-container" (click)="apriFilePicker()">
-        <img src="assets/matita-viola.svg" alt="Modifica" class="edit-icon" />
-      </div>
-      
-      <!-- input file nascosto -->
-      <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
     </div>
+
+    <div *ngIf="immagineAggiunta" class="edit-icon-container" (click)="apriFilePicker()">
+      <img src="assets/matita-viola.svg" alt="Modifica" class="edit-icon" />
+    </div>
+      
+    <!-- input file nascosto -->
+    <input type="file" id="fileInput" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
+    
 
     <button *ngIf="!immagineAggiunta" (click)="apriFilePicker()" class="aggiungi-foto-button">
       Aggiungi foto
