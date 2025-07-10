@@ -134,9 +134,9 @@ export class RegisterPageManager implements OnInit {
       p_iva: this.piva,
       cod_fis: this.codiceFiscale,
       nick: this.nickname,
-      ind: 'Via Roma',
-      cap: '00000', // se vuoi, rendilo un campo input
-      citta: this.citta, // idem, se serve
+      ind: this.via,
+      cap: this.cap,
+      citta: this.citta,
       passw: this.password
     };
 
