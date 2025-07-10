@@ -61,7 +61,8 @@ export class ImpostazioniManager implements OnInit {
   zoomIn: number = 1;
   zoomOut: number = 1;
 
-
+  showPassword = false;
+  
   constructor(
     private authService: AuthService,
     private router: Router,
