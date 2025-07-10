@@ -78,7 +78,7 @@ export class ImpostazioniManager implements OnInit {
     this.isRegistered = true;
     this.loadManagerData();
     this.loadManagerIndirizzo();
-    //this.loadManagerDatiFiscali();
+    this.loadManagerDatiFiscali();
     this.loadManagerEmail();  
     this.caricaImmagineProfilo();  
   }
