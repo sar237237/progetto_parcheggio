@@ -756,3 +756,35 @@ h2 {
   margin: 0;
   background: transparent;
 }
+
+.password-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 40px;
+}
+
+.toggle-password-eye {
+  position: absolute;
+  right: 10px;
+  cursor: pointer;
+  color: #777;
+}
+
+.password-rules {
+  font-size: 0.85em;
+  margin: 5px 0 15px;
+}
+
+.password-rules p {
+  margin: 2px 0;
+  color: #a00;
+}
+
+.password-rules p.valid {
+  color: #0a0;
+}
