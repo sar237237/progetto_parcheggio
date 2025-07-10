@@ -253,14 +253,14 @@ export class AuthService {
     return this.http.get<{ indirizzo: string; citta: string; cap: string }>(url, { headers });
   }
 
-  /*getManagerDatiFiscali() {
+  getManagerDatiFiscali() {
     const url = !isDevMode() ? 'http://localhost:5001/api/datifiscali' : '/api/datifiscali';
     const token = this.getToken();
 
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 
-    return this.http.get<{ codiceFiscale: string; ragioneSociale: string; piva: string }>(url, headers);
-  }*/
+    return this.http.get<{ codice_fiscale: string; ragione_sociale: string; partita_iva: string }>(url, headers);
+  }
 
   getManagerProfileImage() {
     const managerData = this.getCurrentManagerData();

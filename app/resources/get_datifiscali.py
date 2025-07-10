@@ -15,7 +15,7 @@ class GetDatiFiscaliGestore(Resource):
             return {"message": "Utente non trovato"}, 404
 
         return {
-            "id": gestore.id,
+            "id": gestore.ID,
             "codice_fiscale": gestore.cod_fis,
             "partita_iva": gestore.p_iva,
             "ragione_sociale": gestore.rag_soc

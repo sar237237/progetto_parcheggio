@@ -125,18 +125,18 @@ export class ImpostazioniManager implements OnInit {
     });
   }
 
-  /*loadManagerDatiFiscali() {
+  loadManagerDatiFiscali() {
     this.authService.getManagerDatiFiscali().subscribe({
       next: (data) => {
-        this.codiceFiscale = data.codiceFiscale;
-        this.ragioneSociale = data.ragioneSociale;
-        this.piva = data.piva;
+        this.codiceFiscale = data.codice_fiscale;
+        this.ragioneSociale = data.ragione_sociale;
+        this.piva = data.partita_iva;
       },
       error: (err) => {
         console.error('Errore nel recupero dati fiscali', err);
       }
     });
-  }*/
+  }
 
   loadManagerEmail() {
     const managerData = this.authService.getCurrentManagerData();
