@@ -110,7 +110,7 @@ export class ImpostazioniManager implements OnInit {
   loadManagerIndirizzo() {
     this.authService.getManagerIndirizzo().subscribe({
       next: (data) => {
-        this.via = data.via;
+        this.via = data.indirizzo;
         this.citta = data.citta;
         this.cap = data.cap;
       },

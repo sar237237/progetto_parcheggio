@@ -250,7 +250,7 @@ export class AuthService {
     if (token) {
       headers = headers.set('Authorization', `Bearer ${token}`);
     }
-    return this.http.get<{ via: string; citta: string; cap: string }>(url, { headers });
+    return this.http.get<{ indirizzo: string; citta: string; cap: string }>(url, { headers });
   }
 
   /*getManagerDatiFiscali() {
