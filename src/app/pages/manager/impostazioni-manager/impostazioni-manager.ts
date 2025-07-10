@@ -61,7 +61,12 @@ export class ImpostazioniManager implements OnInit {
   zoomIn: number = 1;
   zoomOut: number = 1;
 
-  showPassword = false;
+  showPassword: boolean = false;
+
+  // Variabili per validare i criteri della password
+  isLengthValid = false;
+  hasNumberOrSymbol = false;
+  hasUppercase = false;
   
   constructor(
     private authService: AuthService,
@@ -151,7 +156,7 @@ export class ImpostazioniManager implements OnInit {
     },
     error: (err) => {
       //console.error('Errore caricamento immagine profilo', err);
-      this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
+      //this.message = `Errore caricamento immagine profilo: ${err.status} - ${err.message}`;
       this.profileImageUrl = null;
     }
   });
@@ -306,5 +311,17 @@ export class ImpostazioniManager implements OnInit {
 
   get combinedZoom(): number {
     return this.zoomIn / this.zoomOut;
+  }
+
+  validatePassword(password: string) {
+    this.isLengthValid = password.length >= 8;
+    this.hasNumberOrSymbol = /[\d\W]/.test(password); 
+    this.hasUppercase = /[A-Z]/.test(password);
+  }
+
+  closePopupPassword() {
+    this.showEditPassword = false;
+    this.newPassword = '';
+    this.confirmPassword = '';
   }
 }
