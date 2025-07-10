@@ -7,8 +7,8 @@ from flask import send_from_directory
 from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.models.models import Gestore
 
-UPLOAD_FOLDER = 'uploads'  # cartella in cui salvi le immagini
-
+#UPLOAD_FOLDER = 'uploads'  # cartella in cui salvi le immagini
+UPLOAD_FOLDER = os.path.join(os.getcwd(), 'uploads')
 class GetMyProfileImage(Resource):
     @jwt_required()
     def get(self):
@@ -32,3 +32,4 @@ class GetMyProfileImage(Resource):
             return {"message": "File immagine non trovato"}, 404
 
         return send_from_directory(UPLOAD_FOLDER, filename)
+    
