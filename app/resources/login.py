@@ -29,6 +29,7 @@ class Login(Resource):
         if gestore and gestore.check_password(password):
             
             
+            import json
 
             identity = json.dumps({"id": gestore.ID, "role": "gestore"})
             access_token = create_access_token(identity=identity)
