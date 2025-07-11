@@ -338,4 +338,20 @@ export class AuthService {
 
     return this.http.delete(url, headers);
   }
+
+  //Salvataggio immagine parcheggio
+  uploadParcheggioImage(file: File) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/uploads-parcheggio' : '/api/uploads-parcheggio';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const managerData = this.getCurrentManagerData();
+    if (managerData && managerData.id) {
+      formData.append('ID', managerData.id.toString());
+    }
+
+    return this.http.post<{ filename: string }>(url, formData, headers);
+  }
 }

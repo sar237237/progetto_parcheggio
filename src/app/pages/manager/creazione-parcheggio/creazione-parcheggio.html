@@ -72,5 +72,95 @@
 
 
   <!-- Sezione destra -->
-  <div class="area-destra"></div> 
+  <div class="area-destra">
+    <div class="header-top">
+      <h1>Crea nuovo parcheggio</h1>
+
+      <!-- Salva -->
+      <button class="save-button" (click)="aggiungiParcheggio()">
+        Salva
+        <img src="assets/salva-viola.svg" alt="Salva Icona" class="save-icon" />
+      </button>
+
+      <!-- Bottone chiudi -->
+      <button class="close-button" (click)="goToParcheggi()" aria-label="Torna a I miei parcheggi">
+        <img src="assets/x-viola.svg" alt="Chiudi" />
+      </button>
+    </div>
+
+    <div class="upload-and-address">
+      <!-- Caricamento immagine -->
+      <div class="upload-img-box" (click)="apriFilePicker()" style="cursor: pointer;">
+        <ng-container *ngIf="profileImageUrl; else placeholder">
+          <img 
+            [src]="profileImageUrl" 
+            alt="Immagine Parcheggio" 
+            class="profile-image" 
+            style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;"
+          />
+        </ng-container>
+
+        <ng-template #placeholder>
+          <div class="upload-placeholder" style="display:flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: #aaa;">
+            <div style="font-size: 48px; font-weight: bold; line-height: 1;">+</div>
+            <div style="margin-top: 8px; font-size: 16px;">Aggiungi immagine</div>
+          </div>
+        </ng-template>
+
+        <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
+      </div>
+
+
+
+      <div class="address-inputs">
+        <input type="text" class="via" placeholder="Via" />
+        <input type="text" class="civico" placeholder="Civico" />
+      </div>
+    </div>
+
+    <!-- Selezione provincia e città -->
+    <div class="location-selectors">
+      <select>
+        <option>SELEZIONA PROVINCIA</option>
+      </select>
+      <select>
+        <option>SELEZIONA CITTÀ</option>
+      </select>
+    </div>
+
+    <!-- Tipo veicolo 
+    <div class="vehicle-type-toggle">
+      <button class="vehicle car"></button>
+      <button class="vehicle suv selected"></button>
+    </div>
+
+     Parcheggi 
+    <div class="parking-section">
+      <div class="parking-column">
+        <h2>Il Suv</h2>
+        <label>N° Parcheggi standard</label>
+        <input type="number" value="30" />
+
+        <p>Definisci fasce orarie e tariffe standard</p>
+        <div class="fasce-tariffa">
+          <label><input type="checkbox" /> 08:00 - 14:00 h</label><input type="number" /><span>€</span>
+          <label><input type="checkbox" checked /> 14:00 - 20:00 h</label><input type="number" value="4" /><span>€</span>
+          <label><input type="checkbox" checked /> 20:00 - 02:00 h</label><input type="number" value="3" /><span>€</span>
+          <label><input type="checkbox" /> 02:00 - 08:00 h</label><input type="number" /><span>€</span>
+        </div>
+      </div>
+
+      <div class="parking-column">
+        <label>N° Parcheggi coperti</label>
+        <input type="number" value="70" />
+
+        <p>Definisci fasce orarie e tariffe coperti</p>
+        <div class="fasce-tariffa">
+          <label><input type="checkbox" /> 08:00 - 14:00 h</label><input type="number" /><span>€</span>
+          <label><input type="checkbox" checked /> 14:00 - 20:00 h</label><input type="number" value="4" /><span>€</span>
+          <label><input type="checkbox" checked /> 20:00 - 02:00 h</label><input type="number" value="3" /><span>€</span>
+          <label><input type="checkbox" /> 02:00 - 08:00 h</label><input type="number" /><span>€</span>
+        </div>
+      </div>
+    </div> -->
 </div>

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Output, Renderer2, OnInit } from '@angular/core';
+import { Component, EventEmitter, Output, Renderer2, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
 import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
@@ -12,7 +12,8 @@ import { AuthService } from '../../../services/auth.service';
   templateUrl: './creazione-parcheggio.html',
   styleUrls: ['./creazione-parcheggio.css']
 })
-export class PersonalAreaManager implements OnInit {
+export class CreazioneParcheggio implements OnInit {
+  @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   @Output() toggleLogin = new EventEmitter<void>();
   activeTab: 'login' | 'register' = 'login';
   currentTheme: 'day' | 'night' = 'day'; 
@@ -37,6 +38,9 @@ export class PersonalAreaManager implements OnInit {
   nomeGestore = '';
   cognomeGestore = '';
   nicknameGestore = '';
+
+  profileImageUrl: string | null = null;
+  selectedFile: File | null = null;
 
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
@@ -131,7 +135,40 @@ export class PersonalAreaManager implements OnInit {
     this.router.navigate(['/manager/personal-area-manager']); 
   }
 
-    aggiungiParcheggio(): void {
-    console.log('Aggiungi Parcheggio cliccato');
+  apriFilePicker() {
+    this.fileInput.nativeElement.click();
+  }
+
+  onFileSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    if (input.files && input.files.length > 0) {
+      this.selectedFile = input.files[0];
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.profileImageUrl = reader.result as string;
+      };
+      reader.readAsDataURL(this.selectedFile);
+
+      // this.salvaImmagine();
     }
+  }
+
+  salvaImmagine() {
+    if (!this.selectedFile) return;
+
+    this.authService.uploadParcheggioImage(this.selectedFile).subscribe({
+      next: () => {
+        console.log('Immagine parcheggio salvata con successo');
+      },
+      error: (err) => {
+        console.error('Errore salvataggio immagine parcheggio', err);
+      }
+    });
+  }
+
+  aggiungiParcheggio(): void {
+    console.log('Aggiungi Parcheggio cliccato');
+    this.salvaImmagine();
+  }
 }

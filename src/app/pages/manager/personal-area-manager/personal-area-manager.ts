@@ -39,7 +39,7 @@ export class PersonalAreaManager implements OnInit {
   nicknameGestore = '';
 
   isImpostazioniActive = false;  
-  isParcheggiActive = true;
+  isParcheggiActive = false;
 
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
@@ -127,18 +127,18 @@ export class PersonalAreaManager implements OnInit {
   }
 
   goToImpostazioni() {
-    this.isImpostazioniActive = false;
-    this.isParcheggiActive = true;
+    this.isImpostazioniActive = true;
+    this.isParcheggiActive = false;
     this.router.navigate(['/manager/impostazioni']);
   }
 
   goToParcheggi() {
-    this.isImpostazioniActive = true;
-    this.isParcheggiActive = false;
+    this.isImpostazioniActive = false;
+    this.isParcheggiActive = true;
     this.router.navigate(['/manager/personal-area-manager']); 
   }
 
   aggiungiParcheggio(): void {
-    console.log('Aggiungi Parcheggio cliccato');
+    this.router.navigate(['/manager/creazione-parcheggio']);
   }
 }
