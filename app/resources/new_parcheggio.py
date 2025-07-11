@@ -32,11 +32,6 @@ class ParcheggioRegistrazione(Resource):
         except:
             return {"error": "Tariffa non valida"}, 400
 
-        
-
-
-        import json
-
         identity_raw = get_jwt_identity()
 
         try:
@@ -48,7 +43,6 @@ class ParcheggioRegistrazione(Resource):
         if not id_gestore:
             return {"error": "Id gestore mancante nel token"}, 400
 
-        
         
         # Gestione immagine (form-data con campo "foto")
         foto_file = request.files.get('foto')
