@@ -118,11 +118,14 @@
 
     <!-- Selezione provincia e città -->
     <div class="location-selectors">
-      <select>
-        <option>SELEZIONA PROVINCIA</option>
+      <select [(ngModel)]="selectedProvincia" (change)="onProvinciaChange()">
+        <option value="">SELEZIONA PROVINCIA</option>
+        <option *ngFor="let prov of provinceList" [value]="prov">{{ prov }}</option>
       </select>
-      <select>
-        <option>SELEZIONA CITTÀ</option>
+
+      <select [(ngModel)]="selectedCitta">
+        <option value="">SELEZIONA CITTÀ</option>
+        <option *ngFor="let citta of cittaList" [value]="citta">{{ citta }}</option>
       </select>
     </div>
 

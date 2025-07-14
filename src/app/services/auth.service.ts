@@ -1,5 +1,5 @@
 import { Injectable, isDevMode } from '@angular/core'; 
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { RegisterPageManager } from '../pages/manager/register-page-manager/register-page-manager';
@@ -16,6 +16,7 @@ import { HttpHeaders } from '@angular/common/http';
 export class AuthService {  
   private emailSource = new BehaviorSubject<string | null>(null);
   private lastAccessSource = new BehaviorSubject<string | null>(null);
+  private baseUrl = 'http://localhost:5001/api';
 
   currentEmail$ = this.emailSource.asObservable();
   lastAccessDate$ = this.lastAccessSource.asObservable();
@@ -353,5 +354,21 @@ export class AuthService {
     }
 
     return this.http.post<{ filename: string }>(url, formData, headers);
+  }
+
+  createParcheggio(formData: FormData) {
+    const url = isDevMode() ? 'http://localhost:5001/api/parcheggio' : '/api/parcheggio';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    
+    return this.http.post(url, formData, headers);
+  }
+
+  getProvince(): Observable<{province: {provincia: string}[]}> {
+    return this.http.get<{province: {provincia: string}[]}>(`${this.baseUrl}/province`);
+  }
+
+  getCitta(provincia: string): Observable<{citta: string[]}> {
+    return this.http.get<{citta: string[]}>(`${this.baseUrl}/citta?provincia=${provincia}`);
   }
 }
