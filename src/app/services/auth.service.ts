@@ -357,7 +357,7 @@ export class AuthService {
   }
 
   createParcheggio(formData: FormData) {
-    const url = isDevMode() ? 'http://localhost:5001/api/parcheggio' : '/api/parcheggio';
+    const url = isDevMode() ? 'http://localhost:5001/api/newparcheggio' : '/api/newparcheggio';
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     
