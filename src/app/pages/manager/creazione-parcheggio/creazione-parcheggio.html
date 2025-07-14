@@ -111,8 +111,11 @@
       </div>
 
       <div class="address-inputs">
-        <input type="text" class="via" placeholder="Via" />
-        <input type="text" class="civico" placeholder="Civico" />
+        <div class="via-civico-wrapper">
+          <input type="text" class="via" placeholder="Via" [(ngModel)]="via" />
+          <input type="text" class="civico" placeholder="Civico" [(ngModel)]="civico" />
+        </div>
+        <input type="text" class="cap" placeholder="CAP" [(ngModel)]="cap" />
       </div>
     </div>
 

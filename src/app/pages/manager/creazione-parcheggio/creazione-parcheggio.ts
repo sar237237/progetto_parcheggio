@@ -56,6 +56,11 @@ export class CreazioneParcheggio implements OnInit {
 
   comuniPerProvincia: ComuneData[] = [];
 
+  numPostiStandard: number = 0;
+  numPostiCoperti: number = 0;
+
+  civico: string = '';
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService, private http: HttpClient) {
       if (isPlatformBrowser(this.platformId)) {
@@ -191,30 +196,30 @@ export class CreazioneParcheggio implements OnInit {
 
     const formData = new FormData();
 
-    // Leggi i valori degli input reali
-    const numStandard = (document.querySelector('.riga1 .parking-input') as HTMLInputElement).value;
-    const numCoperti = (document.querySelector('.riga2 .parking-input') as HTMLInputElement).value;
+    // Prendi il numero totale dei posti (esempio: somma standard + coperti)
+    const numStandard = +(document.querySelector('.parking-column-standard .riga1 .parking-input') as HTMLInputElement).value || 0;
+    const numCoperti = +(document.querySelector('.parking-column-parking .riga2 .parking-input') as HTMLInputElement).value || 0;
+    const numPostiTotali = numStandard + numCoperti;
 
-    // Fasce orarie standard
-    const standardFasce = Array.from(document.querySelectorAll('.parking-column-standard .fascia-riga')).map((riga: any) => ({
+    // Per ora invia solo una tariffa fissa o la prima fascia attiva standard (modifica poi)
+    // Qui come esempio prendo il primo prezzo fascia attiva standard
+    let tariffa = '0';
+    const fasceStandard = Array.from(document.querySelectorAll('.parking-column-standard .fascia-riga')).map((riga: any) => ({
       attiva: riga.querySelector('input[type="checkbox"]').checked,
       prezzo: riga.querySelector('input[type="number"]').value
     }));
-
-    // Fasce orarie coperte
-    const copertiFasce = Array.from(document.querySelectorAll('.parking-column-parking .fascia-riga')).map((riga: any) => ({
-      attiva: riga.querySelector('input[type="checkbox"]').checked,
-      prezzo: riga.querySelector('input[type="number"]').value
-    }));
-
-    formData.append('num_standard', numStandard);
-    formData.append('num_coperti', numCoperti);
-    formData.append('fasce_standard', JSON.stringify(standardFasce));
-    formData.append('fasce_coperti', JSON.stringify(copertiFasce));
+    const fasciaAttiva = fasceStandard.find(f => f.attiva && f.prezzo !== '');
+    if (fasciaAttiva) {
+      tariffa = fasciaAttiva.prezzo;
+    }
 
     formData.append('ind', this.via);
     formData.append('cap', this.cap);
-    formData.append('citta', this.citta);
+    formData.append('citta', this.selectedCitta || this.citta);
+    formData.append('num_posti', numPostiTotali.toString());
+    // Qui decidi se par_coperto è true o false; per ora mando false per standard
+    formData.append('par_coperto', 'false');
+    formData.append('tariffa', tariffa);
     formData.append('tip_auto', this.activeTab);
     formData.append('foto', this.selectedFile);
 

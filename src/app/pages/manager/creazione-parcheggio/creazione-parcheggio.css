@@ -610,3 +610,27 @@ input[type="number"]::-webkit-outer-spin-button {
   font-size: 25px;
   font-weight: bold;
 }
+
+.via-civico-wrapper {
+  display: flex;
+  width: 97%;
+  gap: 10px;
+}
+
+.via-civico-wrapper .via {
+  flex: 2;
+}
+
+.via-civico-wrapper .civico {
+  flex: 1;
+}
+
+.address-inputs .cap {
+  padding: 10px;
+  background: #1c1c1c;
+  border: none;
+  border-bottom: 2px solid #888;
+  color: white;
+  width: 20%;
+  box-sizing: border-box;
+}
