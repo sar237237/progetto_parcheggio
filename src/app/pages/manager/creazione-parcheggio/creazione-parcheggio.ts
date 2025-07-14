@@ -15,8 +15,8 @@ import { AuthService } from '../../../services/auth.service';
 export class CreazioneParcheggio implements OnInit {
   @ViewChild('fileInput') fileInput!: ElementRef<HTMLInputElement>;
   @Output() toggleLogin = new EventEmitter<void>();
-  activeTab: 'login' | 'register' = 'login';
-  currentTheme: 'day' | 'night' = 'day'; 
+  activeTab: 'suv' | 'utilitaria' = 'suv';
+  currentTheme: 'day' | 'night' = 'day';
 
   // Variabili del form di registrazione
   nome = '';
@@ -170,5 +170,9 @@ export class CreazioneParcheggio implements OnInit {
   aggiungiParcheggio(): void {
     console.log('Aggiungi Parcheggio cliccato');
     this.salvaImmagine();
+  }
+
+  selectVehicleType(type: 'suv' | 'utilitaria') {
+    this.activeTab = type;
   }
 }
