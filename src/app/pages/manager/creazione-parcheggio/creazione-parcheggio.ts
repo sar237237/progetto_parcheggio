@@ -5,6 +5,12 @@ import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 import { FormsModule } from '@angular/forms';
+import { HttpClient } from '@angular/common/http';
+
+interface ComuneData {
+  provincia: string;
+  comuni: string[];
+}
 
 @Component({
   selector: 'app-personal-area-manager',
@@ -48,9 +54,10 @@ export class CreazioneParcheggio implements OnInit {
   cittaList: string[] = [];
   selectedCitta: string = '';
 
+  comuniPerProvincia: ComuneData[] = [];
 
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
-    private authService: AuthService) {
+    private authService: AuthService, private http: HttpClient) {
       if (isPlatformBrowser(this.platformId)) {
         // this.currentTheme = document.body.classList.contains('dark-theme') ? 'night' : 'day';
         }
@@ -60,6 +67,7 @@ export class CreazioneParcheggio implements OnInit {
     this.isRegistered = true;
     this.loadManagerData();
     this.loadProvince();
+    this.loadComuni(); 
   }
 
   loadManagerData() {
@@ -228,9 +236,9 @@ export class CreazioneParcheggio implements OnInit {
   }
 
   loadProvince() {
-    this.authService.getProvince().subscribe({
+    this.http.get<string[]>('assets/data/province.json').subscribe({
       next: (data) => {
-        this.provinceList = data.province.map(p => p.provincia);
+        this.provinceList = data;
       },
       error: (err) => {
         console.error('Errore caricamento province', err);
@@ -238,20 +246,21 @@ export class CreazioneParcheggio implements OnInit {
     });
   }
 
+  loadComuni() {
+    this.http.get<ComuneData[]>('assets/data/comuni.json').subscribe({
+      next: (data) => {
+        this.comuniPerProvincia = data;
+      },
+      error: (err) => {
+        console.error('Errore caricamento comuni', err);
+      }
+    });
+  }
+
   onProvinciaChange() {
-    if (this.selectedProvincia) {
-      this.authService.getCitta(this.selectedProvincia).subscribe({
-        next: (data) => {
-          this.cittaList = data.citta;
-        },
-        error: (err) => {
-          console.error('Errore caricamento città', err);
-          this.cittaList = [];
-        }
-      });
-    } else {
-      this.cittaList = [];
-      this.selectedCitta = '';
-    }
+    const provincia = this.selectedProvincia;
+    const trovata = this.comuniPerProvincia.find(c => c.provincia === provincia);
+    this.cittaList = trovata ? trovata.comuni : [];
+    this.selectedCitta = '';
   }
 }
