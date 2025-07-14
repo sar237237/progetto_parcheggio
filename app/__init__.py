@@ -74,6 +74,9 @@ def create_app():
     #creazione parcheggio
     from app.resources.new_parcheggio import ParcheggioRegistrazione
     api.add_resource(ParcheggioRegistrazione, '/api/newparcheggio')
+    
+    from app.resources.lista_parcheggi import ListaParcheggiGestore
+    api.add_resource(ListaParcheggiGestore, '/api/listaparcheggi')
 
     #cambio password gestore
     from app.resources.password_update_gestore import ChangePassword
