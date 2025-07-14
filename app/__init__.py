@@ -76,7 +76,7 @@ def create_app():
     api.add_resource(ParcheggioRegistrazione, '/api/newparcheggio')
     
     from app.resources.get_citta import GetCitta
-    api.add_resource(GetCitta, '/api/citta/<string:codice_provincia>')
+    api.add_resource(GetCitta, '/api/citta')
      
     from app.resources.get_provincia import GetProvince
     api.add_resource(GetProvince, '/api/province')
