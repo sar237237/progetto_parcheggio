@@ -1,10 +1,10 @@
 import {
-  NG_VALUE_ACCESSOR
-} from "./chunk-U2SRUDHE.js";
-import {
   BidiModule,
   Directionality
 } from "./chunk-B5V4ZPWK.js";
+import {
+  NG_VALUE_ACCESSOR
+} from "./chunk-U2SRUDHE.js";
 import {
   isPlatformBrowser
 } from "./chunk-SKCWUTND.js";

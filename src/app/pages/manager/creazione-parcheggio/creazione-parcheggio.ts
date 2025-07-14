@@ -43,6 +43,12 @@ export class CreazioneParcheggio implements OnInit {
   profileImageUrl: string | null = null;
   selectedFile: File | null = null;
 
+  provinceList: string[] = [];
+  selectedProvincia: string = '';
+  cittaList: string[] = [];
+  selectedCitta: string = '';
+
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -53,6 +59,7 @@ export class CreazioneParcheggio implements OnInit {
   ngOnInit() {
     this.isRegistered = true;
     this.loadManagerData();
+    this.loadProvince();
   }
 
   loadManagerData() {
@@ -218,5 +225,33 @@ export class CreazioneParcheggio implements OnInit {
 
   selectVehicleType(type: 'suv' | 'utilitaria') {
     this.activeTab = type;
+  }
+
+  loadProvince() {
+    this.authService.getProvince().subscribe({
+      next: (data) => {
+        this.provinceList = data.province.map(p => p.provincia);
+      },
+      error: (err) => {
+        console.error('Errore caricamento province', err);
+      }
+    });
+  }
+
+  onProvinciaChange() {
+    if (this.selectedProvincia) {
+      this.authService.getCitta(this.selectedProvincia).subscribe({
+        next: (data) => {
+          this.cittaList = data.citta;
+        },
+        error: (err) => {
+          console.error('Errore caricamento città', err);
+          this.cittaList = [];
+        }
+      });
+    } else {
+      this.cittaList = [];
+      this.selectedCitta = '';
+    }
   }
 }
