@@ -1,27 +1,23 @@
-
 from flask_restful import Resource
-from flask_jwt_extended import jwt_required, get_jwt_identity
-from app.models.models import db, Parcheggio
+from flask_jwt_extended import jwt_required
 import json
+import os
 
 class GetProvince(Resource):
     @jwt_required()
     def get(self):
-        identity_raw = get_jwt_identity()
-
         try:
-            identity = json.loads(identity_raw) if isinstance(identity_raw, str) else identity_raw
-            id_gestore = identity.get("id")
-        except Exception:
-            return {"error": "Token non valido"}, 400
+            # Ottieni il percorso assoluto del file province.json
+            base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../app/assets/data'))
+            file_path = os.path.join(base_dir, 'province.json')
 
-        if not id_gestore:
-            return {"error": "Id gestore mancante nel token"}, 400
+            with open(file_path, 'r', encoding='utf-8') as f:
+                province = json.load(f)
 
-        province = Parcheggio.query.filter_by(id_gestore=id_gestore).all()
+        except Exception as e:
+            return {"error": f"Errore nella lettura del file province.json: {str(e)}"}, 500
 
-        result = [{
-            "provincia": p.prov
-        } for p in province]
+        # Formatta la risposta come array di oggetti con chiave "provincia"
+        result = [{"provincia": p} for p in province]
 
         return {"province": result}, 200
