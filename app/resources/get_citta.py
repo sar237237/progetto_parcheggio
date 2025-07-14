@@ -4,7 +4,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.models.models import db, Parcheggio
 import json
 
-class ListaParcheggiGestore(Resource):
+class GetCitta(Resource):
     @jwt_required()
     def get(self):
         identity_raw = get_jwt_identity()
@@ -18,10 +18,10 @@ class ListaParcheggiGestore(Resource):
         if not id_gestore:
             return {"error": "Id gestore mancante nel token"}, 400
 
-        province = Parcheggio.query.filter_by(id_gestore=id_gestore).all()
+        citta = Parcheggio.query.filter_by(id_gestore=id_gestore).all()
 
         result = [{
-            "provincia": p.prov
-        } for p in province]
+            "citta": p.citta
+        } for p in citta]
 
-        return {"province": result}, 200
+        return {"citta": citta}, 200
