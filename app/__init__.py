@@ -75,6 +75,13 @@ def create_app():
     from app.resources.new_parcheggio import ParcheggioRegistrazione
     api.add_resource(ParcheggioRegistrazione, '/api/newparcheggio')
     
+    from app.resources.get_provincia import ListaParcheggiGestore
+    api.add_resource(ListaParcheggiGestore, '/api/province')
+     
+    from app.resources.get_città import ListaParcheggiGestore
+    api.add_resource(ListaParcheggiGestore, '/api/citta/<string:codice_provincia>')
+     
+    
     from app.resources.lista_parcheggi import ListaParcheggiGestore
     api.add_resource(ListaParcheggiGestore, '/api/listaparcheggi')
 
