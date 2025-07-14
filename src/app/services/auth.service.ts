@@ -354,4 +354,12 @@ export class AuthService {
 
     return this.http.post<{ filename: string }>(url, formData, headers);
   }
+
+  createParcheggio(formData: FormData) {
+    const url = isDevMode() ? 'http://localhost:5001/api/parcheggio' : '/api/parcheggio';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    
+    return this.http.post(url, formData, headers);
+  }
 }

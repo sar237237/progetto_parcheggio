@@ -1,14 +1,15 @@
 import { Component, EventEmitter, Output, Renderer2, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { Router } from '@angular/router';
-import { Inject, PLATFORM_ID } from '@angular/core';
+import { Inject, PLATFORM_ID, isDevMode } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-personal-area-manager',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './creazione-parcheggio.html',
   styleUrls: ['./creazione-parcheggio.css']
 })
@@ -168,8 +169,51 @@ export class CreazioneParcheggio implements OnInit {
   }
 
   aggiungiParcheggio(): void {
-    console.log('Aggiungi Parcheggio cliccato');
-    this.salvaImmagine();
+    if (!this.selectedFile) {
+      alert("Seleziona un'immagine");
+      return;
+    }
+
+    const formData = new FormData();
+
+    // Leggi i valori degli input reali
+    const numStandard = (document.querySelector('.riga1 .parking-input') as HTMLInputElement).value;
+    const numCoperti = (document.querySelector('.riga2 .parking-input') as HTMLInputElement).value;
+
+    // Fasce orarie standard
+    const standardFasce = Array.from(document.querySelectorAll('.parking-column-standard .fascia-riga')).map((riga: any) => ({
+      attiva: riga.querySelector('input[type="checkbox"]').checked,
+      prezzo: riga.querySelector('input[type="number"]').value
+    }));
+
+    // Fasce orarie coperte
+    const copertiFasce = Array.from(document.querySelectorAll('.parking-column-parking .fascia-riga')).map((riga: any) => ({
+      attiva: riga.querySelector('input[type="checkbox"]').checked,
+      prezzo: riga.querySelector('input[type="number"]').value
+    }));
+
+    formData.append('num_standard', numStandard);
+    formData.append('num_coperti', numCoperti);
+    formData.append('fasce_standard', JSON.stringify(standardFasce));
+    formData.append('fasce_coperti', JSON.stringify(copertiFasce));
+
+    formData.append('ind', this.via);
+    formData.append('cap', this.cap);
+    formData.append('citta', this.citta);
+    formData.append('tip_auto', this.activeTab);
+    formData.append('foto', this.selectedFile);
+
+    this.authService.createParcheggio(formData).subscribe({
+      next: res => {
+        console.log('Parcheggio registrato', res);
+        alert("Parcheggio creato con successo");
+        this.router.navigate(['/manager/personal-area-manager']);
+      },
+      error: err => {
+        console.error('Errore registrazione parcheggio', err);
+        alert("Errore nella registrazione del parcheggio");
+      }
+    });
   }
 
   selectVehicleType(type: 'suv' | 'utilitaria') {
