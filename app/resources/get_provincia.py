@@ -8,7 +8,7 @@ class GetProvince(Resource):
     def get(self):
         try:
             # Ottieni il percorso assoluto del file province.json
-            base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../app/assets/data'))
+            base_dir = os.path.abspath(os.path.join(os.path.dirname(__file__), '../../src/assets/data'))
             file_path = os.path.join(base_dir, 'province.json')
 
             with open(file_path, 'r', encoding='utf-8') as f:
