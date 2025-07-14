@@ -14,7 +14,9 @@ class ListaUtilizzatoriGestore(Resource):
             "id": u.ID,
             "nome": u.nome,
             "cogn": u.cogn,
-            "email": u.email
+            "email": u.email,
+            "auto": u.tip_auto,
+            "targa": u.targa
         } for u in utilizzatori]
 
         return {"utilizzatori": result}, 200
