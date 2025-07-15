@@ -70,7 +70,10 @@ def create_app():
     #ricarica borsellino
     from app.resources.ricarica import RicaricaBorsellino
     api.add_resource(RicaricaBorsellino, '/api/ricarica/<int:id_utilizz>/ricarica')
-
+    
+    from app.resources.parcheggio_id import ParcheggioById
+    api.add_resource(ParcheggioById, '/api/getparcheggio/<int:id>')
+    
     #creazione parcheggio
     from app.resources.new_parcheggio import ParcheggioRegistrazione
     api.add_resource(ParcheggioRegistrazione, '/api/newparcheggio')
