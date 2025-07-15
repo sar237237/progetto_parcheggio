@@ -139,7 +139,7 @@ def create_app():
     api.add_resource(GestoreParcheggio, '/api/modificaparcheggio/<int:id>')
 
     #nuova prenotazione
-    from app.resources.new_prenotzione import NuovaPrenotazione
+    from app.resources.new_prenotazione import NuovaPrenotazione
     api.add_resource(NuovaPrenotazione, '/api/newprenotazione')
 
     #cancella prenotazione
