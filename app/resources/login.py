@@ -55,8 +55,7 @@ class Login(Resource):
                 "role": "utilizzatore",
                 "id": utilizzatore.ID,
                 "email": utilizzatore.email, 
-                "access_token" : access_token,
-                "image": gestore.img_path
+                "access_token" : access_token
             }, 200, {
                 'Access-Control-Allow-Origin': '*',
                 'Access-Control-Allow-Methods': 'PUT,GET, POST'
