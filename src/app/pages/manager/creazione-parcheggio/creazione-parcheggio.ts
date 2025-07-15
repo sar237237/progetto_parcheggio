@@ -196,30 +196,29 @@ export class CreazioneParcheggio implements OnInit {
 
     const formData = new FormData();
 
-    // Prendi il numero totale dei posti (esempio: somma standard + coperti)
     const numStandard = +(document.querySelector('.parking-column-standard .riga1 .parking-input') as HTMLInputElement).value || 0;
     const numCoperti = +(document.querySelector('.parking-column-parking .riga2 .parking-input') as HTMLInputElement).value || 0;
-    const numPostiTotali = numStandard + numCoperti;
 
-    // Per ora invia solo una tariffa fissa o la prima fascia attiva standard (modifica poi)
-    // Qui come esempio prendo il primo prezzo fascia attiva standard
-    let tariffa = '0';
     const fasceStandard = Array.from(document.querySelectorAll('.parking-column-standard .fascia-riga')).map((riga: any) => ({
       attiva: riga.querySelector('input[type="checkbox"]').checked,
       prezzo: riga.querySelector('input[type="number"]').value
     }));
-    const fasciaAttiva = fasceStandard.find(f => f.attiva && f.prezzo !== '');
-    if (fasciaAttiva) {
-      tariffa = fasciaAttiva.prezzo;
-    }
+    const tariffaStandard = fasceStandard.find(f => f.attiva && f.prezzo !== '')?.prezzo || '0';
 
-    formData.append('ind', this.via);
+    const fasceCoperte = Array.from(document.querySelectorAll('.parking-column-parking .fascia-riga')).map((riga: any) => ({
+      attiva: riga.querySelector('input[type="checkbox"]').checked,
+      prezzo: riga.querySelector('input[type="number"]').value
+    }));
+    const tariffaCoperto = fasceCoperte.find(f => f.attiva && f.prezzo !== '')?.prezzo || '0';
+
+    formData.append('ind', this.via + ' ' + this.civico); // via + civico
     formData.append('cap', this.cap);
     formData.append('citta', this.selectedCitta || this.citta);
-    formData.append('num_posti', numPostiTotali.toString());
-    // Qui decidi se par_coperto è true o false; per ora mando false per standard
-    formData.append('par_coperto', 'false');
-    formData.append('tariffa', tariffa);
+    formData.append('prov', this.selectedProvincia);
+    formData.append('par_standard', numStandard.toString());
+    formData.append('par_coperto', numCoperti.toString());  // deve essere un int, non boolean!
+    formData.append('tar_standard', tariffaStandard);
+    formData.append('tar_coperto', tariffaCoperto);
     formData.append('tip_auto', this.activeTab);
     formData.append('foto', this.selectedFile);
 

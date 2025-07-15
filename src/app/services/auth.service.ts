@@ -373,9 +373,12 @@ export class AuthService {
   }
 
   getParcheggiGestore() {
+    const token = this.getToken();
+    console.log('Token inviato per lista parcheggi:', token);
+  
     return this.http.get<any>('http://localhost:5001/api/listaparcheggi', {
       headers: {
-        Authorization: `Bearer ${this.getToken()}`
+        Authorization: `Bearer ${token}`
       }
     });
   }
