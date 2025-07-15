@@ -151,7 +151,7 @@ export class RegisterPageUser implements OnInit {
       cogn: this.cognome,
       email: this.email,
       passw: this.password,
-      //targa: this.targa, 
+      targa: this.targa, 
       tip_auto: this.selectedCarSize ?? '',
       //ch_gest: this.ch_gest,
       //ind: this.indirizzo,
