@@ -87,18 +87,56 @@
   <div class="area-grigia">
     <!-- Sezione di ricerca -->
     <div class="barra-ricerca">
-      <img src="assets/lente.svg" alt="Cerca" class="icona-lente" />
-      <span class="testo-cerca">Cerca parcheggio</span>
+      <input type="text" [(ngModel)]="filtroIndirizzo" (keyup.enter)="filtraParcheggi()" placeholder="Cerca parcheggio"
+        class="input-cerca" />
     </div>
-    <hr class="linea-orizzontale" />
 
-    <!-- Icona nuovo parcheggio -->
-    <div class="contenitore-nuovo-parcheggio">
-      <img src="assets/elenco-parcheggi.svg" alt="Nuovo Parcheggio" class="nuovo-parcheggio-icon" />
+    <!-- Parcheggi -->
+    <div class="lista-parcheggi" *ngIf="parcheggi.length > 0; else noParcheggi">
+      <div class="card-parcheggio" *ngFor="let p of parcheggiFiltrati" (click)="selezionaParcheggio(p)">
+        <div class="info-parcheggio">
+          <!-- Nome del parcheggio -->
+          <h3><strong>{{ nicknameGestore }}</strong></h3>
+
+          <!-- Indirizzo -->
+          <p>{{ p.ind }}, {{ p.citta }} ({{ p.cap }})</p>
+
+          <!-- Posti auto totali -->
+          <p><strong>POSTI AUTO TOTALI:</strong> {{ p.num_posti + p.par_coperto }}</p>
+        </div>
+      </div>
     </div>
+
+    <ng-template #noParcheggi>
+      <div class="contenitore-nuovo-parcheggio">
+        <img src="assets/elenco-parcheggi.svg" alt="Nessun parcheggio" class="nuovo-parcheggio-icon" />
+      </div>
+    </ng-template>
   </div> 
 
 
   <!-- Sezione destra -->
-  <div class="area-destra"></div> 
+  <div class="area-destra">
+    <ng-container *ngIf="parcheggioSelezionato; else lenteDefault">
+      <div class="modifica-parcheggio-box">
+        <img src="assets/modifica-parcheggio.svg" alt="Modifica Parcheggio" class="sfondo-modifica-parcheggio" />
+        
+        <div class="contenuto-modifica">
+          <div class="intestazione-modifica">
+            <h3 class="titolo-nickname">{{ nicknameGestore }}</h3>
+            <div class="icona-matita" (click)="vaiAModificaParcheggio(parcheggioSelezionato)">
+              <div class="cerchio-bianco">
+                <img src="assets/matita-viola.svg" alt="Modifica" />
+              </div>
+            </div>
+          </div>
+          <p class="indirizzo">{{ parcheggioSelezionato.ind }}, {{ parcheggioSelezionato.citta }} ({{ parcheggioSelezionato.cap }})</p>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #lenteDefault>
+      <img src="assets/lente-su-fogli.svg" alt="Ricerca" class="cerca-parcheggio-icon" />
+    </ng-template>
+  </div> 
 </div>

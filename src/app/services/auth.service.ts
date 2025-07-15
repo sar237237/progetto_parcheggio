@@ -153,12 +153,12 @@ export class AuthService {
     cogn: string;
     email: string;
     passw: string;
-    targa: string;
+    //targa: string;
     tip_auto: string;
     //ch_gest: string;
-    ind: string;
-    cap: string;
-    citta: string;
+    //ind: string;
+    //cap: string;
+    //citta: string;
   }) {
     const url = !isDevMode() ? 'http://localhost:5001/api/utilizzatori' : '/api/utilizzatori';
 
@@ -370,5 +370,13 @@ export class AuthService {
 
   getCitta(provincia: string): Observable<{citta: string[]}> {
     return this.http.get<{citta: string[]}>(`${this.baseUrl}/citta?provincia=${provincia}`);
+  }
+
+  getParcheggiGestore() {
+    return this.http.get<any>('http://localhost:5001/api/listaparcheggi', {
+      headers: {
+        Authorization: `Bearer ${this.getToken()}`
+      }
+    });
   }
 }

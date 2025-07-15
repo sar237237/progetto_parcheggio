@@ -4,11 +4,24 @@ import { Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
+import { FormsModule } from '@angular/forms';
+
+interface Parcheggio {
+  id: number;
+  ind: string;
+  cap: string;
+  citta: string;
+  num_posti: number;
+  par_coperto: number;
+  tariffa: string;
+  tip_auto: string;
+  foto: string;
+}
 
 @Component({
   selector: 'app-personal-area-manager',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './personal-area-manager.html',
   styleUrls: ['./personal-area-manager.css']
 })
@@ -41,6 +54,13 @@ export class PersonalAreaManager implements OnInit {
   isImpostazioniActive = false;  
   isParcheggiActive = false;
 
+  parcheggi: Parcheggio[] = [];
+
+  filtroIndirizzo: string = '';
+  parcheggiFiltrati: Parcheggio[] = [];
+
+  parcheggioSelezionato: Parcheggio | null = null;
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -51,6 +71,7 @@ export class PersonalAreaManager implements OnInit {
   ngOnInit() {
     this.isRegistered = true;
     this.loadManagerData();
+    this.loadParcheggiGestore();
   }
 
   loadManagerData() {
@@ -140,5 +161,39 @@ export class PersonalAreaManager implements OnInit {
 
   aggiungiParcheggio(): void {
     this.router.navigate(['/manager/creazione-parcheggio']);
+  }
+
+  loadParcheggiGestore() {
+    this.authService.getParcheggiGestore().subscribe({
+      next: (response) => {
+        this.parcheggi = response.parcheggi;
+        this.parcheggiFiltrati = [...this.parcheggi];
+      },
+      error: (err) => {
+        console.error('Errore nel recupero dei parcheggi:', err);
+      }
+    });
+  }
+
+  filtraParcheggi() {
+    const filtro = this.filtroIndirizzo.trim().toLowerCase();
+    if (!filtro) {
+      this.parcheggiFiltrati = [...this.parcheggi];
+      return;
+    }
+
+    this.parcheggiFiltrati = this.parcheggi.filter(p =>
+      p.ind.toLowerCase().includes(filtro) || 
+      p.citta.toLowerCase().includes(filtro) || 
+      p.cap.includes(filtro)
+    );
+  }
+
+  selezionaParcheggio(parcheggio: Parcheggio) {
+    this.parcheggioSelezionato = parcheggio;
+  }
+
+  vaiAModificaParcheggio(parcheggio: Parcheggio) {
+    this.router.navigate(['/manager/creazione-parcheggio'], { queryParams: { id: parcheggio.id } });
   }
 }

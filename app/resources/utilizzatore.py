@@ -10,12 +10,12 @@ class UtilizzatoreRegistrazione(Resource):
         parser.add_argument('cogn', type=str, required=True, help="La password è obbligatoria")
         parser.add_argument('email', type=str, required=True, help="Il nome è obbligatorio")
         parser.add_argument('passw', type=str, required=True, help="La password è obbligatoria")
-        parser.add_argument('targa', type=str, required=True, help="L'email è obbligatoria")
+        # parser.add_argument('targa', type=str, required=True, help="L'email è obbligatoria")
         parser.add_argument('tip_auto', type=str, required=True, help="La password è obbligatoria")
-        parser.add_argument('ch_gest', type=str, required=True, help="Il nome è obbligatorio")
-        parser.add_argument('ind', type=str, required=True, help="La password è obbligatoria")
-        parser.add_argument('cap', type=str, required=True, help="Il nome è obbligatorio")
-        parser.add_argument('citta', type=str, required=True, help="L'email è obbligatoria")
+        # parser.add_argument('ch_gest', type=str, required=True, help="Il nome è obbligatorio")
+        # parser.add_argument('ind', type=str, required=True, help="La password è obbligatoria")
+        # parser.add_argument('cap', type=str, required=True, help="Il nome è obbligatorio")
+        # parser.add_argument('citta', type=str, required=True, help="L'email è obbligatoria")
         args = parser.parse_args()
 
         # Verifica se l'email è già registrata
@@ -27,12 +27,12 @@ class UtilizzatoreRegistrazione(Resource):
             cogn = args['cogn'],
             email=args['email'],
             passw = args['passw'],
-            targa = args['targa'],
+            # targa = args['targa'],
             tip_auto = args['tip_auto'],
-            cch_gest = args.get('ch_gest', False),
-            ind = args['ind'],
-            cap = args['cap'],
-            citta = args['citta']
+            # ch_gest = args.get('ch_gest', False),
+            # ind = args['ind'],
+            # cap = args['cap'],
+            # citta = args['citta']
         )
 
         db.session.add(nuovo_utilizzatore)
