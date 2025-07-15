@@ -24,9 +24,9 @@ class ListaParcheggiGestore(Resource):
             "ind": p.ind,
             "cap": p.cap,
             "citta": p.citta,
-            "num_posti": p.num_posti,
             "par_coperto": p.par_coperto,
-            "tariffa": str(p.tariffa),
+            "par_standard": p.par_standard,
+            "tariffa standard": str(p.tar_standard),
             "tip_auto": p.tip_auto,
             "foto": p.foto
         } for p in parcheggi]
