@@ -77,17 +77,18 @@ class Borsellino(db.Model):
 
 class Parcheggio(db.Model):
     __tablename__ = 'Parcheggio'
-    ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
-    ind = db.Column(db.String(60))
-    cap = db.Column(db.String(5))
-    citta = db.Column(db.String(50))
-    num_posti = db.Column(db.Integer)
-    par_coperto = db.Column(db.Boolean)
-    foto = db.Column(db.Text)
-    tariffa = db.Column(NUMERIC)
-    id_gestore = db.Column(db.Integer, db.ForeignKey('Gestore.ID'), nullable=False)
+    ID = db.Column(db.Integer, primary_key=True)
+    ind = db.Column(db.String(100), nullable=False)
+    cap = db.Column(db.String(10), nullable=False)
+    citta = db.Column(db.String(50), nullable=False)
+    prov = db.Column(db.String(2), nullable=False)  # Provincia, es. "RM"
+    par_standard = db.Column(db.Integer, nullable=False)
+    par_coperto = db.Column(db.Integer, nullable=False)
+    tar_standard = db.Column(db.Numeric(10, 2), nullable=False)
+    tar_coperto = db.Column(db.Numeric(10, 2), nullable=False)
     tip_auto = db.Column(db.String(20), nullable=False)
-
+    foto = db.Column(db.String(200))  # opzionale
+    id_gestore = db.Column(db.Integer, db.ForeignKey('Gestore.ID'), nullable=False)
     # Relazione con Gestore
     #gestore = db.relationship('Gestore', back_populates='parcheggi')
 
