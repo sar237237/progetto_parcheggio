@@ -1,9 +1,16 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background-color: #171717; 
+  overflow-x: hidden; 
+}
+
 .area-gestore-container {
   position: relative;
   width: 100vw;
   height: 100vh;
   font-family: Arial, sans-serif;
-  overflow: hidden;
 }
 
 /* 1. Colonna sinistra */
@@ -73,12 +80,31 @@
 /* 3. Area grigia accanto alla colonna sinistra e sotto l’header */
 .area-grigia {
   position: absolute;
-  top: 90px;
+  top: 30px;
   left: 280px;
   width: 370px; 
   height: 912px;
   background-color: #2E2E2E; 
-  transition: background-color 0.3s ease;
+  overflow-y: auto;    
+  scrollbar-width: thin;  
+  scrollbar-color: #cc6ce6 transparent;
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+.area-grigia::-webkit-scrollbar {
+  width: 8px;
+}
+
+.area-grigia::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.area-grigia::-webkit-scrollbar-thumb {
+  background-color: #cc6ce6;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
 }
 
 .barra-ricerca {
@@ -128,10 +154,10 @@
 
 /* 4. Area destra */
 .area-destra {
-  position: absolute;
-  top: 90px;
+  position: relative;
+  top: 30px;
   left: 650px;
-  width: 937px;
+  width: 620px;
   height: 912px;
   background: #242424;
   opacity: 1;
@@ -499,4 +525,89 @@
   margin: 60px 140px;
   display: block;
   opacity: 0.85;    
+}
+
+.testo-in-alto {
+  position: absolute;
+  top: 80px !important;
+  left: 20px !important;
+  z-index: 10;
+  color: white;
+}
+
+.testo-in-alto .titolo-nickname {
+  font-size: 22px;
+  font-weight: bold;
+  color: white;
+  margin: 0;
+}
+
+.testo-in-alto .indirizzo {
+  font-size: 16px;
+  color: white;
+  margin: 4px 0 0 0;
+}
+
+.modifica-parcheggio-box {
+  position: relative;
+  width: 200%;
+  height: 100%;
+  padding: 0;
+}
+
+.testo-in-alto {
+  position: absolute;
+  top: 30px;
+  left: 40px;
+  z-index: 10;
+  color: white;
+}
+
+.testo-in-alto .titolo-nickname {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.testo-in-alto .indirizzo {
+  font-size: 16px;
+  margin-top: 4px;
+}
+
+.sfondo-modifica-parcheggio {
+  width: 50%;
+  height: 50%;
+  display: block;
+  position: absolute;
+  top: -90px;
+  left: 0;
+  z-index: 1;
+}
+
+.icona-matita-wrapper {
+  position: absolute;
+  right: 640px;
+  top: 155px;
+  z-index: 100;
+}
+
+.cerchio-bianco {
+  width: 50px;
+  height: 50px;
+  background-color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+  transition: transform 0.2s ease;
+}
+
+.cerchio-bianco:hover {
+  transform: scale(1.05);
+}
+
+.matita-icon {
+  width: 24px;
+  height: 24px;
 }

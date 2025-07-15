@@ -382,4 +382,20 @@ export class AuthService {
       }
     });
   }
+
+  getParcheggioById(id: number) {
+    const token = this.getToken();
+    return this.http.get<any>(`http://localhost:5001/api/parcheggio/${id}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+  }
+
+  updateParcheggio(id: number, formData: FormData) {
+    const token = this.getToken();
+    return this.http.put(
+      `http://localhost:5001/api/parcheggio/${id}`,
+      formData,
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+  }
 }

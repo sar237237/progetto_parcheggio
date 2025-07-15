@@ -193,7 +193,9 @@ export class PersonalAreaManager implements OnInit {
     this.parcheggioSelezionato = parcheggio;
   }
 
-  vaiAModificaParcheggio(parcheggio: Parcheggio) {
-    this.router.navigate(['/manager/creazione-parcheggio'], { queryParams: { id: parcheggio.id } });
+  vaiAModificaParcheggio(parcheggio: any) {
+    this.router.navigate(['/manager/creazione-parcheggio'], {
+      state: { parcheggio }
+    });
   }
 }

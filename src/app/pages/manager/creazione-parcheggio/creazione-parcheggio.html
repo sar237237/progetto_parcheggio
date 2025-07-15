@@ -77,7 +77,7 @@
       <h1>Crea nuovo parcheggio</h1>
 
       <!-- Salva -->
-      <button class="save-button" (click)="aggiungiParcheggio()">
+      <button class="save-button" (click)="salvaParcheggio()">
         Salva
         <img src="assets/salva-viola.svg" alt="Salva Icona" class="save-icon" />
       </button>
@@ -160,7 +160,7 @@
       <div class="parking-column-standard">
         <div class="riga1">
           <label>N° Parcheggi standard</label>
-          <input class="parking-input" type="number" />
+          <input class="parking-input" type="number" [(ngModel)]="numPostiStandard" />
         </div>
 
         <p>Definisci fasce orarie e tariffe standard</p>
@@ -175,7 +175,7 @@
       <div class="parking-column-parking">
         <div class="riga2">
           <label>N° Parcheggi coperti</label>
-          <input class="parking-input" type="number" />
+          <input class="parking-input" type="number" [(ngModel)]="numPostiCoperti" />
         </div>
 
         <p>Definisci fasce orarie e tariffe coperti</p>

@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output, Renderer2, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Inject, PLATFORM_ID, isDevMode } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CommonModule } from '@angular/common';
@@ -13,7 +13,7 @@ interface ComuneData {
 }
 
 @Component({
-  selector: 'app-personal-area-manager',
+  selector: 'app-creazione-parcheggio',
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './creazione-parcheggio.html',
@@ -61,8 +61,11 @@ export class CreazioneParcheggio implements OnInit {
 
   civico: string = '';
 
+  isEditMode = false;        
+  parcheggioId!: number;
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
-    private authService: AuthService, private http: HttpClient) {
+    private authService: AuthService, private http: HttpClient, private route: ActivatedRoute) {
       if (isPlatformBrowser(this.platformId)) {
         // this.currentTheme = document.body.classList.contains('dark-theme') ? 'night' : 'day';
         }
@@ -73,6 +76,30 @@ export class CreazioneParcheggio implements OnInit {
     this.loadManagerData();
     this.loadProvince();
     this.loadComuni(); 
+
+    const state = history.state?.parcheggio;
+    if (state) {
+      this.isEditMode = true;
+      this.parcheggioId = state.id; 
+      this.via = state.ind.split(' ')[0] || '';
+      this.civico = state.ind.split(' ')[1] || '';
+      this.cap = state.cap;
+      this.selectedCitta = state.citta;
+      this.selectedProvincia = state.prov;
+      this.numPostiStandard = state.par_standard;
+      this.numPostiCoperti = state.par_coperto;
+      this.activeTab = state.tip_auto;
+      this.profileImageUrl = state.foto; 
+    }
+
+    this.route.queryParams.subscribe(params => {
+      const id = +params['id'];  
+      if (id) {
+        this.parcheggioId = id;
+        this.isEditMode = true;
+        this.caricaDatiParcheggio(id);
+      }
+    });
   }
 
   loadManagerData() {
@@ -266,5 +293,82 @@ export class CreazioneParcheggio implements OnInit {
     const trovata = this.comuniPerProvincia.find(c => c.provincia === provincia);
     this.cittaList = trovata ? trovata.comuni : [];
     this.selectedCitta = '';
+  }
+
+  caricaDatiParcheggio(id: number) {
+    this.authService.getParcheggioById(id).subscribe({
+      next: (parcheggio) => {
+        // Precarica i dati nel form
+        this.via = parcheggio.ind.split(' ')[0] || '';
+        this.civico = parcheggio.ind.split(' ')[1] || '';
+        this.cap = parcheggio.cap;
+        this.selectedCitta = parcheggio.citta;
+        this.selectedProvincia = parcheggio.prov;
+        this.numPostiStandard = parcheggio.par_standard;
+        this.numPostiCoperti = parcheggio.par_coperto;
+        this.activeTab = parcheggio.tip_auto;
+        
+        if (parcheggio.foto) {
+          if (parcheggio.foto.startsWith('http') || parcheggio.foto.startsWith('data:')) {
+            this.profileImageUrl = parcheggio.foto;
+          } else {
+            this.profileImageUrl = `http://localhost:5001/api/uploads/${parcheggio.foto}`;
+          }
+        } else {
+          this.profileImageUrl = null;
+        }
+      },
+      error: (err) => {
+        console.error('Errore nel caricamento dati del parcheggio', err);
+      }
+    });
+  }
+
+  salvaParcheggio() {
+    this.isEditMode ? this.modificaParcheggio()
+                    : this.aggiungiParcheggio();
+  }
+
+  modificaParcheggio() {
+    const formData = new FormData();
+
+    formData.append('ind',  this.via + ' ' + this.civico);
+    formData.append('cap',  this.cap);
+    formData.append('citta', this.selectedCitta || this.citta);
+    formData.append('prov',  this.selectedProvincia);
+    formData.append('par_standard',  this.numPostiStandard.toString());
+    formData.append('par_coperto',   this.numPostiCoperti.toString());
+    formData.append('tar_standard',  this.getTariffaStandard());
+    formData.append('tar_coperto',   this.getTariffaCoperto());
+    formData.append('tip_auto',      this.activeTab);
+
+    if (this.selectedFile) {
+      formData.append('foto', this.selectedFile);
+    }
+
+    this.authService.updateParcheggio(this.parcheggioId, formData)
+      .subscribe({
+        next: () => {
+          alert('Parcheggio aggiornato con successo');
+          this.router.navigate(['/manager/personal-area-manager']);
+        },
+        error: err => console.error('Errore update parcheggio', err)
+      });
+  }
+
+  getTariffaStandard(): string {
+    const fasceStandard = Array.from(document.querySelectorAll('.parking-column-standard .fascia-riga')).map((riga: any) => ({
+      attiva: riga.querySelector('input[type="checkbox"]').checked,
+      prezzo: riga.querySelector('input[type="number"]').value
+    }));
+    return fasceStandard.find(f => f.attiva && f.prezzo !== '')?.prezzo || '0';
+  }
+
+  getTariffaCoperto(): string {
+    const fasceCoperte = Array.from(document.querySelectorAll('.parking-column-parking .fascia-riga')).map((riga: any) => ({
+      attiva: riga.querySelector('input[type="checkbox"]').checked,
+      prezzo: riga.querySelector('input[type="number"]').value
+    }));
+    return fasceCoperte.find(f => f.attiva && f.prezzo !== '')?.prezzo || '0';
   }
 }

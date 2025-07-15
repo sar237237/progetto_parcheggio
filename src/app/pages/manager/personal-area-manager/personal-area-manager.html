@@ -119,18 +119,21 @@
   <div class="area-destra">
     <ng-container *ngIf="parcheggioSelezionato; else lenteDefault">
       <div class="modifica-parcheggio-box">
-        <img src="assets/modifica-parcheggio.svg" alt="Modifica Parcheggio" class="sfondo-modifica-parcheggio" />
-        
-        <div class="contenuto-modifica">
-          <div class="intestazione-modifica">
-            <h3 class="titolo-nickname">{{ nicknameGestore }}</h3>
-            <div class="icona-matita" (click)="vaiAModificaParcheggio(parcheggioSelezionato)">
-              <div class="cerchio-bianco">
-                <img src="assets/matita-viola.svg" alt="Modifica" />
-              </div>
-            </div>
-          </div>
+  
+        <!-- Nome e indirizzo -->
+        <div class="testo-in-alto">
+          <h3 class="titolo-nickname">{{ nicknameGestore }}</h3>
           <p class="indirizzo">{{ parcheggioSelezionato.ind }}, {{ parcheggioSelezionato.citta }} ({{ parcheggioSelezionato.cap }})</p>
+        </div>
+
+        <!-- Immagine sfondo -->
+        <img src="assets/modifica-parcheggio.svg" alt="Modifica Parcheggio" class="sfondo-modifica-parcheggio" />
+
+        <!-- Matita/modifica -->
+        <div class="icona-matita-wrapper" (click)="vaiAModificaParcheggio(parcheggioSelezionato)">
+          <div class="cerchio-bianco">
+            <img src="assets/matita-viola.svg" alt="Modifica" class="matita-icon" />
+          </div>
         </div>
       </div>
     </ng-container>
