@@ -18,6 +18,10 @@ export class RegisterPageUser implements OnInit {
   email = '';
   password = '';
   confirmPassword = '';
+  targa = '';
+  ch_gest = '';
+  indirizzo = '';
+  cap = '';
 
   // Variabili per gestire la visualizzazione delle password
   showPassword = false;
@@ -136,10 +140,10 @@ export class RegisterPageUser implements OnInit {
       return;
     }
 
-    if (!this.selectedManagerEmail) {
+    /*if (!this.selectedManagerEmail) {
       alert('Seleziona un gestore.');
       return;
-    }
+    }*/
 
     // Prepara i dati da inviare al backend
     const userData = {
@@ -147,12 +151,12 @@ export class RegisterPageUser implements OnInit {
       cogn: this.cognome,
       email: this.email,
       passw: this.password,
-      targa: 'AA000AA', // eventualmente rendilo dinamico
-      tip_auto: this.selectedCarSize || 'utilitaria',
-      ch_gest: 'prova', // <-- ✅ questa è la parte fondamentale
-      ind: 'via fittizia 123',
-      cap: '00000',
-      citta: this.selectedCity || 'Roma'
+      //targa: this.targa, 
+      tip_auto: this.selectedCarSize ?? '',
+      //ch_gest: this.ch_gest,
+      //ind: this.indirizzo,
+      //cap: this.cap
+      //citta: this.selectedCity ?? ''
     };
 
     // Chiama il servizio per la registrazione

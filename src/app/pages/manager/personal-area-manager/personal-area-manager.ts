@@ -59,6 +59,8 @@ export class PersonalAreaManager implements OnInit {
   filtroIndirizzo: string = '';
   parcheggiFiltrati: Parcheggio[] = [];
 
+  parcheggioSelezionato: Parcheggio | null = null;
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -185,5 +187,13 @@ export class PersonalAreaManager implements OnInit {
       p.citta.toLowerCase().includes(filtro) || 
       p.cap.includes(filtro)
     );
+  }
+
+  selezionaParcheggio(parcheggio: Parcheggio) {
+    this.parcheggioSelezionato = parcheggio;
+  }
+
+  vaiAModificaParcheggio(parcheggio: Parcheggio) {
+    this.router.navigate(['/manager/creazione-parcheggio'], { queryParams: { id: parcheggio.id } });
   }
 }

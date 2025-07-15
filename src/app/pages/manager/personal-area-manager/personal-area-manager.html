@@ -93,7 +93,7 @@
 
     <!-- Parcheggi -->
     <div class="lista-parcheggi" *ngIf="parcheggi.length > 0; else noParcheggi">
-      <div class="card-parcheggio" *ngFor="let p of parcheggiFiltrati">
+      <div class="card-parcheggio" *ngFor="let p of parcheggiFiltrati" (click)="selezionaParcheggio(p)">
         <div class="info-parcheggio">
           <!-- Nome del parcheggio -->
           <h3><strong>{{ nicknameGestore }}</strong></h3>
@@ -110,7 +110,6 @@
     <ng-template #noParcheggi>
       <div class="contenitore-nuovo-parcheggio">
         <img src="assets/elenco-parcheggi.svg" alt="Nessun parcheggio" class="nuovo-parcheggio-icon" />
-        <p>Nessun parcheggio presente.</p>
       </div>
     </ng-template>
   </div> 
@@ -118,6 +117,26 @@
 
   <!-- Sezione destra -->
   <div class="area-destra">
-    <img src="assets/lente-su-fogli.svg" alt="Ricerca" class="cerca-parcheggio-icon" />
+    <ng-container *ngIf="parcheggioSelezionato; else lenteDefault">
+      <div class="modifica-parcheggio-box">
+        <img src="assets/modifica-parcheggio.svg" alt="Modifica Parcheggio" class="sfondo-modifica-parcheggio" />
+        
+        <div class="contenuto-modifica">
+          <div class="intestazione-modifica">
+            <h3 class="titolo-nickname">{{ nicknameGestore }}</h3>
+            <div class="icona-matita" (click)="vaiAModificaParcheggio(parcheggioSelezionato)">
+              <div class="cerchio-bianco">
+                <img src="assets/matita-viola.svg" alt="Modifica" />
+              </div>
+            </div>
+          </div>
+          <p class="indirizzo">{{ parcheggioSelezionato.ind }}, {{ parcheggioSelezionato.citta }} ({{ parcheggioSelezionato.cap }})</p>
+        </div>
+      </div>
+    </ng-container>
+
+    <ng-template #lenteDefault>
+      <img src="assets/lente-su-fogli.svg" alt="Ricerca" class="cerca-parcheggio-icon" />
+    </ng-template>
   </div> 
 </div>
