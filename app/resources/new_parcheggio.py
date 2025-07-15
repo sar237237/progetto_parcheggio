@@ -47,7 +47,6 @@ class ParcheggioRegistrazione(Resource):
 
         
 
-        
         # Gestione immagine (form-data con campo "foto")
         foto_file = request.files.get('foto')
         foto_path = ''
