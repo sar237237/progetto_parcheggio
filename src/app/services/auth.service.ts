@@ -153,7 +153,7 @@ export class AuthService {
     cogn: string;
     email: string;
     passw: string;
-    //targa: string;
+    targa: string;
     tip_auto: string;
     //ch_gest: string;
     //ind: string;
