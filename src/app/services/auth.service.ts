@@ -371,4 +371,12 @@ export class AuthService {
   getCitta(provincia: string): Observable<{citta: string[]}> {
     return this.http.get<{citta: string[]}>(`${this.baseUrl}/citta?provincia=${provincia}`);
   }
+
+  getParcheggiGestore() {
+    return this.http.get<any>('http://localhost:5001/api/listaparcheggi', {
+      headers: {
+        Authorization: `Bearer ${this.getToken()}`
+      }
+    });
+  }
 }
