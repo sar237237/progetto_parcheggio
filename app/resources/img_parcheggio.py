@@ -5,7 +5,7 @@ from flask import send_from_directory, request
 from flask_jwt_extended import jwt_required
 from app.models.models import Parcheggio
 
-UPLOAD_FOLDER = os.path.join(os.getcwd(), 'static\uploads')
+UPLOAD_FOLDER = os.path.join(os.getcwd(), 'static', 'uploads')
 
 class GetParcheggioImage(Resource):
     @jwt_required()
