@@ -61,6 +61,8 @@ export class PersonalAreaManager implements OnInit {
 
   parcheggioSelezionato: Parcheggio | null = null;
 
+  isPrenotazioniActive = true;
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -156,7 +158,7 @@ export class PersonalAreaManager implements OnInit {
   goToParcheggi() {
     this.isImpostazioniActive = false;
     this.isParcheggiActive = true;
-    this.router.navigate(['/manager/personal-area-manager']); 
+    this.router.navigate(['/manager/personal-area-user']); 
   }
 
   aggiungiParcheggio(): void {

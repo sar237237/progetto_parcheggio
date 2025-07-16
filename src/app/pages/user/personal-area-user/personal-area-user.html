@@ -1,6 +1,98 @@
-<div class="personal-area-container">
-  <h2 class="access-title active">Sei loggato a ParKing</h2>
-  <p *ngIf="userEmail">Benvenuto, {{ userEmail }}</p>
-  <p *ngIf="!userEmail">Accesso non valido</p>
-  <button class="login-button" (click)="logout()">LOGOUT</button>
+<div class="area-gestore-container">
+
+  <!-- Colonna sinistra -->
+  <div class="colonna-sinistra">
+    <div class="logo-header">
+      <!-- Logo in alto a sinistra -->
+      <img src="assets/logo-personal-area.jpg" alt="Logo Personal Area" class="logo-alto-sinistra" /> 
+      
+      <!-- Titolo -->
+      <div class="header-text"> 
+        <h2 class="logo-title">ParKing</h2>    
+      
+        <!-- Link le mie prenotazioni -->
+        <div class="prenotazioni-link" (click)="goToPrenotazioni()" [class.active]="isPrenotazioniActive">
+          <img src="assets/p-prenotazione.svg" alt="Prenotazione" class="prenotazioni-icon" />
+          <span>Le mie prenotazioni</span>
+        </div>
+
+        <!-- Link Impostazioni -->
+        <div class="impostazioni-link" (click)="goToImpostazioni()" [class.active]="isImpostazioniActive">
+          <img src="assets/impostazioni.svg" alt="Impostazioni" class="settings-icon" />
+          <span>Impostazioni</span>
+        </div>
+
+      <!-- Immagine -->
+      <img src="assets/immagine-gestore.svg" alt="Immagine Gestore" class="immagine-gestore" /> 
+    
+        </div>
+    </div>
+
+    <!-- Fondo in basso -->
+    <img src="assets/fondo-sinistro-gestore.svg" alt="Fondo Gestore" class="svg-basso-sinistra" /> 
+
+    <!-- Blocco con dati gestore -->
+    <div class="gestore-info">
+      <div class="gestore-nome-cognome">
+        {{ nomeUtilizzatore | uppercase }} {{ cognomeUtilizzatore | uppercase }}
+      </div>
+      <div class="gestore-nickname">
+        {{ nicknameUtilizzatore }}
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div *ngIf="isRegistered" class="logout-container" (click)="logout()">
+      <img src="assets/logout.svg" alt="Logout" class="logout-icon" />
+    </div> 
+
+    
+
+    <!-- <div class="personal-links"> -->
+      <!-- Gruppo per giorno/notte -->
+      <!-- <div class="glass-radio-group theme-toggle">
+          <input type="radio" name="theme" id="glass-day" [checked]="currentTheme === 'day'" 
+              (change)="setTheme('day')"/>
+          <label for="glass-day">
+            <img src="assets/sole.svg" alt="Giorno" class="theme-icon"/>
+          </label>
+
+          <input type="radio" name="theme" id="glass-night" [checked]="currentTheme === 'night'" 
+              (change)="setTheme('night')"/>
+          <label for="glass-night">
+            <img src="assets/luna.svg" alt="Notte" class="theme-icon"/>
+          </label> -->
+
+          <!-- Slider visivo per evidenziare il tema selezionato -->
+          <!-- <div class="glass-glider"></div>
+      </div>
+    </div> -->
+  </div>
+
+
+  <!-- Header alto -->
+  <div class="header-alto"> 
+    <h2 class="header-titolo">Le mie prenotazioni</h2>   
+
+     <!-- Box Nuova Prenotazione -->
+    <div class="nuovo-parcheggio-box" (click)="aggiungiParcheggio()">
+      <img src="assets/nuovo-parcheggio.svg" alt="Nuovo Parcheggio" class="nuovo-parcheggio-icon-header" />
+      <span>NUOVA PRENOTAZIONE</span>
+    </div>
+  </div>
+
+
+  <!-- Sezione intermedia -->
+  <div class="area-grigia">
+    <ng-template #noParcheggi>
+      <div class="contenitore-nuovo-parcheggio">
+        <img src="assets/elenco-parcheggi.svg" alt="Nessun parcheggio" class="nuovo-parcheggio-icon" />
+      </div>
+    </ng-template>
+  </div> 
+
+
+  <!-- Sezione destra -->
+  <div class="area-destra">
+  </div> 
 </div>
