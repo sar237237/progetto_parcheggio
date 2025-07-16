@@ -3,7 +3,7 @@ from flask_jwt_extended import jwt_required, get_jwt_identity
 from app.models.models import Utilizzatore
 import json
 
-class GetNik(Resource):
+class GetNikUtente(Resource):
     @jwt_required()
     def get(self):
         # Ottieni l'ID dell'utente dal token JWT

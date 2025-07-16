@@ -94,8 +94,8 @@ def create_app():
     from app.resources.getnome_ut import GetNameUtilizzatore
     api.add_resource(GetNameUtilizzatore, '/api/getnomeut')
 
-    from app.resources.getnick_ut import GetNik
-    api.add_resource(GetNik, '/api/getnickut')
+    from app.resources.getnick_ut import GetNikUtente
+    api.add_resource(GetNikUtente, '/api/getnickut')
 
     from app.resources.getcogn_ut import GetCognomeUtilizzatore
     api.add_resource(GetCognomeUtilizzatore, '/api/getcognut')
