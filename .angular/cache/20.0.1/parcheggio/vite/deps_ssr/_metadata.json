@@ -1,103 +1,106 @@
 {
-  "hash": "d876d8c0",
-  "configHash": "08c9f4c9",
+  "hash": "ccd35b25",
+  "configHash": "5f640d9d",
   "lockfileHash": "259002b2",
-  "browserHash": "376bfcd5",
+  "browserHash": "1cab1d5c",
   "optimized": {
     "@angular/cdk/bidi": {
       "src": "../../../../../../node_modules/@angular/cdk/fesm2022/bidi.mjs",
       "file": "@angular_cdk_bidi.js",
-      "fileHash": "e16541c4",
+      "fileHash": "dca564a7",
       "needsInterop": false
     },
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "43900e0f",
+      "fileHash": "cb0f6178",
       "needsInterop": false
     },
     "@angular/common/http": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/http.mjs",
       "file": "@angular_common_http.js",
-      "fileHash": "21c862c7",
+      "fileHash": "a9ca4802",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "20351c8a",
+      "fileHash": "b2dc5045",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "76c7016e",
+      "fileHash": "6153eb0b",
       "needsInterop": false
     },
     "@angular/material/button-toggle": {
       "src": "../../../../../../node_modules/@angular/material/fesm2022/button-toggle.mjs",
       "file": "@angular_material_button-toggle.js",
-      "fileHash": "198d3ded",
+      "fileHash": "6c16ed76",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "a59a3fae",
+      "fileHash": "467b2086",
       "needsInterop": false
     },
     "@angular/platform-server/init": {
       "src": "../../../../../../node_modules/@angular/platform-server/fesm2022/init.mjs",
       "file": "@angular_platform-server_init.js",
-      "fileHash": "b4c87b77",
+      "fileHash": "87d61801",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "55617946",
+      "fileHash": "b5431704",
       "needsInterop": false
     },
     "@angular/ssr": {
       "src": "../../../../../../node_modules/@angular/ssr/fesm2022/ssr.mjs",
       "file": "@angular_ssr.js",
-      "fileHash": "40bde865",
+      "fileHash": "42c458e8",
       "needsInterop": false
     },
     "@angular/ssr/node": {
       "src": "../../../../../../node_modules/@angular/ssr/fesm2022/node.mjs",
       "file": "@angular_ssr_node.js",
-      "fileHash": "1d91a395",
+      "fileHash": "6dcf8b7a",
       "needsInterop": false
     },
     "express": {
       "src": "../../../../../../node_modules/express/index.js",
       "file": "express.js",
-      "fileHash": "3e294b85",
+      "fileHash": "8cd92467",
       "needsInterop": true
     },
     "rxjs": {
       "src": "../../../../../../node_modules/rxjs/dist/cjs/index.js",
       "file": "rxjs.js",
-      "fileHash": "b2af5d86",
+      "fileHash": "c48527cc",
       "needsInterop": true
     },
     "zone.js/node": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone-node.js",
       "file": "zone__js_node.js",
-      "fileHash": "2dbd4e38",
+      "fileHash": "001a18d2",
       "needsInterop": true
     }
   },
   "chunks": {
-    "chunk-EAPPOIX4": {
-      "file": "chunk-EAPPOIX4.js"
+    "chunk-NWI22KV6": {
+      "file": "chunk-NWI22KV6.js"
     },
     "xhr2-E5RTESSH": {
       "file": "xhr2-E5RTESSH.js"
     },
     "chunk-XCOHKP3S": {
       "file": "chunk-XCOHKP3S.js"
+    },
+    "chunk-EAPPOIX4": {
+      "file": "chunk-EAPPOIX4.js"
     },
     "chunk-YHYWFUYD": {
       "file": "chunk-YHYWFUYD.js"
@@ -107,9 +110,6 @@
     },
     "chunk-F5VXBTJR": {
       "file": "chunk-F5VXBTJR.js"
-    },
-    "chunk-NWI22KV6": {
-      "file": "chunk-NWI22KV6.js"
     },
     "chunk-KMAHWO34": {
       "file": "chunk-KMAHWO34.js"
