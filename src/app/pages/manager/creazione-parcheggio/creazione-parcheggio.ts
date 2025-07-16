@@ -89,7 +89,7 @@ export class CreazioneParcheggio implements OnInit {
       this.numPostiStandard = state.par_standard;
       this.numPostiCoperti = state.par_coperto;
       this.activeTab = state.tip_auto;
-      this.profileImageUrl = state.foto; 
+      this.caricaImmagineProtetta(state.id);
     }
 
     this.route.queryParams.subscribe(params => {
@@ -298,7 +298,6 @@ export class CreazioneParcheggio implements OnInit {
   caricaDatiParcheggio(id: number) {
     this.authService.getParcheggioById(id).subscribe({
       next: (parcheggio) => {
-        // Precarica i dati nel form
         this.via = parcheggio.ind.split(' ')[0] || '';
         this.civico = parcheggio.ind.split(' ')[1] || '';
         this.cap = parcheggio.cap;
@@ -312,7 +311,7 @@ export class CreazioneParcheggio implements OnInit {
           if (parcheggio.foto.startsWith('http') || parcheggio.foto.startsWith('data:')) {
             this.profileImageUrl = parcheggio.foto;
           } else {
-            this.profileImageUrl = `http://localhost:5001/api/uploads/${parcheggio.foto}`;
+            this.caricaImmagineProtetta(parcheggio.id);
           }
         } else {
           this.profileImageUrl = null;
@@ -370,5 +369,27 @@ export class CreazioneParcheggio implements OnInit {
       prezzo: riga.querySelector('input[type="number"]').value
     }));
     return fasceCoperte.find(f => f.attiva && f.prezzo !== '')?.prezzo || '0';
+  }
+
+  caricaImmagineProtetta(id: number) {
+    const token = localStorage.getItem('access_token');
+    const url = `http://localhost:5001/api/${id}/foto`;
+
+    const headers = {
+      Authorization: `Bearer ${token}`
+    };
+
+    this.http.get(url, { headers, responseType: 'blob' }).subscribe({
+      next: blob => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          this.profileImageUrl = reader.result as string;
+        };
+        reader.readAsDataURL(blob);
+      },
+      error: err => {
+        console.error('Errore nel caricamento immagine protetta', err);
+      }
+    });
   }
 }
