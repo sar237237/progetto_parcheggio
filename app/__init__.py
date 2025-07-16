@@ -89,7 +89,16 @@ def create_app():
     api.add_resource(ListaParcheggiGestore, '/api/listaparcheggi')
 
     from app.resources.img_parcheggio import GetParcheggioImage
-    api.add_resource(GetParcheggioImage, '/api/imgparcheggio')
+    api.add_resource(GetParcheggioImage, '/api/<int:parcheggio_id>/foto')
+
+    from app.resources.getnome_ut import GetNameUtilizzatore
+    api.add_resource(GetNameUtilizzatore, '/api/getnomeut')
+
+    from app.resources.getnick_ut import GetNik
+    api.add_resource(GetNik, '/api/getnickut')
+
+    from app.resources.getcogn_ut import GetCognomeUtilizzatore
+    api.add_resource(GetCognomeUtilizzatore, '/api/getcognut')
 
     #cambio password gestore
     from app.resources.password_update_gestore import ChangePassword
