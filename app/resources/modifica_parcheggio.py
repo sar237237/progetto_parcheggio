@@ -12,24 +12,29 @@ class GestoreParcheggio(Resource):
         parser.add_argument("ind", type=str, required=True)
         parser.add_argument("cap", type=str, required=True)
         parser.add_argument("citta", type=str, required=True)
-        parser.add_argument("num_posti", type=int, required=True)
-        parser.add_argument("par_coperto", type=bool, required=True)
-        parser.add_argument("foto", type=str, required=True)
-        parser.add_argument("tariffa", type=float, required=True)
-        parser.add_argument("id_gestore", type=int, required=True)
+        parser.add_argument("prov", type=str, required=True)
+        parser.add_argument("par_standard", type=int, required=True)
+        parser.add_argument("par_coperto", type=int, required=True)
+        parser.add_argument("tar_standard", type=float, required=True)
+        parser.add_argument("tar_coperto", type=float, required=True)
+        parser.add_argument("foto", type=str, required=False)
         parser.add_argument("tip_auto", type=str, choices=["suv", "utilitaria"], required=True)
+        parser.add_argument("id_gestore", type=int, required=True)
+
         args = parser.parse_args()
 
         try:
             parcheggio.ind = args["ind"]
             parcheggio.cap = args["cap"]
             parcheggio.citta = args["citta"]
-            parcheggio.num_posti = args["num_posti"]
+            parcheggio.prov = args["prov"]
+            parcheggio.par_standard = args["par_standard"]
             parcheggio.par_coperto = args["par_coperto"]
-            parcheggio.foto = args["foto"]
-            parcheggio.tariffa = args["tariffa"]
-            parcheggio.id_gestore = args["id_gestore"]
+            parcheggio.tar_standard = args["tar_standard"]
+            parcheggio.tar_coperto = args["tar_coperto"]
+            parcheggio.foto = args.get("foto")  # opzionale
             parcheggio.tip_auto = args["tip_auto"]
+            parcheggio.id_gestore = args["id_gestore"]
 
             db.session.commit()
             return {"message": "Parcheggio aggiornato con successo"}, 200
@@ -53,20 +58,24 @@ class GestoreParcheggio(Resource):
                 parcheggio.cap = data["cap"]
             if "citta" in data:
                 parcheggio.citta = data["citta"]
-            if "num_posti" in data:
-                parcheggio.num_posti = data["num_posti"]
+            if "prov" in data:
+                parcheggio.prov = data["prov"]
+            if "par_standard" in data:
+                parcheggio.par_standard = data["par_standard"]
             if "par_coperto" in data:
                 parcheggio.par_coperto = data["par_coperto"]
+            if "tar_standard" in data:
+                parcheggio.tar_standard = data["tar_standard"]
+            if "tar_coperto" in data:
+                parcheggio.tar_coperto = data["tar_coperto"]
             if "foto" in data:
                 parcheggio.foto = data["foto"]
-            if "tariffa" in data:
-                parcheggio.tariffa = data["tariffa"]
-            if "id_gestore" in data:
-                parcheggio.id_gestore = data["id_gestore"]
             if "tip_auto" in data:
                 if data["tip_auto"] not in ["suv", "utilitaria"]:
                     return {"error": "Valore non valido per tip_auto"}, 400
                 parcheggio.tip_auto = data["tip_auto"]
+            if "id_gestore" in data:
+                parcheggio.id_gestore = data["id_gestore"]
 
             db.session.commit()
             return {"message": "Parcheggio aggiornato con successo"}, 200
@@ -74,4 +83,3 @@ class GestoreParcheggio(Resource):
         except Exception as e:
             db.session.rollback()
             return {"error": str(e)}, 500
-
