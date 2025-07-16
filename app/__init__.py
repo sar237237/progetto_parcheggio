@@ -88,6 +88,9 @@ def create_app():
     from app.resources.lista_parcheggi import ListaParcheggiGestore
     api.add_resource(ListaParcheggiGestore, '/api/listaparcheggi')
 
+    from app.resources.img_parcheggio import GetParcheggioImage
+    api.add_resource(GetParcheggioImage, '/api/imgparcheggio')
+
     #cambio password gestore
     from app.resources.password_update_gestore import ChangePassword
     api.add_resource(ChangePassword, '/api/gestore/password')
