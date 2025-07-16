@@ -11,7 +11,7 @@ interface Parcheggio {
   ind: string;
   cap: string;
   citta: string;
-  num_posti: number;
+  par_standard: number;
   par_coperto: number;
   tariffa: string;
   tip_auto: string;
