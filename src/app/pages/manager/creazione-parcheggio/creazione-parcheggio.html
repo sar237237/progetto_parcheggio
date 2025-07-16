@@ -74,7 +74,7 @@
   <!-- Sezione destra -->
   <div class="area-destra">
     <div class="header-top">
-      <h1>Crea nuovo parcheggio</h1>
+      <h1>{{ isEditMode ? 'Modifica parcheggio' : 'Crea nuovo parcheggio' }}</h1>
 
       <!-- Salva -->
       <button class="save-button" (click)="salvaParcheggio()">
