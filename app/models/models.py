@@ -1,85 +1,114 @@
-from flask_restful import Resource, reqparse, request
-from app.models.models import db, Parcheggio
+from app import db
+from datetime import datetime
+from sqlalchemy import Column, Integer, String, ForeignKey, CheckConstraint
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.dialects.postgresql import NUMERIC
+import bcrypt
 
-class GestoreParcheggio(Resource):
-    def put(self, id):
-        # Aggiornamento COMPLETO, tutti i campi obbligatori
-        parcheggio = Parcheggio.query.get(id)
-        if not parcheggio:
-            return {"message": "Parcheggio non trovato"}, 404
+class Gestore(db.Model):
+    __tablename__ = 'Gestore'
+    ID = db.Column('ID',db.Integer, primary_key=True)
+    nome = db.Column(db.String(50))
+    cogn = db.Column(db.String(50))
+    email = db.Column(db.String(50), unique=True, nullable=False)
+    rag_soc = db.Column(db.String(50))
+    p_iva = db.Column(db.String(20))
+    cod_fis = db.Column(db.String(20))
+    nick = db.Column(db.String(15))
+    ind = db.Column(db.String(60))
+    cap = db.Column(db.String(5))
+    citta = db.Column(db.String(40))
+    _passw = db.Column('passw', db.String(100))
+    img_path = db.Column(db.String(255))   
 
-        parser = reqparse.RequestParser()
-        parser.add_argument("ind", type=str, required=True)
-        parser.add_argument("cap", type=str, required=True)
-        parser.add_argument("citta", type=str, required=True)
-        parser.add_argument("prov", type=str, required=True)
-        parser.add_argument("par_standard", type=int, required=True)
-        parser.add_argument("par_coperto", type=int, required=True)
-        parser.add_argument("tar_standard", type=float, required=True)
-        parser.add_argument("tar_coperto", type=float, required=True)
-        parser.add_argument("foto", type=str, required=False)
-        parser.add_argument("tip_auto", type=str, choices=["suv", "utilitaria"], required=True)
-        parser.add_argument("id_gestore", type=int, required=True)
+    @property
+    def passw(self):
+        return self._passw
 
-        args = parser.parse_args()
+    @passw.setter
+    def passw(self, plain_password):
+        hashed = bcrypt.hashpw(plain_password.encode('utf-8'), bcrypt.gensalt())
+        self._passw = hashed.decode('utf-8')
 
-        try:
-            parcheggio.ind = args["ind"]
-            parcheggio.cap = args["cap"]
-            parcheggio.citta = args["citta"]
-            parcheggio.prov = args["prov"]
-            parcheggio.par_standard = args["par_standard"]
-            parcheggio.par_coperto = args["par_coperto"]
-            parcheggio.tar_standard = args["tar_standard"]
-            parcheggio.tar_coperto = args["tar_coperto"]
-            parcheggio.foto = args.get("foto")  # opzionale
-            parcheggio.tip_auto = args["tip_auto"]
-            parcheggio.id_gestore = args["id_gestore"]
+    def check_password(self, plain_password):
+        if not self._passw:
+            return False
+        return bcrypt.checkpw(plain_password.encode('utf-8'), self._passw.encode('utf-8'))
 
-            db.session.commit()
-            return {"message": "Parcheggio aggiornato con successo"}, 200
+class Utilizzatore(db.Model):
+    __tablename__ = 'Utilizzatore'
+    ID = db.Column('ID', db.Integer, primary_key=True)
+    nome = db.Column(db.String(50))
+    cogn = db.Column(db.String(50))
+    email = db.Column(db.String(40), unique=True, nullable=False)
+    _passw = db.Column('passw', db.String(100))
+    targa = db.Column(db.String(10))
+    tip_auto = db.Column(db.String(10))  # suv, utilitaria
+    ch_gest = db.Column(db.String(50), ForeignKey('Gestore.email'))
+    ind = db.Column(db.String(60))
+    cap = db.Column(db.String(5))
+    citta = db.Column(db.String(50))
 
-        except Exception as e:
-            db.session.rollback()
-            return {"error": str(e)}, 500
+    __table_args__ = (
+        CheckConstraint("tip_auto IN ('suv', 'utilitaria')", name='veicolo'),
+    )
 
-    def patch(self, id):
-        # Aggiornamento PARZIALE
-        parcheggio = Parcheggio.query.get(id)
-        if not parcheggio:
-            return {"message": "Parcheggio non trovato"}, 404
+    @property
+    def passw(self):
+        return self._passw
 
-        data = request.get_json()
+    @passw.setter
+    def passw(self, plain_password):
+        hashed = bcrypt.hashpw(plain_password.encode('utf-8'), bcrypt.gensalt())
+        self._passw = hashed.decode('utf-8')
 
-        try:
-            if "ind" in data:
-                parcheggio.ind = data["ind"]
-            if "cap" in data:
-                parcheggio.cap = data["cap"]
-            if "citta" in data:
-                parcheggio.citta = data["citta"]
-            if "prov" in data:
-                parcheggio.prov = data["prov"]
-            if "par_standard" in data:
-                parcheggio.par_standard = data["par_standard"]
-            if "par_coperto" in data:
-                parcheggio.par_coperto = data["par_coperto"]
-            if "tar_standard" in data:
-                parcheggio.tar_standard = data["tar_standard"]
-            if "tar_coperto" in data:
-                parcheggio.tar_coperto = data["tar_coperto"]
-            if "foto" in data:
-                parcheggio.foto = data["foto"]
-            if "tip_auto" in data:
-                if data["tip_auto"] not in ["suv", "utilitaria"]:
-                    return {"error": "Valore non valido per tip_auto"}, 400
-                parcheggio.tip_auto = data["tip_auto"]
-            if "id_gestore" in data:
-                parcheggio.id_gestore = data["id_gestore"]
+    def check_password(self, plain_password):
+        if not self._passw:
+            return False
+        return bcrypt.checkpw(plain_password.encode('utf-8'), self._passw.encode('utf-8'))
 
-            db.session.commit()
-            return {"message": "Parcheggio aggiornato con successo"}, 200
+class Borsellino(db.Model):
+    __tablename__ = 'Borsellino'
+    ID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+    id_utilizz = db.Column(db.Integer, db.ForeignKey('Utilizzatore.ID'), nullable=False)
+    saldo = db.Column(NUMERIC, nullable=False)
 
-        except Exception as e:
-            db.session.rollback()
-            return {"error": str(e)}, 500
+    #utilizzatore = db.relationship('Utilizzatore', back_populates='borsellini')
+
+class Parcheggio(db.Model):
+    __tablename__ = 'Parcheggio'
+    ID = db.Column(db.Integer, primary_key=True)
+    ind = db.Column(db.String(100), nullable=False)
+    cap = db.Column(db.String(10), nullable=False)
+    citta = db.Column(db.String(50), nullable=False)
+    prov = db.Column(db.String(2), nullable=False)  # Provincia, es. "RM"
+    par_standard = db.Column(db.Integer, nullable=False)
+    par_coperto = db.Column(db.Integer, nullable=False)
+    tar_standard = db.Column(db.Numeric(10, 2), nullable=False)
+    tar_coperto = db.Column(db.Numeric(10, 2), nullable=False)
+    tip_auto = db.Column(db.String(20), nullable=False)
+    foto = db.Column(db.String(200))  # opzionale
+    id_gestore = db.Column(db.Integer, db.ForeignKey('Gestore.ID'), nullable=False)
+    # Relazione con Gestore
+    #gestore = db.relationship('Gestore', back_populates='parcheggi')
+
+    # Vincolo sul tipo di auto
+    __table_args__ = (
+        CheckConstraint(
+            "tip_auto IN ('suv', 'utilitaria')",
+            name='check_tip_auto'
+        ),
+    )
+
+class Prenotazione(db.Model):
+    __tablename__ = 'Prenotazione'
+
+    ID = db.Column(db.Integer, primary_key=True)
+    date = db.Column(db.Date, nullable=False)
+    fasc_oraria = db.Column(db.String(20))
+    id_utente = db.Column(db.Integer, db.ForeignKey('Utilizzatore.ID'), nullable=False)
+    id_parch = db.Column(db.Integer, db.ForeignKey('Parcheggio.ID'), nullable=False)
+    num_posto = db.Column(db.String(5))
+    tot_speo = db.Column(db.Numeric)
+    stato = db.Column(db.String(20), nullable=False)
+    data_mod = db.Column(db.Date)
