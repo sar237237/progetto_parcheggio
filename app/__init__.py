@@ -112,6 +112,9 @@ def create_app():
     from app.resources.new_cognome import CognomeUpdate
     api.add_resource(CognomeUpdate, '/api/newcognome')
 
+    from app.resources.getemail import GetEmailUtilizzatore
+    api.add_resource(GetEmailUtilizzatore, '/api/getemail')
+
     from app.resources.get_indirizzo import GetIndirizzo
     api.add_resource(GetIndirizzo, '/api/getindirizzo')  
 
