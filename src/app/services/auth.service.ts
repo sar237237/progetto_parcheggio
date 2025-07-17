@@ -214,11 +214,11 @@ export class AuthService {
   }
   
   getCurrentUserData(): any | null {
-    const userJson = localStorage.getItem('gestore');
+    const userJson = localStorage.getItem('user');
     if (!userJson) return null;
     try {
       const userData = JSON.parse(userJson);
-      if (userData.role === 'user') {
+      if (userData.role === 'utilizzatore' || userData.role === 'user') {
         return userData;
       }
       return null;
