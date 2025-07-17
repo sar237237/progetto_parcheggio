@@ -1,38 +1,30 @@
 from flask_restful import Resource, reqparse
-from flask import request
-from app.resources.utilizzatore import Utilizzatore
-from app.models.models import Gestore, db, Utilizzatore
-import bcrypt
 from flask_jwt_extended import jwt_required, get_jwt_identity
+from app.models.models import Utilizzatore
+from app import db  # Assicurati di avere accesso all'istanza del database
+import json
 
-class PasswordUpdate(Resource):
+class ChangePassword(Resource):
     @jwt_required()
-    def put(self, id):
-        # Ottieni l'ID dell'utente autenticato dal JWT
-        user_id = get_jwt_identity()
+    def put(self):
+        # Parsing del nuovo nickname dalla richiesta
+        parser = reqparse.RequestParser()
+        parser.add_argument('passw', type=str, required=True, help='Il nuovo nickname è obbligatorio')
+        args = parser.parse_args()
 
-        if user_id != id:
-            return {"message": "Non autorizzato a modificare questa password"}, 403
+        new_passw = args['passw']
 
-        # Recupera l'utilizzatore dal DB
-        user = Utilizzatore.query.get(user_id)
-        if not user:
+        # Ottieni l'identità dell'utente dal token JWT
+        identity = json.loads(get_jwt_identity())
+        user_id = identity["id"]
+
+        # Trova l'utente nel database
+        utilizzatore = Utilizzatore.query.get(user_id)
+        if not utilizzatore:
             return {"message": "Utente non trovato"}, 404
 
-        # Estrai le password dal body della richiesta
-        data = request.get_json()
-        vecchia_password = data.get("vecchia_password")
-        nuova_password = data.get("nuova_password")
-
-        if not vecchia_password or not nuova_password:
-            return {"message": "Entrambe le password sono obbligatorie"}, 400
-
-    # Verifica che la vecchia password sia corretta
-        if not user.check_password(vecchia_password):
-            return {"message": "Vecchia password errata"}, 401
-
-        # Aggiorna la password
-        user.set_password(nuova_password)  # Presuppone che set_password faccia hash
+        # Cambia il nickname
+        utilizzatore.passw = new_passw
         db.session.commit()
 
-        return {"message": "Password aggiornata con successo"}, 200
+        return {"message": "Nickname aggiornato con successo", "passw": utilizzatore.passw}, 200
