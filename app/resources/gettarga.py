@@ -16,4 +16,4 @@ class Gettarga(Resource):
         if not utilizzatore:
             return {"message": "Utente non trovato"}, 404
 
-        return {"cogn": utilizzatore.targa}, 200
+        return {"targa": utilizzatore.targa}, 200
