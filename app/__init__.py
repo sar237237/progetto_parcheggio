@@ -150,6 +150,9 @@ def create_app():
     from app.resources.getauto import Getautoe
     api.add_resource(Getautoe, '/api/getauto')
 
+    from app.resources.gettarga import Gettarga
+    api.add_resource(Gettarga, '/api/gettarga')
+
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/api/gestore/<string:email>/listutilizzatori')
