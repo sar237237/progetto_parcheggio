@@ -319,7 +319,7 @@ export class AuthService {
     const url = isDevMode() ? `http://localhost:5001/api/gestore/password` : `/api/gestore/password`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
-    const body = { password: newPassword };
+    const body = { passw: newPassword };
 
     return this.http.put(url, body, headers);
   }
