@@ -452,9 +452,8 @@ html, body {
 .gestore-nickname {
   font-family: 'Montserrat', sans-serif;
   text-align: center;
-  color: #a7a5a5;
-  background-color: blue;
-  font-size: 13px;
+  color: #ffffff;
+  font-size: 23px;
   text-transform: lowercase;
 }
 

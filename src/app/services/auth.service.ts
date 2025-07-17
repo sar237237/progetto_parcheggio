@@ -417,4 +417,12 @@ export class AuthService {
 
     return this.http.get<{ cogn: string }>(url, headers);
   }
+
+  getUserEmail(){
+    const url = !isDevMode() ? 'http://localhost:5001/api/getemail' : '/api/getemail';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.get<{ email: string }>(url, headers);
+  }
 }
