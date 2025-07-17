@@ -16,4 +16,4 @@ class Getautoe(Resource):
         if not utilizzatore:
             return {"message": "Utente non trovato"}, 404
 
-        return {"auto": utilizzatore.auto}, 200
+        return {"tip_auto": utilizzatore.tip_auto}, 200
