@@ -291,6 +291,20 @@ export class AuthService {
     return this.http.get(url, { ...headers, responseType: 'blob' });
   }
 
+  getUserProfileImage() {
+    const userData = this.getCurrentUserData();
+    const filename = userData?.image;
+
+    if (!filename) {
+      return this.http.get('assets/immagine-gestore.svg', { responseType: 'blob' });
+    }
+
+    const url = !isDevMode() ? `http://localhost:5001/api/getimgut` : `/api/getimgut`;
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    return this.http.get(url, { ...headers, responseType: 'blob' });
+  }
+
   uploadManagerProfileImage(file: File) {
     const url = !isDevMode() ? 'http://localhost:5001/api/uploads' : '/api/uploads';
     const token = this.getToken();
@@ -461,6 +475,22 @@ export class AuthService {
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 
     return this.http.get<{ cogn: string }>(url, headers);
+  }
+
+  getUserTipoAuto() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/getauto' : '/api/getauto';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.get<{ tipoAuto: string }>(url, headers);
+  }
+
+  getUserTarga() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/gettarga' : '/api/gettarga';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.get<{ targa: string }>(url, headers);
   }
 
   getUserEmail(){

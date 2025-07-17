@@ -52,7 +52,7 @@
 /* 4. Area destra */
 .area-destra {
   position: absolute;
-  top: 0px;
+  top: 40px;
   left: 950px;
   width: 370px;
   height: 1012px;

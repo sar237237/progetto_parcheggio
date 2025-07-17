@@ -33,7 +33,7 @@ export class ImpostazioniUser implements OnInit {
   password = '';
   confirmPassword = '';
   nickname = '';
-  tipoAuto = '';
+  tip_auto = '';
   targa = '';
   emailUtilizzatore = '';
 
@@ -42,6 +42,7 @@ export class ImpostazioniUser implements OnInit {
 
   nomeUtilizzatore = '';
   cognomeUtilizzatore = '';
+
 
   immagineAggiunta = false;
 
@@ -98,6 +99,24 @@ export class ImpostazioniUser implements OnInit {
       },
       error: (err) => {
         console.error('Errore nel recupero del cognome del user', err);
+      }
+    });
+
+    this.authService.getUserTipoAuto().subscribe({
+      next: (data) => {
+        this.tip_auto = data.tipoAuto;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero del tipo auto dell\'utilizzatore', err);
+      }
+    });
+
+    this.authService.getUserTarga().subscribe({
+      next: (data) => {
+        this.targa = data.targa;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero della targa dell\'utilizzatore', err);
       }
     });
 
