@@ -33,7 +33,9 @@ export class ImpostazioniUser implements OnInit {
   password = '';
   confirmPassword = '';
   nickname = '';
-
+  tipoAuto = '';
+  targa = '';
+  
   // Flag per indicare se la registrazione è avvenuta con successo
   isRegistered = true;
 
