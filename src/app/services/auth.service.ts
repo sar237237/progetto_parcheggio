@@ -482,7 +482,7 @@ export class AuthService {
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 
-    return this.http.get<{ tipoAuto: string }>(url, headers);
+    return this.http.get<{ tip_auto: string }>(url, headers);
   }
 
   getUserTarga() {

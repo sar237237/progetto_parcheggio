@@ -104,7 +104,7 @@ export class ImpostazioniUser implements OnInit {
 
     this.authService.getUserTipoAuto().subscribe({
       next: (data) => {
-        this.tip_auto = data.tipoAuto;
+        this.tip_auto = data.tip_auto;
       },
       error: (err) => {
         console.error('Errore nel recupero del tipo auto dell\'utilizzatore', err);
