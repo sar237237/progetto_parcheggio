@@ -171,6 +171,8 @@ def create_app():
     api.add_resource(CancellaGestore, '/api/cancellagestore/<int:id>')
     
     
+    from app.resources.cancella_ut import CancellaUtilizzatore
+    api.add_resource(CancellaUtilizzatore, '/api/cancellautilizzatore/<int:id>')
 
     #modifica prenotazione
     from app.resources.modifica_prenotazione import ModificaParcheggioPrenotazione
