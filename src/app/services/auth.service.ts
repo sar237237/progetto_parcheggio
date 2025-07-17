@@ -212,6 +212,20 @@ export class AuthService {
       return null;
     }
   }
+  
+  getCurrentUserData(): any | null {
+    const userJson = localStorage.getItem('gestore');
+    if (!userJson) return null;
+    try {
+      const userData = JSON.parse(userJson);
+      if (userData.role === 'user') {
+        return userData;
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
 
   getManagerNome() {
     const url = !isDevMode() ? 'http://localhost:5001/api/getname' : '/api/getname';
@@ -295,6 +309,24 @@ export class AuthService {
     return this.http.post<{ filename: string }>(url, formData, headers);
   }
 
+  uploadUserProfileImage(file: File) {
+    const url = !isDevMode() ? 'http://localhost:5001/api/uploadsut' : '/api/uploadsut';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const formData = new FormData();
+    formData.append('image', file);
+
+    const managerData = this.getCurrentManagerData();
+    if (managerData && managerData.id) {
+      formData.append('ID', managerData.id.toString());
+    } /*else {
+      console.warn('ID gestore non disponibile');
+    }*/
+
+    //return this.http.post(url, formData, headers);
+    return this.http.post<{ filename: string }>(url, formData, headers);
+  }
+
   updateManagerNickname(newNickname: string) {
     /*const managerData = this.getCurrentManagerData();
     if (!managerData || !managerData.id) {
@@ -333,6 +365,20 @@ export class AuthService {
     }
 
     const url = isDevMode() ? `http://localhost:5001/api/cancellagestore/${managerData.id}` : `/api/cancellagestore/${managerData.id}`;
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.delete(url, headers);
+  }
+
+  deleteUserAccount() {
+    const userData = this.getCurrentUserData();
+    if (!userData || !userData.id) {
+      console.error('ID utente non disponibile');
+      return throwError(() => new Error('ID utente non disponibile'));
+    }
+
+    const url = isDevMode() ? `http://localhost:5001/api/cancellautilizzatore/${userData.id}` : `/api/cancellautilizzatore/${userData.id}`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 

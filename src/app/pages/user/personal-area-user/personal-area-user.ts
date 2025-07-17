@@ -132,7 +132,7 @@ export class PersonalAreaUser implements OnInit {
   goToImpostazioni() {
     this.isImpostazioniActive = true;
     this.isPrenotazioniActive = false;
-    this.router.navigate(['/user/impostazioni']);
+    this.router.navigate(['impostazioni']);
   }
 
   goToPrenotazioni() {
