@@ -1,15 +1,15 @@
 import { createRequire } from 'module';const require = createRequire(import.meta.url);
 import {
+  BidiModule,
+  Directionality
+} from "./chunk-XCOHKP3S.js";
+import {
   NG_VALUE_ACCESSOR
 } from "./chunk-NWI22KV6.js";
 import {
   isPlatformBrowser
 } from "./chunk-KMAHWO34.js";
 import "./chunk-5XGBJQ4R.js";
-import {
-  BidiModule,
-  Directionality
-} from "./chunk-XCOHKP3S.js";
 import {
   ANIMATION_MODULE_TYPE,
   APP_ID,

@@ -78,7 +78,7 @@ export class CreazioneParcheggio implements OnInit {
     this.loadComuni(); 
 
     const state = history.state?.parcheggio;
-    if (state) {
+    if (state && state.id) {
       this.isEditMode = true;
       this.parcheggioId = state.id; 
       this.via = state.ind.split(' ')[0] || '';
@@ -98,6 +98,7 @@ export class CreazioneParcheggio implements OnInit {
         this.parcheggioId = id;
         this.isEditMode = true;
         this.caricaDatiParcheggio(id);
+        this.caricaImmagineProtetta(id);
       }
     });
   }
@@ -299,10 +300,10 @@ export class CreazioneParcheggio implements OnInit {
     this.authService.getParcheggioById(id).subscribe({
       next: (parcheggio) => {
         this.via = parcheggio.ind.split(' ')[0] || '';
-        this.civico = parcheggio.ind.split(' ')[1] || '';
+        this.civico = parcheggio.civico;
         this.cap = parcheggio.cap;
         this.selectedCitta = parcheggio.citta;
-        this.selectedProvincia = parcheggio.prov;
+        this.selectedProvincia = parcheggio.provincia;
         this.numPostiStandard = parcheggio.par_standard;
         this.numPostiCoperti = parcheggio.par_coperto;
         this.activeTab = parcheggio.tip_auto;
