@@ -144,8 +144,8 @@ def create_app():
     from app.resources.upload import UploadImage
     api.add_resource(UploadImage, '/api/uploads')
 
-    from app.resources.upload_ut import UploadImage
-    api.add_resource(UploadImage, '/api/uploadsut')
+    from app.resources.upload_ut import UploadUtilizzatoreImage
+    api.add_resource(UploadUtilizzatoreImage, '/api/uploadsut')
 
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
