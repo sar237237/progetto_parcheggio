@@ -19,16 +19,20 @@ class UploadUtilizzatoreImage(Resource):
         if file.filename == '':
             return {"message": "Nessun file selezionato"}, 400
 
+        # Salvataggio file
         filename = secure_filename(file.filename)
         filepath = os.path.join(UPLOAD_FOLDER, filename)
-
         os.makedirs(UPLOAD_FOLDER, exist_ok=True)
         file.save(filepath)
 
-        # Estrai l'identità JWT (assicurati che l'ID dell'utilizzatore sia salvato nel token)
-        user_id = request.form.get('ID')
-        utilizzatore = Utilizzatore.query.get(user_id)
+        # ✅ Prendi l'ID direttamente dal token
+        user_id = get_jwt_identity()
 
+        # Se hai salvato l'ID come json, deserializza prima:
+        # import json
+        # user_id = json.loads(get_jwt_identity())["id"]
+
+        utilizzatore = Utilizzatore.query.get(user_id)
         if not utilizzatore:
             return {"message": "Utente non trovato"}, 404
 
