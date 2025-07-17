@@ -26,6 +26,7 @@ class ListaParcheggiGestore(Resource):
             "citta": p.citta,
             "par_coperto": p.par_coperto,
             "par_standard": p.par_standard,
+            "prov": p.prov,
             "tariffa standard": str(p.tar_standard),
             "tip_auto": p.tip_auto,
             "foto": p.foto
