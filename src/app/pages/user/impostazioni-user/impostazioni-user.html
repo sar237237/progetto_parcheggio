@@ -106,7 +106,7 @@
     <h2>Immagine profilo</h2>
 
     <div class="profile-image-section">
-      <img [src]="profileImageUrl || 'assets/immagine-gestore.svg'" alt="Immagine Profilo" class="profile-image" [style.transform]="'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + combinedZoom  + ')'" (click)="apriFilePicker()" 
+      <img [src]="profileImageUrl || 'assets/immagine-gestore.svg' + '?t=' + timestamp" alt="Immagine Profilo" class="profile-image" [style.transform]="'translate(' + offsetX + 'px, ' + offsetY + 'px) scale(' + combinedZoom  + ')'" (click)="apriFilePicker()" 
           style="cursor: pointer;" />
     </div>
 

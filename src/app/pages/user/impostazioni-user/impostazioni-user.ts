@@ -36,6 +36,7 @@ export class ImpostazioniUser implements OnInit {
   tip_auto = '';
   targa = '';
   emailUtilizzatore = '';
+  timestamp: number = Date.now()
 
   // Flag per indicare se la registrazione è avvenuta con successo
   isRegistered = true;
@@ -89,6 +90,7 @@ export class ImpostazioniUser implements OnInit {
     this.isRegistered = true;
     this.loadUserData(); 
     this.caricaImmagineProfilo();  
+     this.timestamp = Date.now(); 
   }
 
   loadUserData() {
@@ -144,6 +146,7 @@ export class ImpostazioniUser implements OnInit {
       const objectUrl = URL.createObjectURL(blob);
       this.profileImageUrl = objectUrl;
       this.immagineAggiunta = true;
+      this.timestamp = Date.now();
     },
     error: (err) => {
       //console.error('Errore caricamento immagine profilo', err);

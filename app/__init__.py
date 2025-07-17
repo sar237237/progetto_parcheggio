@@ -155,6 +155,12 @@ def create_app():
 
     from app.resources.get_img import GetMyProfileImageUT
     api.add_resource(GetMyProfileImageUT, '/api/getimgut')
+    
+    from app.resources.update_targa import TargaUpdate
+    api.add_resource(TargaUpdate, '/api/targaupdate')
+    
+    from app.resources.password_update_gestore import ChangePassword
+    api.add_resource(ChangePassword, '/api/updatepasswordut')
 
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
