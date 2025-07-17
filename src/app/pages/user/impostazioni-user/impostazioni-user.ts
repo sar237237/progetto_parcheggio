@@ -35,13 +35,13 @@ export class ImpostazioniUser implements OnInit {
   nickname = '';
   tipoAuto = '';
   targa = '';
-  
+  emailUtilizzatore = '';
+
   // Flag per indicare se la registrazione è avvenuta con successo
   isRegistered = true;
 
-  nomeGestore = '';
-  cognomeGestore = '';
-  nicknameGestore = '';
+  nomeUtilizzatore = '';
+  cognomeUtilizzatore = '';
 
   immagineAggiunta = false;
 
@@ -78,47 +78,37 @@ export class ImpostazioniUser implements OnInit {
 
   ngOnInit() {
     this.isRegistered = true;
-    this.loadUserData();
-    this.loadUserEmail();  
+    this.loadUserData(); 
     this.caricaImmagineProfilo();  
   }
 
   loadUserData() {
     this.authService.getUserNome().subscribe({
       next: (data) => {
-        this.nomeGestore = data.nome;
+        this.nomeUtilizzatore = data.nome;
       },
       error: (err) => {
-        console.error('Errore nel recupero del nome del gestore', err);
+        console.error('Errore nel recupero del nome del user', err);
       }
     });
 
-    this.authService.getManagerCognome().subscribe({
+    this.authService.getUserCognome().subscribe({
       next: (data) => {
-        this.cognomeGestore = data.cogn;
+        this.cognomeUtilizzatore = data.cogn;
       },
       error: (err) => {
-        console.error('Errore nel recupero del cognome del gestore', err);
+        console.error('Errore nel recupero del cognome del user', err);
       }
     });
 
-    this.authService.getManagerNickname().subscribe({
+    this.authService.getUserEmail().subscribe({
       next: (data) => {
-        this.nicknameGestore = data.nick;
+        this.emailUtilizzatore = data.email;
       },
       error: (err) => {
-        console.error('Errore nel recupero del nickname del gestore', err);
+        console.error('Errore nel recupero della email dell\'utilizzatore', err);
       }
     });
-  }
-
-  loadUserEmail() {
-    const userData = this.authService.getCurrentUserData();
-    if (userData && userData.email) {
-      this.email = userData.email;
-    } else {
-      this.email = '';
-    }
   }
 
   caricaImmagineProfilo() {

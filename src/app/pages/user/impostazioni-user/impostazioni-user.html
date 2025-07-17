@@ -15,7 +15,7 @@
     <!-- Link I miei parcheggi -->
     <div class="parcheggi-link" (click)="goToParcheggi()" [class.active]="isParcheggiActive">
       <img src="assets/p-parcheggio.svg" alt="Parcheggio" class="parcheggi-icon" />
-      <span>I miei parcheggi</span>
+      <span>Le mie prenotazioni</span>
     </div>
 
 
@@ -31,10 +31,10 @@
     <!-- Blocco con dati gestore -->
     <div class="gestore-info">
       <div class="gestore-nome-cognome">
-        {{ nomeGestore | uppercase }} {{ cognomeGestore | uppercase }}
+        {{ nomeUtilizzatore | uppercase }} {{ cognomeUtilizzatore | uppercase }}
       </div>
       <div class="gestore-nickname">
-        {{ nicknameGestore }}
+        {{ emailUtilizzatore | uppercase }}
       </div>
     </div>
 
@@ -79,7 +79,7 @@
   <div class="area-grigia">
     <div class="dati-container">
       <div class="dati-header">
-        <div class="dati-header-text">I miei dati</div>
+        <div class="dati-header-text">Le mie prenotazioni</div>
 
         <!-- Bottone Elimina Account -->
         <button class="btn-elimina-account" (click)="eliminaAccount()">Elimina account
@@ -87,8 +87,8 @@
         </button>
       </div>
 
-      <div class="dato-riga"><span class="etichetta">NOME</span> {{ nomeGestore }}</div>
-      <div class="dato-riga"><span class="etichetta">COGNOME</span> {{ cognomeGestore }}</div>
+      <div class="dato-riga"><span class="etichetta">NOME</span> {{ nomeUtilizzatore }}</div>
+      <div class="dato-riga"><span class="etichetta">COGNOME</span> {{ cognomeUtilizzatore }}</div>
       <div class="dato-riga"><span class="etichetta">TIPO AUTO</span> {{ tipoAuto }}</div>
       <div class="dato-riga"><span class="etichetta">TARGA</span> {{ targa }}</div>
       <div class="dato-riga"><span class="etichetta">EMAIL</span> {{ email }}</div>
