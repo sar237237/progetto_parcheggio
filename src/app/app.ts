@@ -30,7 +30,10 @@ export class App implements OnInit {
         const url = event.urlAfterRedirects;
         console.log("Current URL:", url); 
         this.isHomePage = (url === '/' || url === '');
-        this.showHeader = !url.startsWith('/manager');
+        this.showHeader = !(
+          url.startsWith('/manager') ||
+          url.startsWith('/personal-area-user')
+        );
       }
     });
   }

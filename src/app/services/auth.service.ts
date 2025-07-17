@@ -398,4 +398,23 @@ export class AuthService {
       { headers: { Authorization: `Bearer ${token}` } }
     );
   }
+
+  getUserNome() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/getnomeut' : '/api/getnomeut';
+    const token = this.getToken();
+
+    const headers = token
+      ? { headers: { Authorization: `Bearer ${token}` } }
+      : {};
+
+    return this.http.get<{ nome: string }>(url, headers);
+  }
+
+  getUserCognome() {
+    const url = !isDevMode() ? 'http://localhost:5001/api/getcognut' : '/api/getcognut';
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+
+    return this.http.get<{ cogn: string }>(url, headers);
+  }
 }
