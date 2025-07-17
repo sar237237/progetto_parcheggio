@@ -48,8 +48,9 @@ class Login(Resource):
 
         # Cerca nel modello Utilizzatore
         utilizzatore = Utilizzatore.query.filter_by(email=email).first()
-        if utilizzatore and utilizzatore.check_password(password):
-            access_token = create_access_token(identity=utilizzatore.ID)
+        if utilizzatore and bcrypt.checkpw(password.encode('utf-8'), utilizzatore.passw.encode('utf-8')):
+            identity = {"id": utilizzatore.ID, "role": "utilizzatore"}
+            access_token = create_access_token(identity=identity)
             return {
                 "status": "success",
                 "role": "utilizzatore",
