@@ -6,18 +6,6 @@ import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 import { FormsModule } from '@angular/forms';
 
-interface Parcheggio {
-  id: number;
-  ind: string;
-  cap: string;
-  citta: string;
-  num_posti: number;
-  par_coperto: number;
-  tariffa: string;
-  tip_auto: string;
-  foto: string;
-}
-
 @Component({
   selector: 'app-personal-area-user',
   standalone: true,
@@ -54,13 +42,6 @@ export class PersonalAreaUser implements OnInit {
   isImpostazioniActive = false;  
   isPrenotazioniActive = false;
 
-  parcheggi: Parcheggio[] = [];
-
-  filtroIndirizzo: string = '';
-  parcheggiFiltrati: Parcheggio[] = [];
-
-  parcheggioSelezionato: Parcheggio | null = null;
-
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService) {
       if (isPlatformBrowser(this.platformId)) {
@@ -70,12 +51,11 @@ export class PersonalAreaUser implements OnInit {
 
   ngOnInit() {
     this.isRegistered = true;
-    this.loadManagerData();
-    this.loadParcheggiGestore();
+    this.loadUserData();
   }
 
-  loadManagerData() {
-    this.authService.getManagerNome().subscribe({
+  loadUserData() {
+    this.authService.getUserNome().subscribe({
       next: (data) => {
         this.nomeUtilizzatore = data.nome;
       },
@@ -84,21 +64,12 @@ export class PersonalAreaUser implements OnInit {
       }
     });
 
-    this.authService.getManagerCognome().subscribe({
+    this.authService.getUserCognome().subscribe({
       next: (data) => {
         this.cognomeUtilizzatore = data.cogn;
       },
       error: (err) => {
-        console.error('Errore nel recupero del cognome del gestore', err);
-      }
-    });
-
-    this.authService.getManagerNickname().subscribe({
-      next: (data) => {
-        this.nicknameUtilizzatore = data.nick;
-      },
-      error: (err) => {
-        console.error('Errore nel recupero del nickname del gestore', err);
+        console.error('Errore nel recupero del cognome dell\'utilizzatore', err);
       }
     });
   }
@@ -130,7 +101,7 @@ export class PersonalAreaUser implements OnInit {
 
   //Logout
   logout() {
-    this.authService.clearManager();
+    this.authService.clearUser();
     this.isRegistered = false;
     this.email = '';
     this.password = '';
@@ -150,52 +121,16 @@ export class PersonalAreaUser implements OnInit {
   goToImpostazioni() {
     this.isImpostazioniActive = true;
     this.isPrenotazioniActive = false;
-    this.router.navigate(['/manager/impostazioni']);
+    this.router.navigate(['/user/impostazioni']);
   }
 
   goToPrenotazioni() {
     this.isImpostazioniActive = false;
     this.isPrenotazioniActive = true;
-    this.router.navigate(['/manager/personal-area-user']); 
+    this.router.navigate(['/user/personal-area-user']); 
   }
 
   aggiungiParcheggio(): void {
-    this.router.navigate(['/manager/creazione-parcheggio']);
-  }
-
-  loadParcheggiGestore() {
-    this.authService.getParcheggiGestore().subscribe({
-      next: (response) => {
-        this.parcheggi = response.parcheggi;
-        this.parcheggiFiltrati = [...this.parcheggi];
-      },
-      error: (err) => {
-        console.error('Errore nel recupero dei parcheggi:', err);
-      }
-    });
-  }
-
-  filtraParcheggi() {
-    const filtro = this.filtroIndirizzo.trim().toLowerCase();
-    if (!filtro) {
-      this.parcheggiFiltrati = [...this.parcheggi];
-      return;
-    }
-
-    this.parcheggiFiltrati = this.parcheggi.filter(p =>
-      p.ind.toLowerCase().includes(filtro) || 
-      p.citta.toLowerCase().includes(filtro) || 
-      p.cap.includes(filtro)
-    );
-  }
-
-  selezionaParcheggio(parcheggio: Parcheggio) {
-    this.parcheggioSelezionato = parcheggio;
-  }
-
-  vaiAModificaParcheggio(parcheggio: any) {
-    this.router.navigate(['/manager/creazione-parcheggio'], {
-      state: { parcheggio }
-    });
+    this.router.navigate(['/user/creazione-parcheggio']);
   }
 }

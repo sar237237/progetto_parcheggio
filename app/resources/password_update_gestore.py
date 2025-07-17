@@ -6,7 +6,7 @@ import json
 
 class ChangePassword(Resource):
     @jwt_required()
-    def post(self):
+    def put(self):
         # Parsing del nuovo nickname dalla richiesta
         parser = reqparse.RequestParser()
         parser.add_argument('passw', type=str, required=True, help='Il nuovo nickname è obbligatorio')
