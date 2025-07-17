@@ -9,7 +9,7 @@ from app.models.models import Utilizzatore
 
 #UPLOAD_FOLDER = 'uploads'  # cartella in cui salvi le immagini
 UPLOAD_FOLDER = os.path.join(os.getcwd(), 'uploads')
-class GetMyProfileImage(Resource):
+class GetMyProfileImageUT(Resource):
     @jwt_required()
     def get(self):
         # Recupera l'ID dell'utente autenticato dal token JWT
