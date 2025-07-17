@@ -131,7 +131,7 @@ export class ImpostazioniUser implements OnInit {
   }
 
   caricaImmagineProfilo() {
-    this.authService.getManagerProfileImage().subscribe({
+    this.authService.getUserProfileImage().subscribe({
     next: (blob) => {
       const objectUrl = URL.createObjectURL(blob);
       this.profileImageUrl = objectUrl;
@@ -162,7 +162,7 @@ export class ImpostazioniUser implements OnInit {
   
   //Logout
   logout() {
-    this.authService.clearManager();
+    this.authService.clearUser();
     this.isRegistered = false;
     this.email = '';
     this.password = '';

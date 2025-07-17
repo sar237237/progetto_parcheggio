@@ -324,15 +324,15 @@ export class AuthService {
   }
 
   uploadUserProfileImage(file: File) {
-    const url = !isDevMode() ? 'http://localhost:5001/api/uploadsut' : '/api/uploadsut';
+    const url = isDevMode() ? 'http://localhost:5001/api/uploadsut' : '/api/uploadsut';
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const formData = new FormData();
     formData.append('image', file);
 
-    const managerData = this.getCurrentManagerData();
-    if (managerData && managerData.id) {
-      formData.append('ID', managerData.id.toString());
+    const userData = this.getCurrentUserData();
+    if (userData && userData.id) {
+      formData.append('ID', userData.id.toString());
     } /*else {
       console.warn('ID gestore non disponibile');
     }*/
