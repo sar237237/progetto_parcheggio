@@ -78,7 +78,7 @@ export class CreazioneParcheggio implements OnInit {
     this.loadComuni(); 
 
     const state = history.state?.parcheggio;
-    if (state && state.id) {
+    if (state?.id) {
       this.isEditMode = true;
       this.parcheggioId = state.id; 
       this.via = state.ind.split(' ')[0] || '';
