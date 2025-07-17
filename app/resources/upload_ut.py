@@ -26,9 +26,7 @@ class UploadUtilizzatoreImage(Resource):
         file.save(filepath)
 
         # Estrai l'identità JWT (assicurati che l'ID dell'utilizzatore sia salvato nel token)
-        user_id = get_jwt_identity()
-
-        # Recupera l'utilizzatore dal DB
+        user_id = request.form.get('ID')
         utilizzatore = Utilizzatore.query.get(user_id)
 
         if not utilizzatore:
