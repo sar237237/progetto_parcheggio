@@ -38,6 +38,7 @@ export class PersonalAreaUser implements OnInit {
   nomeUtilizzatore = '';
   cognomeUtilizzatore = '';
   nicknameUtilizzatore = '';
+  emailUtilizzatore = '';
 
   isImpostazioniActive = false;  
   isPrenotazioniActive = false;
@@ -70,6 +71,16 @@ export class PersonalAreaUser implements OnInit {
       },
       error: (err) => {
         console.error('Errore nel recupero del cognome dell\'utilizzatore', err);
+      }
+    });
+
+    
+    this.authService.getUserEmail().subscribe({
+      next: (data) => {
+        this.emailUtilizzatore = data.email;
+      },
+      error: (err) => {
+        console.error('Errore nel recupero della email dell\'utilizzatore', err);
       }
     });
   }
