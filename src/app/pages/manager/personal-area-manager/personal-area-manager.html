@@ -98,7 +98,7 @@
           <h3><strong>{{ nicknameGestore }}</strong></h3>
 
           <!-- Indirizzo -->
-          <p>{{ p.ind }}, {{ p.citta }} ({{ p.cap }})</p>
+          <p>{{ p.ind }}, {{ p.citta }} ({{ p.prov || 'NO PROV'}}) - {{ p.cap }}</p>
 
           <!-- Posti auto totali -->
           <p><strong>POSTI AUTO TOTALI:</strong> {{ p.par_standard + p.par_coperto }}</p>
@@ -122,7 +122,7 @@
         <!-- Nome e indirizzo -->
         <div class="testo-in-alto">
           <h3 class="titolo-nickname">{{ nicknameGestore }}</h3>
-          <p class="indirizzo">{{ parcheggioSelezionato.ind }}, {{ parcheggioSelezionato.citta }} ({{ parcheggioSelezionato.cap }})</p>
+          <p class="indirizzo">{{ parcheggioSelezionato.ind }}, {{ parcheggioSelezionato.citta }} ({{ parcheggioSelezionato.prov || 'NO PROV'}}) - {{ parcheggioSelezionato.cap }}</p>
         </div>
 
         <!-- Immagine sfondo -->

@@ -110,14 +110,14 @@
         <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*" />
       
         <div *ngIf="isEditMode" class="indirizzo-unificato">
-          {{ via }} {{ civico }}, {{ cap }} - {{ selectedCitta }} ({{ selectedProvincia }})
+          {{ via }} <!-- {{ civico }} -->, {{ cap }} - {{ selectedCitta }} ({{ selectedProvincia }})
         </div>
       </div>
 
       <div class="address-inputs" *ngIf="!isEditMode">
         <div class="via-civico-wrapper">
           <input type="text" class="via" placeholder="Via" [(ngModel)]="via" />
-          <input type="text" class="civico" placeholder="Civico" [(ngModel)]="civico" />
+          <!-- <input type="text" class="civico" placeholder="Civico" [(ngModel)]="civico" /> -->
         </div>
         <input type="text" class="cap" placeholder="CAP" [(ngModel)]="cap" />
       </div>

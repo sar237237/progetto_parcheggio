@@ -333,7 +333,6 @@ export class AuthService {
     }
 
     const url = isDevMode() ? `http://localhost:5001/api/cancellagestore/${managerData.id}` : `/api/cancellagestore/${managerData.id}`;
-    console.log('➡️ DELETE URL:', url); 
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
 

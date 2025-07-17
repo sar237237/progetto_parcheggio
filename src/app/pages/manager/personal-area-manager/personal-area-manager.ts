@@ -7,6 +7,7 @@ import { AuthService } from '../../../services/auth.service';
 import { FormsModule } from '@angular/forms';
 
 interface Parcheggio {
+  prov: any;
   id: number;
   ind: string;
   cap: string;
@@ -187,6 +188,7 @@ export class PersonalAreaManager implements OnInit {
     this.parcheggiFiltrati = this.parcheggi.filter(p =>
       p.ind.toLowerCase().includes(filtro) || 
       p.citta.toLowerCase().includes(filtro) || 
+      p.prov.toLowerCase().includes(filtro) || 
       p.cap.includes(filtro)
     );
   }
