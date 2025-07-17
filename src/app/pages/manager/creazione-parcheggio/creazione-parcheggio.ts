@@ -12,6 +12,19 @@ interface ComuneData {
   comuni: string[];
 }
 
+interface Parcheggio {
+  prov: any;
+  id: number;
+  ind: string;
+  cap: string;
+  citta: string;
+  par_standard: number;
+  par_coperto: number;
+  tariffa: string;
+  tip_auto: string;
+  foto: string;
+}
+
 @Component({
   selector: 'app-creazione-parcheggio',
   standalone: true,
@@ -64,6 +77,10 @@ export class CreazioneParcheggio implements OnInit {
   isEditMode = false;        
   parcheggioId!: number;
 
+  parcheggioSelezionato: Parcheggio | null = null;
+
+  indirizzoCompleto: string = '';
+
   constructor(private router: Router, private renderer: Renderer2, @Inject(PLATFORM_ID) private platformId: Object,
     private authService: AuthService, private http: HttpClient, private route: ActivatedRoute) {
       if (isPlatformBrowser(this.platformId)) {
@@ -81,8 +98,7 @@ export class CreazioneParcheggio implements OnInit {
     if (state?.id) {
       this.isEditMode = true;
       this.parcheggioId = state.id; 
-      this.via = state.ind.split(' ')[0] || '';
-      this.civico = state.ind.split(' ')[1] || '';
+      this.indirizzoCompleto = state.ind;
       this.cap = state.cap;
       this.selectedCitta = state.citta;
       this.selectedProvincia = state.prov;
@@ -239,7 +255,8 @@ export class CreazioneParcheggio implements OnInit {
     }));
     const tariffaCoperto = fasceCoperte.find(f => f.attiva && f.prezzo !== '')?.prezzo || '0';
 
-    formData.append('ind', this.via + ' ' + this.civico); // via + civico
+    formData.append('ind', this.indirizzoCompleto);
+
     formData.append('cap', this.cap);
     formData.append('citta', this.selectedCitta || this.citta);
     formData.append('prov', this.selectedProvincia);
@@ -299,8 +316,7 @@ export class CreazioneParcheggio implements OnInit {
   caricaDatiParcheggio(id: number) {
     this.authService.getParcheggioById(id).subscribe({
       next: (parcheggio) => {
-        this.via = parcheggio.ind.split(' ')[0] || '';
-        this.civico = parcheggio.civico;
+        this.indirizzoCompleto = parcheggio.indirizzoCompleto;
         this.cap = parcheggio.cap;
         this.selectedCitta = parcheggio.citta;
         this.selectedProvincia = parcheggio.provincia;
@@ -332,7 +348,7 @@ export class CreazioneParcheggio implements OnInit {
   modificaParcheggio() {
     const formData = new FormData();
 
-    formData.append('ind',  this.via + ' ' + this.civico);
+    formData.append('ind', this.indirizzoCompleto);
     formData.append('cap',  this.cap);
     formData.append('citta', this.selectedCitta || this.citta);
     formData.append('prov',  this.selectedProvincia);
@@ -392,5 +408,9 @@ export class CreazioneParcheggio implements OnInit {
         console.error('Errore nel caricamento immagine protetta', err);
       }
     });
+  }
+
+  selezionaParcheggio(parcheggio: Parcheggio) {
+    this.parcheggioSelezionato = parcheggio;
   }
 }
