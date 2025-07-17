@@ -32,7 +32,8 @@ export class App implements OnInit {
         this.isHomePage = (url === '/' || url === '');
         this.showHeader = !(
           url.startsWith('/manager') ||
-          url.startsWith('/personal-area-user')
+          url.startsWith('/personal-area-user') ||
+          url.startsWith('/impostazioni')
         );
       }
     });
