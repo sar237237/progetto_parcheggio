@@ -41,7 +41,7 @@
 /* 3. Area grigia accanto alla colonna sinistra e sotto l’header */
 .area-grigia {
   position: absolute;
-  top: 40px;
+  top: 90px;
   left: 280px;
   width: 670px; 
   height: 912px;
