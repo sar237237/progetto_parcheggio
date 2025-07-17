@@ -144,6 +144,9 @@ def create_app():
     from app.resources.upload import UploadImage
     api.add_resource(UploadImage, '/api/uploads')
 
+    from app.resources.upload_ut import UploadImage
+    api.add_resource(UploadImage, '/api/uploadsut')
+
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/api/gestore/<string:email>/listutilizzatori')
@@ -166,6 +169,8 @@ def create_app():
 
     from app.resources.delete_gestore import CancellaGestore
     api.add_resource(CancellaGestore, '/api/cancellagestore/<int:id>')
+    
+    
 
     #modifica prenotazione
     from app.resources.modifica_prenotazione import ModificaParcheggioPrenotazione
