@@ -153,6 +153,9 @@ def create_app():
     from app.resources.gettarga import Gettarga
     api.add_resource(Gettarga, '/api/gettarga')
 
+    from app.resources.get_img import GetMyProfileImage
+    api.add_resource(GetMyProfileImage, '/api/getimgut')
+
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
     api.add_resource(ListaUtilizzatoriGestore, '/api/gestore/<string:email>/listutilizzatori')
