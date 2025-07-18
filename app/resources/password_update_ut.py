@@ -4,7 +4,7 @@ from app.models.models import Utilizzatore
 from app import db  # Assicurati di avere accesso all'istanza del database
 import json
 
-class ChangePassword(Resource):
+class ChangePassword12(Resource):
     @jwt_required()
     def put(self):
         # Parsing del nuovo nickname dalla richiesta

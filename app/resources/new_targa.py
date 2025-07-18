@@ -2,7 +2,7 @@ from flask_restful import Resource
 from flask import request
 from app.models.models import db, Utilizzatore
 
-class TargaUpdate(Resource):
+class TargaUpdate1(Resource):
     def put(self, id):
         if not request.is_json:
             return {"message": "Content-Type must be application/json"}, 400

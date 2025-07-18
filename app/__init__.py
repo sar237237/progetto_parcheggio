@@ -56,8 +56,8 @@ def create_app():
     api.add_resource(ModelloAutoUpdate, '/api/utilizzatori/<int:id>/modificaauto')
     
     #modifica targa
-    from app.resources.new_targa import TargaUpdate
-    api.add_resource(TargaUpdate, '/api/utilizzatori/<int:id>/targa')
+    from app.resources.new_targa import TargaUpdate1
+    api.add_resource(TargaUpdate1, '/api/utilizzatori/<int:id>/targa')
     
     #modifica gestore: ID del utilizzatore, json body dell'email del nuovo gestore
     from app.resources.new_gestore import CambioGestore
@@ -101,8 +101,8 @@ def create_app():
     api.add_resource(GetCognomeUtilizzatore, '/api/getcognut')
 
     #cambio password gestore
-    from app.resources.password_update_gestore import ChangePassword
-    api.add_resource(ChangePassword, '/api/gestore/password')
+    from app.resources.password_update_gestore import ChangePassword1
+    api.add_resource(ChangePassword1, '/api/gestore/password')
     
     #cambio nickname gestore
     from app.resources.new_nikname import NiknameUpdate
@@ -159,8 +159,8 @@ def create_app():
     from app.resources.update_targa import TargaUpdate
     api.add_resource(TargaUpdate, '/api/targaupdate')
     
-    from app.resources.password_update_gestore import ChangePassword
-    api.add_resource(ChangePassword, '/api/updatepasswordut')
+    from app.resources.password_update_ut import ChangePassword12
+    api.add_resource(ChangePassword12, '/api/updatepasswordut')
 
     #lista utilizzatori
     from app.resources.lista_utilizzatori import ListaUtilizzatoriGestore
