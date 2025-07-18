@@ -390,7 +390,7 @@ export class AuthService {
       return throwError(() => new Error('ID gestore non disponibile'));
     }*/
 
-    const url = isDevMode() ? `http://localhost:5001/api/gestore/password` : `/api/gestore/password`;
+    const url = isDevMode() ? `http://localhost:5001/api/cambiaauto` : `/api/cambiaauto`;
     const token = this.getToken();
     const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
     const body = { tip_auto: newCarType };
