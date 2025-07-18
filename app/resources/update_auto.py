@@ -3,7 +3,7 @@ from flask import request
 from app.models.models import Utilizzatore, db
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
-class TargaUpdate(Resource):
+class MacchinaUpdate(Resource):
     @jwt_required()
     def put(self, id):
         # ✅ Ottieni l'ID dell'utente autenticato

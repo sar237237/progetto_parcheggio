@@ -138,6 +138,9 @@ def create_app():
     from app.resources.getnick import GetNik
     api.add_resource(GetNik, '/api/getnick')
 
+    from app.resources.update_auto import MacchinaUpdate
+    api.add_resource(MacchinaUpdate, '/api/cambiaauto')
+
     from app.resources.getresources import GetMyProfileImage
     api.add_resource(GetMyProfileImage, '/api/image')
 
