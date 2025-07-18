@@ -93,6 +93,9 @@
       <div class="dato-riga"><span class="etichetta">TARGA</span> {{ targa }}</div>
       <div class="dato-riga"><span class="etichetta">EMAIL</span> {{ emailUtilizzatore }}</div>
       <div class="dato-riga"><span class="etichetta">PASSWORD</span> ********
+        <button class="edit-button" (click)="openEditPasswordPopup()">
+          <img src="assets/matita-bianca.svg" alt="Modifica Password" />
+        </button>
       </div>
     </div>
   </div> 
@@ -146,17 +149,32 @@
   </div> 
 </div>
 
-<!-- Popup Modifica Nickname -->
-<div class="popup-overlay" *ngIf="showEditNickname">
+
+<!-- Popup Modifica Tipo Auto -->
+<div class="popup-overlay" *ngIf="showEditCarType">
   <div class="popup-content">
-    <h2>Modifica Nickname</h2>
-    <label class="floating-label" [class.active]="nicknameInputFocused || newNickname">
-      Nickname
-      <input type="text" [(ngModel)]="newNickname" (focus)="nicknameInputFocused=true" (blur)="nicknameInputFocused=false" />
+    <h2>Modifica Tipo Auto</h2>
+    <label class="floating-label" [class.active]="carTypeInputFocused || newCarType">
+      Tipo Auto
+      <input type="text" [(ngModel)]="newCarType" (focus)="carTypeInputFocused=true" (blur)="carTypeInputFocused=false" />
       <span class="underline"></span>
     </label>
   </div>
 </div>
+
+
+<!-- Popup Modifica Targa -->
+<div class="popup-overlay" *ngIf="showEditTarga">
+  <div class="popup-content">
+    <h2>Modifica Targa</h2>
+    <label class="floating-label" [class.active]="targaInputFocused || newTarga">
+      Targa
+      <input type="text" [(ngModel)]="newTarga" (focus)="targaInputFocused=true" (blur)="targaInputFocused=false" />
+      <span class="underline"></span>
+    </label>
+  </div>
+</div>
+
 
 <!-- Popup Modifica Password -->
 <div class="popup-overlay" *ngIf="showEditPassword">
@@ -204,5 +222,11 @@
         <circle cx="12" cy="12" r="3"/>
       </svg>
     </button>
+
+    
+    <div class="popup-buttons">
+      <button (click)="closeEditPasswordPopup()">Annulla</button>
+      <button (click)="saveNewPassword()" [disabled]="!newPassword.trim()">Salva</button>
+    </div>
   </div>
 </div>

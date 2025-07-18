@@ -316,7 +316,7 @@ export class CreazioneParcheggio implements OnInit {
   caricaDatiParcheggio(id: number) {
     this.authService.getParcheggioById(id).subscribe({
       next: (parcheggio) => {
-        this.indirizzoCompleto = parcheggio.indirizzoCompleto;
+        this.indirizzoCompleto = parcheggio.ind;
         this.cap = parcheggio.cap;
         this.selectedCitta = parcheggio.citta;
         this.selectedProvincia = parcheggio.provincia;

@@ -370,6 +370,48 @@ export class AuthService {
     return this.http.put(url, body, headers);
   }
 
+  updateUserPassword(newPassword: string) {
+    /*const managerData = this.getCurrentManagerData();
+    if (!managerData?.id) {
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }*/
+
+    const url = isDevMode() ? `http://localhost:5001/api/updatepasswordut` : `/api/updatepasswordut`;
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const body = { passw: newPassword };
+
+    return this.http.put(url, body, headers);
+  }
+
+  updateUserCarType(newCarType: string) {
+    /*const managerData = this.getCurrentManagerData();
+    if (!managerData?.id) {
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }*/
+
+    const url = isDevMode() ? `http://localhost:5001/api/gestore/password` : `/api/gestore/password`;
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const body = { tip_auto: newCarType };
+
+    return this.http.put(url, body, headers);
+  }
+
+  updateUserTarga(newTarga: string) {
+    /*const managerData = this.getCurrentManagerData();
+    if (!managerData?.id) {
+      return throwError(() => new Error('ID gestore non disponibile'));
+    }*/
+
+    const url = isDevMode() ? `http://localhost:5001/api/targaupdate` : `/api/targaupdate`;
+    const token = this.getToken();
+    const headers = token ? { headers: { Authorization: `Bearer ${token}` } } : {};
+    const body = { targa: newTarga };
+
+    return this.http.put(url, body, headers);
+  }
+
   //Elimina account del gestore
   deleteManagerAccount() {
     const managerData = this.getCurrentManagerData();
@@ -452,7 +494,7 @@ export class AuthService {
   updateParcheggio(id: number, formData: FormData) {
     const token = this.getToken();
     return this.http.put(
-      `http://localhost:5001/api/parcheggio/${id}`,
+      `http://localhost:5001/api/modificaparcheggio/${id}`,
       formData,
       { headers: { Authorization: `Bearer ${token}` } }
     );

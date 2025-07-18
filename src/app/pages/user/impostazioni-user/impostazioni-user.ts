@@ -47,10 +47,18 @@ export class ImpostazioniUser implements OnInit {
 
   immagineAggiunta = false;
 
-  // Popup nickname
-  showEditNickname = false;
-  newNickname = '';
-  nicknameInputFocused = false;
+  // Popup Tipo Auto
+  showEditCarType = false;
+  newCarType = '';
+  carTypeInputFocused = false;
+
+  // Popup Targa
+  showEditTarga = false;
+  newTarga = '';
+  targaInputFocused = false;
+
+  carTypeUtilizzatore = '';  
+  targaUtilizzatore = '';   
 
   // Popup password
   showEditPassword = false;
@@ -248,5 +256,97 @@ export class ImpostazioniUser implements OnInit {
     this.showEditPassword = false;
     this.newPassword = '';
     this.confirmPassword = '';
+  }
+
+  // Apri popup password
+  openEditPasswordPopup() {
+    console.log('openEditPasswordPopup called');
+    this.newPassword = '';
+    this.showEditPassword = true;
+  }
+
+  // Chiudi popup password
+  closeEditPasswordPopup() {
+    this.showEditPassword = false;
+    this.newPassword = '';
+  }
+
+  // Salva nuova password (simile)
+  saveNewPassword() {
+    const trimmed = this.newPassword.trim();
+    if (!trimmed) return;
+
+    this.authService.updateUserPassword(trimmed).subscribe({
+      next: () => {
+        this.message = 'Password aggiornata con successo!';
+        this.closeEditPasswordPopup();
+      },
+      error: (err) => {
+        console.error('Errore aggiornamento password', err);
+        this.message = `Errore aggiornamento password: ${err.message || err}`;
+      }
+    });
+  }
+
+  // Apri popup nickname
+  openEditCarTypePopup() {
+    console.log('openEditCarTypePopup called');
+    this.newCarType = this.carTypeUtilizzatore;
+    this.showEditCarType = true;
+  }
+
+  // Chiudi popup nickname
+  closeEditCarTypePopup() {
+    this.showEditCarType = false;
+    this.newCarType = '';
+  }
+
+  // Salva nickname nuovo (qui chiami il servizio)
+  saveNewCarType() {
+    const trimmed = this.newCarType.trim();
+    if (!trimmed) return;
+
+    this.authService.updateUserCarType(trimmed).subscribe({
+      next: () => {
+        this.carTypeUtilizzatore = trimmed;
+        this.message = 'Tipo auto aggiornato con successo!';
+        this.closeEditCarTypePopup();
+      },
+      error: (err) => {
+        console.error('Errore aggiornamento tipo auto', err);
+        this.message = `Errore aggiornamento tipo auto: ${err.message || err}`;
+      }
+    });
+  }
+
+  // Apri popup targa
+  openEditTargaPopup() {
+    console.log('openEditTargaPopup called');
+    this.newTarga = this.targaUtilizzatore;
+    this.showEditTarga = true;
+  }
+
+  // Chiudi popup targa
+  closeEditTargaPopup() {
+    this.showEditTarga = false;
+    this.newTarga = '';
+  }
+
+  // Salva targa nuova (qui chiami il servizio)
+  saveNewTarga() {
+    const trimmed = this.newTarga.trim();
+    if (!trimmed) return;
+
+    this.authService.updateUserTarga(trimmed).subscribe({
+      next: () => {
+        this.targaUtilizzatore = trimmed;
+        this.message = 'Targa aggiornata con successo!';
+        this.closeEditTargaPopup();
+      },
+      error: (err) => {
+        console.error('Errore aggiornamento targa', err);
+        this.message = `Errore aggiornamento targa: ${err.message || err}`;
+      }
+    });
   }
 }
